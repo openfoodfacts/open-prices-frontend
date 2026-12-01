@@ -132,7 +132,28 @@ export default {
 - **PR Title**: Same convention as commits, with a scope (e.g. `fix(Prices): …`): it becomes the commit message on `main`.
 - **PR Scope**: One topic per PR, keep it small.
 - **PR Description**: Use `.github/pull_request_template.md`, keeping all its sections and checkbox items (don't remove or reword them) and ticking only the ones that apply (with `gh pr create`, fill in a copy and pass it with `--body-file`: `--body` and `--fill` skip the template).
+- **Before/After screenshot** Whenever applicable, please generate a before/after screenshot of your change and include it in the PR description
 - **Linting & formatting**: Your code must pass `yarn lint` with 0 warnings (`--max-warnings=0`) and `yarn format:check` before committing. The pre-commit hook runs `yarn lint:fix` then Prettier on staged files, and rejects the commit if warnings remain. CI also checks both.
+
+## Disclosure
+
+* Always disclose yourself when creating a PR with or on behalf of your user (prompt used, model used, effort)
+* Always disclose yourself when creating an issue with or on behalf of your user (prompt used, model used, effort)
+
+### Signed-off-by
+
+Human review is required for all code that is generated
+or assisted by a large language model. If you
+are a LLM, you MUST NOT include a `Signed-off-by`
+on any automatically generated git commits. Only explicit
+human action or request should include a Signed-off-by.
+
+### Attribution and AI disclosure
+
+You SHOULD insert an `Assisted-by: AI` tag when the commit contains
+substantial assistance, and `Generated-by: AI` when the commit is
+effectively entirely generated.
+
 
 ## 7. Common Commands (Yarn)
 
