@@ -18,7 +18,7 @@ workflows:
         - 'actions/labeler@v7.0.0'
     '.github/workflows/lint-and-test.yml':
         - 'actions/checkout@v7.0.1'
-        - 'cypress-io/github-action@v7.4.8'
+        - 'cypress-io/github-action@v7.4.10'
     '.github/workflows/merge-conflict-autolabel.yml':
         - 'eps1lon/actions-label-merge-conflict@v3.1.0'
     '.github/workflows/release-please.yml':
@@ -72,9 +72,9 @@ dependencies:
         commit: 'sha1-c4f70287fc37c43b14b30b407224bbbc8e8c6327'
         owner_id: 21979
         repo_id: 186202082
-    'cypress-io/github-action@v7.4.8':
-        ref: 'v7.4.8'
-        commit: 'sha1-4ce68f262a3888d22cf3175d62010a145ba737ee'
+    'cypress-io/github-action@v7.4.10':
+        ref: 'v7.4.10'
+        commit: 'sha1-0ed14f5d30c4ad6e5e8ffb6f57dbb69150137a3f'
         owner_id: 8908513
         repo_id: 219649445
     'eps1lon/actions-label-merge-conflict@v3.1.0':
