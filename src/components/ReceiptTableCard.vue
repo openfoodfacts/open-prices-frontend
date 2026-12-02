@@ -223,6 +223,7 @@
 import { defineAsyncComponent } from "vue";
 import openPricesApi from "../services/openPricesApi";
 import constants from "../constants";
+import barcode_utils from "../utils/barcode.js";
 import price_utils from "../utils/price.js";
 import utils from "../utils.js";
 
@@ -408,7 +409,7 @@ export default {
           category_tag: category_tag,
           price: predictedData.price,
           price_per: predictedData.price_per,
-          predicted_product_code: predictedData.predicted_product_code || null,
+          predicted_product_code: this.getPredictedProductCode(predictedData),
           receipt_quantity: receipt_quantity,
           price_is_discounted: predictedData.price_is_discounted || null,
           price_without_discount: predictedData.price_without_discount || null,
@@ -417,6 +418,19 @@ export default {
           currency: this.proof.currency,
         };
       }
+    },
+    getPredictedProductCode(predictedData) {
+      // prefer the barcode read on the receipt (if valid),
+      // fallback to the barcode found by the backend (via existing prices with the same product name)
+      if (predictedData.product_code) {
+        const productCode = barcode_utils.normalizeBarcode(
+          barcode_utils.cleanBarcode(String(predictedData.product_code)),
+        );
+        if (barcode_utils.isBarcodeValid(productCode)) {
+          return productCode;
+        }
+      }
+      return predictedData.predicted_product_code || null;
     },
     setTableRowClass(item) {
       // grey out existing prices
