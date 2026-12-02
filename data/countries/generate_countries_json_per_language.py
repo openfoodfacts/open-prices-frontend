@@ -51,7 +51,7 @@ def write_countries_to_files(countries, languages: list[dict[str, Any]]):
         # order by name
         language_countries = sorted(language_countries, key=lambda x: x['name'])
         # write to file
-        with open(f"src/data/countries/{language['code']}.json", "w") as f:
+        with open(f"src/data/countries/{language['code']}.json", "w", encoding="utf-8") as f:
             json.dump(language_countries, f, ensure_ascii=False)
 
 

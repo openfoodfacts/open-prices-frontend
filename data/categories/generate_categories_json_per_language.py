@@ -185,7 +185,7 @@ def write_categories_to_files(
         # order by name
         language_categories = sorted(language_categories, key=lambda x: x["name"])
         # write to file
-        with open(OUTPUT_PATH / f"{language_code}.json", "w") as f:
+        with open(OUTPUT_PATH / f"{language_code}.json", "w", encoding="utf-8") as f:
             json.dump(language_categories, f, ensure_ascii=False)
 
 

@@ -55,7 +55,7 @@ def write_labels_to_files(labels, languages: list[dict[str, Any]]):
         # order by name
         language_labels = sorted(language_labels, key=lambda x: x['name'])
         # write to file
-        with open(f"src/data/labels/{language['code']}.json", "w") as f:
+        with open(f"src/data/labels/{language['code']}.json", "w", encoding="utf-8") as f:
             json.dump(language_labels, f, ensure_ascii=False)
 
 
