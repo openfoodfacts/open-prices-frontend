@@ -91,7 +91,7 @@ def write_languages_to_file(languages):
     # order by code
     languages = sorted(languages, key=lambda x: x['code'])
     # write to file
-    with open(OUTPUT_FILE, "w", encoding="utf8") as f:
+    with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
         json.dump(languages, f, ensure_ascii=False, indent=4)
 
 

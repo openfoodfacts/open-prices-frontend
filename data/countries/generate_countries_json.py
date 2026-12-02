@@ -18,7 +18,7 @@ OUTPUT_PATH = repo_path / "src/data/countries.json"
 
 
 def read_csv(filepath, delimiter=","):
-    with open(filepath, newline="") as csvfile:
+    with open(filepath, newline="", encoding="utf-8") as csvfile:
         reader = csv.DictReader(csvfile, delimiter=delimiter)
         return list(reader)
 
@@ -93,6 +93,6 @@ if __name__ == "__main__":
     countries = sorted(countries, key=lambda x: x["country_code_2"])
 
     # Step 4: write countries to file
-    with open(OUTPUT_PATH, "w") as f:
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         json.dump(countries, f, ensure_ascii=False, indent=4)
     print(f"Done! Wrote to {OUTPUT_PATH}")

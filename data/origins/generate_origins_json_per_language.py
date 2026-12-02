@@ -73,7 +73,7 @@ def write_origins_to_files(origins, languages: list[dict[str, Any]]):
         # order by name
         language_origins = sorted(language_origins, key=lambda x: x['name'])
         # write to file
-        with open(f"src/data/origins/{language['code']}.json", "w") as f:
+        with open(f"src/data/origins/{language['code']}.json", "w", encoding="utf-8") as f:
             json.dump(language_origins, f, ensure_ascii=False)
 
 

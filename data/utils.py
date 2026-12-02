@@ -5,7 +5,7 @@ from openfoodfacts.taxonomy import Taxonomy, TaxonomyNode
 
 
 def read_json(filepath):
-    with open(filepath) as jsonfile:
+    with open(filepath, encoding="utf-8") as jsonfile:
         return json.load(jsonfile)
 
 
