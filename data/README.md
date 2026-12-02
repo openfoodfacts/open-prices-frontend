@@ -49,10 +49,10 @@ What it does:
 
 ### Stats
 
-- Last run: 2026-11-22
-- Input (OFF taxonomy): 14957 categories
-- Input (OPF taxonomy): 5560 categories
-- Output (JSON): 3302 categories x 150 languages
+- Last run: 2026-11-29
+- Input (OFF taxonomy): 14976 categories
+- Input (OPF taxonomy): 5564 categories
+- Output (JSON): 3326 categories x 150 languages
 
 ## Countries (with translations)
 
@@ -79,7 +79,7 @@ What it does:
 
 ### Stats
 
-- Last run: 2026-11-22
+- Last run: 2026-11-29
 - Input (Taxonomy): 268 countries
 - Output (JSON): 252 countries x 150 languages
 
@@ -142,7 +142,7 @@ What it does:
 
 ### Stats
 
-- Last run: 2026-11-22
+- Last run: 2026-11-29
 - Input (Taxonomy): 3083 labels
 - Output (JSON): 1 labels x 150 languages
 
@@ -173,7 +173,7 @@ What it does:
 
 ### Stats
 
-- Last run: 2026-11-22
+- Last run: 2026-11-29
 - Input (Taxonomy): 189 languages
 - Output (JSON): 189 languages x 150 languages
 
@@ -214,6 +214,6 @@ What it does:
 
 ### Stats
 
-- Last run: 2026-11-22
+- Last run: 2026-11-29
 - Input (Taxonomy): 722 origins
 - Output (JSON): 264 origins x 150 languages
