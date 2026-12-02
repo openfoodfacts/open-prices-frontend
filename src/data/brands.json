@@ -122,6 +122,13 @@
         ]
     },
     {
+        "id": "xx:a-vogel",
+        "name": "A.Vogel",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:aashirvaad",
         "name": "Aashirvaad",
         "sources": [
@@ -203,6 +210,20 @@
         ]
     },
     {
+        "id": "xx:accro",
+        "name": "Accro",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:acecook",
+        "name": "Acecook",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:aco",
         "name": "ACO",
         "sources": [
@@ -241,6 +262,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:adams",
+        "name": "Adams",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -302,6 +330,20 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:agidra",
+        "name": "Agidra",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:agis",
+        "name": "Agis",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -634,6 +676,13 @@
         ]
     },
     {
+        "id": "xx:aloha",
+        "name": "Aloha",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:alouette",
         "name": "alouette",
         "sources": [
@@ -676,6 +725,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:alpina-savoie",
+        "name": "Alpina Savoie",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -740,6 +796,13 @@
         ]
     },
     {
+        "id": "xx:altho",
+        "name": "Altho",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:altiflore",
         "name": "Altiflore",
         "sources": [
@@ -758,6 +821,13 @@
         ]
     },
     {
+        "id": "xx:alvalle",
+        "name": "Alvalle",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:alverde-naturkosmetik",
         "name": "alverde NATURKOSMETIK",
         "sources": [
@@ -771,6 +841,13 @@
         "name": "Always",
         "sources": [
             "opf"
+        ]
+    },
+    {
+        "id": "xx:alelor",
+        "name": "Alélor",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -846,6 +923,13 @@
         ]
     },
     {
+        "id": "xx:american-style",
+        "name": "American Style",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:amora",
         "name": "Amora",
         "sources": [
@@ -888,6 +972,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:ancel",
+        "name": "Ancel",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -1289,6 +1380,13 @@
         ]
     },
     {
+        "id": "xx:artisana-organics",
+        "name": "Artisana Organics",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:artist",
         "name": "ARTIST",
         "sources": [
@@ -1349,6 +1447,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:astruc",
+        "name": "Astruc",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -1467,6 +1572,13 @@
         ]
     },
     {
+        "id": "xx:aunt-mabel-s",
+        "name": "Aunt Mabel's",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:aupres",
         "name": "Aupres",
         "sources": [
@@ -1558,6 +1670,13 @@
         ]
     },
     {
+        "id": "xx:azura",
+        "name": "Azura",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "fr:azzedine-alaia",
         "name": "Azzedine Alaïa",
         "sources": [
@@ -1571,6 +1690,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:baby-coque",
+        "name": "Baby Coque",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -1637,6 +1763,13 @@
         ]
     },
     {
+        "id": "xx:bachan-s",
+        "name": "Bachan's",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:back-family",
         "name": "Back Family",
         "sources": [
@@ -1661,6 +1794,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:badia",
+        "name": "Badia",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -1700,12 +1840,26 @@
         ]
     },
     {
+        "id": "xx:bahlsen",
+        "name": "Bahlsen",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:baileys",
         "name": "Baileys",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:bakehuset",
+        "name": "Bakehuset",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -1733,6 +1887,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:balconi",
+        "name": "Balconi",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -1779,12 +1940,33 @@
         ]
     },
     {
+        "id": "xx:balocco",
+        "name": "Balocco",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:bama",
+        "name": "Bama",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:banana-manjū",
         "name": "Banana Manjū",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:banania",
+        "name": "Banania",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -1806,12 +1988,26 @@
         ]
     },
     {
+        "id": "xx:banquet",
+        "name": "Banquet",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:bar-one",
         "name": "Bar One",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:barco",
+        "name": "Barco",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -1885,6 +2081,13 @@
         ]
     },
     {
+        "id": "xx:barney-butter",
+        "name": "Barney Butter",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:baron-de-lestac",
         "name": "Baron de Lestac",
         "sources": [
@@ -1948,6 +2151,13 @@
         ]
     },
     {
+        "id": "xx:baton-rouge",
+        "name": "Baton Rouge",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:battery",
         "name": "Battery",
         "sources": [
@@ -1975,12 +2185,26 @@
         ]
     },
     {
+        "id": "xx:bauli",
+        "name": "Bauli",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:bavaria",
         "name": "Bavaria",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:baxt",
+        "name": "Baxt",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -2131,6 +2355,13 @@
         ]
     },
     {
+        "id": "xx:belin",
+        "name": "Belin",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:bella-casa",
         "name": "Bella Casa",
         "sources": [
@@ -2146,6 +2377,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:bellasan",
+        "name": "Bellasan",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -2212,6 +2450,13 @@
         ]
     },
     {
+        "id": "xx:benco",
+        "name": "Benco",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:berchtesgadener-land",
         "name": "Berchtesgadener Land",
         "sources": [
@@ -2248,6 +2493,13 @@
         ]
     },
     {
+        "id": "xx:berthas",
+        "name": "Berthas",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:bertolli",
         "name": "Bertolli",
         "sources": [
@@ -2281,6 +2533,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:beste-ernte",
+        "name": "Beste Ernte",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -2353,6 +2612,27 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:beyer",
+        "name": "Beyer",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:beyond-good",
+        "name": "Beyond Good",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:beyond-meat",
+        "name": "Beyond Meat",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -2485,12 +2765,40 @@
         ]
     },
     {
+        "id": "xx:bimbo",
+        "name": "Bimbo",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:bio",
         "name": "Bio",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:bio-gustiamo",
+        "name": "Bio Gustiamo",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:bio-naturae",
+        "name": "Bio Naturae",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:bio-organic",
+        "name": "Bio Organic",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -2528,12 +2836,26 @@
         ]
     },
     {
+        "id": "xx:bio-soleil",
+        "name": "Bio Soleil",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:bio-today",
         "name": "Bio Today",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:bio-verde",
+        "name": "Bio Verde",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -2556,12 +2878,26 @@
         ]
     },
     {
+        "id": "xx:biobleud",
+        "name": "Biobleud",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:biocoop",
         "name": "Biocoop",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:biofournil",
+        "name": "Biofournil",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -2662,12 +2998,26 @@
         ]
     },
     {
+        "id": "xx:biscoteria",
+        "name": "Biscoteria",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:biscotto",
         "name": "Biscotto",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:biscuiterie-de-l-abbaye",
+        "name": "Biscuiterie de l'Abbaye",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -2818,6 +3168,13 @@
         ]
     },
     {
+        "id": "xx:blue-dragon",
+        "name": "Blue Dragon",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:blue-riband-biscuit",
         "name": "Blue Riband biscuit",
         "sources": [
@@ -2840,6 +3197,13 @@
         "name": "Blue Star",
         "sources": [
             "obf"
+        ]
+    },
+    {
+        "id": "xx:blue-stripes",
+        "name": "Blue Stripes",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -2967,6 +3331,13 @@
         ]
     },
     {
+        "id": "xx:bolthouse-farms",
+        "name": "Bolthouse Farms",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:boltsi",
         "name": "Boltsi",
         "sources": [
@@ -3046,6 +3417,13 @@
         ]
     },
     {
+        "id": "xx:boni",
+        "name": "Boni",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:bonifaz-kohler",
         "name": "Bonifaz Kohler",
         "sources": [
@@ -3096,6 +3474,13 @@
         "name": "Boraxo",
         "sources": [
             "obf"
+        ]
+    },
+    {
+        "id": "xx:borde",
+        "name": "Borde",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -3181,6 +3566,13 @@
         ]
     },
     {
+        "id": "xx:botticelli",
+        "name": "Botticelli",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:boulangerie-grissol",
         "name": "Boulangerie Grissol",
         "sources": [
@@ -3250,6 +3642,20 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:bragg",
+        "name": "Bragg",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:brain-blasterz",
+        "name": "Brain Blasterz",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -3483,6 +3889,20 @@
         ]
     },
     {
+        "id": "xx:brianna-s",
+        "name": "Brianna's",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:briau",
+        "name": "Briau",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:bridel",
         "name": "Bridel",
         "sources": [
@@ -3526,6 +3946,13 @@
         ]
     },
     {
+        "id": "xx:brioches-fonteneau",
+        "name": "Brioches Fonteneau",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:britannia",
         "name": "Britannia",
         "sources": [
@@ -3550,6 +3977,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:brousse-fils",
+        "name": "Brousse & Fils",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -3657,6 +4091,13 @@
         ]
     },
     {
+        "id": "xx:brynild",
+        "name": "Brynild",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:bramhults",
         "name": "Brämhults",
         "sources": [
@@ -3690,6 +4131,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:buitoni",
+        "name": "Buitoni",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -3779,6 +4227,13 @@
         ]
     },
     {
+        "id": "xx:bush-s-best",
+        "name": "Bush's Best",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:bushmills",
         "name": "Bushmills",
         "sources": [
@@ -3842,6 +4297,13 @@
         ]
     },
     {
+        "id": "xx:bedros",
+        "name": "Bédros",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:beghin-say",
         "name": "Béghin Say",
         "sources": [
@@ -3860,12 +4322,26 @@
         ]
     },
     {
+        "id": "xx:benenuts",
+        "name": "Bénénuts",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:boklunder",
         "name": "Böklunder",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:burger",
+        "name": "Bürger",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -3918,6 +4394,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:cadbury",
+        "name": "Cadbury",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -4063,6 +4546,13 @@
         ]
     },
     {
+        "id": "xx:california-olive-ranch",
+        "name": "California Olive Ranch",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:calippo",
         "name": "Calippo",
         "sources": [
@@ -4162,6 +4652,13 @@
         ]
     },
     {
+        "id": "xx:canderel",
+        "name": "Canderel",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:candia",
         "name": "Candia",
         "sources": [
@@ -4180,6 +4677,13 @@
         ]
     },
     {
+        "id": "xx:candy-people",
+        "name": "Candy People",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:candy-up",
         "name": "Candy'Up",
         "sources": [
@@ -4195,6 +4699,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:canyon-bakehouse",
+        "name": "Canyon Bakehouse",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -4306,6 +4817,13 @@
         ]
     },
     {
+        "id": "xx:carambar",
+        "name": "Carambar",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:caramilk",
         "name": "Caramilk",
         "sources": [
@@ -4315,12 +4833,26 @@
         ]
     },
     {
+        "id": "xx:carapelli",
+        "name": "Carapelli",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:caraibos",
         "name": "Caraïbos",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:carbone",
+        "name": "Carbone",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -4424,6 +4956,13 @@
         ]
     },
     {
+        "id": "xx:carrefour-kids",
+        "name": "Carrefour Kids",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:carrefour-le-marche",
         "name": "Carrefour Le Marché",
         "sources": [
@@ -4457,6 +4996,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:carrefour-veggie",
+        "name": "Carrefour Veggie",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -4699,6 +5245,13 @@
         ]
     },
     {
+        "id": "xx:cento",
+        "name": "Cento",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:central-dairies",
         "name": "Central Dairies",
         "sources": [
@@ -4755,6 +5308,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:chaleur-creole",
+        "name": "Chaleur Créole",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -4849,6 +5409,20 @@
         ]
     },
     {
+        "id": "xx:charles-antona",
+        "name": "Charles Antona",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:charles-vignon",
+        "name": "Charles Vignon",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:charleston-chew",
         "name": "Charleston Chew",
         "sources": [
@@ -4930,6 +5504,13 @@
         ]
     },
     {
+        "id": "xx:cheetos",
+        "name": "Cheetos",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:cheez-whiz",
         "name": "Cheez Whiz",
         "sources": [
@@ -4954,6 +5535,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:chef-boyardee",
+        "name": "Chef Boyardee",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -4990,6 +5578,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:cherry-rocher",
+        "name": "Cherry Rocher",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -5164,6 +5759,13 @@
         ]
     },
     {
+        "id": "xx:choceur",
+        "name": "Choceur",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:chocheur",
         "name": "Chocheur",
         "sources": [
@@ -5206,6 +5808,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:chocolove",
+        "name": "Chocolove",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -5254,12 +5863,26 @@
         ]
     },
     {
+        "id": "xx:cholula",
+        "name": "Cholula",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:chomp",
         "name": "Chomp",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:chosen-foods",
+        "name": "Chosen Foods",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -5272,12 +5895,26 @@
         ]
     },
     {
+        "id": "xx:chuao-chocolatier",
+        "name": "Chuao Chocolatier",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:chuckles",
         "name": "Chuckles",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:chupa-chups",
+        "name": "Chupa Chups",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -5396,6 +6033,13 @@
         ]
     },
     {
+        "id": "xx:ciro",
+        "name": "Ciro",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:citterio",
         "name": "Citterio",
         "sources": [
@@ -5457,6 +6101,13 @@
         ]
     },
     {
+        "id": "xx:classic-foods-of-america",
+        "name": "Classic Foods of America",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:classico",
         "name": "Classico",
         "sources": [
@@ -5493,6 +6144,13 @@
         ]
     },
     {
+        "id": "xx:clif",
+        "name": "Clif",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:clin",
         "name": "Clin",
         "sources": [
@@ -5524,6 +6182,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:clovis",
+        "name": "Clovis",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -5574,6 +6239,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:clement-faugier",
+        "name": "Clément Faugier",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -5649,6 +6321,13 @@
         ]
     },
     {
+        "id": "xx:cocorette",
+        "name": "Cocorette",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:coffee-crisp",
         "name": "Coffee Crisp",
         "sources": [
@@ -5696,6 +6375,20 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:colman-s",
+        "name": "Colman's",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:colona",
+        "name": "Colona",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -5842,10 +6535,31 @@
         ]
     },
     {
+        "id": "xx:comptoir-du-grain",
+        "name": "Comptoir du Grain",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:conejo",
         "name": "Conejo",
         "sources": [
             "obf"
+        ]
+    },
+    {
+        "id": "xx:confiseo",
+        "name": "Confiséo",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:confit-de-provence",
+        "name": "Confit de Provence",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -5948,12 +6662,26 @@
         ]
     },
     {
+        "id": "xx:coop-dagens",
+        "name": "Coop Dagens",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:coop-naturaplan",
         "name": "Coop naturaplan",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:copains-copines",
+        "name": "Copains Copines",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -6020,6 +6748,13 @@
         ]
     },
     {
+        "id": "xx:corny",
+        "name": "Corny",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:corona",
         "name": "Corona",
         "sources": [
@@ -6069,6 +6804,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:couleurs-vives",
+        "name": "Couleurs Vives",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -6205,6 +6947,13 @@
         ]
     },
     {
+        "id": "xx:crespo",
+        "name": "Crespo",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:crispy-critters",
         "name": "Crispy Critters",
         "sources": [
@@ -6230,12 +6979,40 @@
         ]
     },
     {
+        "id": "xx:croc-frais",
+        "name": "Croc'frais",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:crofter-s",
+        "name": "Crofter's",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:croma",
         "name": "Croma",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:croustipate",
+        "name": "Croustipate",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:croustisud",
+        "name": "CroustiSud",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -6284,6 +7061,13 @@
         ]
     },
     {
+        "id": "xx:crealine",
+        "name": "Créaline",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "fr:createurs-de-beaute",
         "name": "Créateurs de Beauté",
         "sources": [
@@ -6313,6 +7097,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:cucina-nobile",
+        "name": "Cucina Nobile",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -6361,6 +7152,13 @@
         ]
     },
     {
+        "id": "xx:curly",
+        "name": "Curly",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:curly-wurly",
         "name": "Curly Wurly",
         "sources": [
@@ -6379,12 +7177,33 @@
         ]
     },
     {
+        "id": "xx:cemoi",
+        "name": "Cémoi",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:cereal-bio",
         "name": "Céréal Bio",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:cerealpes",
+        "name": "Céréalpes",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:cerebos",
+        "name": "Cérébos",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -6421,6 +7240,34 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:cote-marche",
+        "name": "Côté Marché",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:cote-snack",
+        "name": "Côté Snack",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:cote-table",
+        "name": "Côté Table",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:coeur-d-aveyron",
+        "name": "Cœur d'Aveyron",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -6483,6 +7330,20 @@
         ]
     },
     {
+        "id": "xx:daco-bello",
+        "name": "Daco Bello",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:daddy",
+        "name": "Daddy",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:daelmans",
         "name": "Daelmans",
         "sources": [
@@ -6525,6 +7386,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:daim",
+        "name": "Daim",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -6573,6 +7441,13 @@
         ]
     },
     {
+        "id": "xx:daisuki",
+        "name": "Daisuki",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:daisy",
         "name": "Daisy",
         "sources": [
@@ -6606,6 +7481,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:dame-besson",
+        "name": "Dame Besson",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -6706,12 +7588,33 @@
         ]
     },
     {
+        "id": "xx:darbo",
+        "name": "Darbo",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:dardenne",
+        "name": "Dardenne",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:dare",
         "name": "Dare",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:dari",
+        "name": "Dari",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -6746,6 +7649,20 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:dave-s-gourmet",
+        "name": "Dave's Gourmet",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:dave-s-killer-bread",
+        "name": "Dave's Killer Bread",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -6837,6 +7754,13 @@
         ]
     },
     {
+        "id": "xx:deep-indian-kitchen",
+        "name": "Deep Indian Kitchen",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:degree",
         "name": "Degree",
         "sources": [
@@ -6907,6 +7831,13 @@
         ]
     },
     {
+        "id": "xx:delacre",
+        "name": "Delacre",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:deli-best",
         "name": "Deli Best",
         "sources": [
@@ -6922,6 +7853,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:deli-s-world",
+        "name": "Deli's World",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -6979,12 +7917,26 @@
         ]
     },
     {
+        "id": "xx:delikato",
+        "name": "Delikato",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:delirium",
         "name": "Delirium",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:delouis",
+        "name": "Delouis",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -7022,6 +7974,13 @@
         ]
     },
     {
+        "id": "xx:delverde",
+        "name": "Delverde",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:demae-itcho",
         "name": "Demae Itcho",
         "sources": [
@@ -7037,6 +7996,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:den-stolte-hane",
+        "name": "Den Stolte Hane",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -7129,6 +8095,13 @@
         ]
     },
     {
+        "id": "xx:dessert-factory",
+        "name": "Dessert Factory",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:destination",
         "name": "Destination",
         "sources": [
@@ -7142,6 +8115,13 @@
         "name": "Dettol",
         "sources": [
             "opf"
+        ]
+    },
+    {
+        "id": "xx:develey",
+        "name": "Develey",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -7279,6 +8259,13 @@
         ]
     },
     {
+        "id": "xx:direct-producteurs-fruits-secs",
+        "name": "Direct Producteurs Fruits Secs",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:disaronno",
         "name": "Disaronno",
         "sources": [
@@ -7335,12 +8322,26 @@
         ]
     },
     {
+        "id": "xx:dole",
+        "name": "Dole",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:doll-instant-noodle",
         "name": "Doll Instant Noodle",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:dolmio",
+        "name": "Dolmio",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -7459,6 +8460,13 @@
         ]
     },
     {
+        "id": "xx:douceur-du-verger",
+        "name": "Douceur du Verger",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:doussy",
         "name": "doussy",
         "sources": [
@@ -7550,6 +8558,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:dreistern",
+        "name": "Dreistern",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -7835,6 +8850,13 @@
         ]
     },
     {
+        "id": "xx:e-wedel",
+        "name": "E. Wedel",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:eaglobe",
         "name": "EAGLOBE",
         "sources": [
@@ -7868,6 +8890,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:eat-natural",
+        "name": "Eat Natural",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -7930,6 +8959,13 @@
         ]
     },
     {
+        "id": "xx:ecochard",
+        "name": "Ecochard",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:ecomil",
         "name": "Ecomil",
         "sources": [
@@ -7988,6 +9024,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:edmond-fallot",
+        "name": "Edmond Fallot",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -8081,6 +9124,13 @@
         ]
     },
     {
+        "id": "xx:eifrisch",
+        "name": "Eifrisch",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:eight-o-clock",
         "name": "Eight O'Clock",
         "sources": [
@@ -8132,6 +9182,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:el-yucateco",
+        "name": "El Yucateco",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -8239,6 +9296,13 @@
         ]
     },
     {
+        "id": "xx:endangered-species-chocolate",
+        "name": "Endangered Species Chocolate",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:enerbio",
         "name": "enerBIO",
         "sources": [
@@ -8279,6 +9343,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:ensoleil-ade",
+        "name": "Ensoleil'ade",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -8331,6 +9402,27 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:equador",
+        "name": "Equador",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:equal-exchange",
+        "name": "Equal Exchange",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:eridanous",
+        "name": "Eridanous",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -8517,6 +9609,13 @@
         ]
     },
     {
+        "id": "xx:exotic-food",
+        "name": "Exotic Food",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:expert-club",
         "name": "Expert Club",
         "sources": [
@@ -8671,6 +9770,13 @@
         ]
     },
     {
+        "id": "xx:famille-michaud",
+        "name": "Famille Michaud",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:famous",
         "name": "Famous",
         "sources": [
@@ -8713,6 +9819,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:farmer-naturals",
+        "name": "Farmer Naturals",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -8806,6 +9919,13 @@
         ]
     },
     {
+        "id": "xx:feastables",
+        "name": "Feastables",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:febreze",
         "name": "febreze",
         "sources": [
@@ -8822,6 +9942,13 @@
         ]
     },
     {
+        "id": "xx:feed",
+        "name": "Feed",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:felix",
         "name": "Felix",
         "sources": [
@@ -8835,6 +9962,20 @@
         "name": "Fels-Naptha",
         "sources": [
             "obf"
+        ]
+    },
+    {
+        "id": "xx:ferme-d-anchin",
+        "name": "Ferme d'Anchin",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:ferme-des-longs-pres",
+        "name": "Ferme des Longs-Prés",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -8913,6 +10054,13 @@
         ]
     },
     {
+        "id": "xx:filet-bleu",
+        "name": "Filet Bleu",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:filipinos",
         "name": "Filipinos",
         "sources": [
@@ -8937,6 +10085,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:fini",
+        "name": "Fini",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -9019,6 +10174,13 @@
         ]
     },
     {
+        "id": "xx:fisherman-s-friend",
+        "name": "Fisherman's Friend",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:fiskemannen",
         "name": "Fiskemannen",
         "sources": [
@@ -9037,10 +10199,24 @@
         ]
     },
     {
+        "id": "xx:fix-fogg",
+        "name": "Fix & Fogg",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:fix-polvo",
         "name": "Fix Polvo",
         "sources": [
             "obf"
+        ]
+    },
+    {
+        "id": "xx:fjordland",
+        "name": "Fjordland",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -9141,10 +10317,31 @@
         ]
     },
     {
+        "id": "xx:florette",
+        "name": "Florette",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "fr:fluoryl",
         "name": "Fluoryl",
         "sources": [
             "obf"
+        ]
+    },
+    {
+        "id": "xx:fly-by-jing",
+        "name": "Fly By Jing",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:flying-goose",
+        "name": "Flying Goose",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -9220,6 +10417,20 @@
         ]
     },
     {
+        "id": "xx:food-for-life",
+        "name": "Food For Life",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:foodman",
+        "name": "FoodMan",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:foodmaster",
         "name": "FoodMaster",
         "sources": [
@@ -9253,6 +10464,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:fortwenger",
+        "name": "Fortwenger",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -9317,12 +10535,26 @@
         ]
     },
     {
+        "id": "xx:frank-s-redhot",
+        "name": "Frank's RedHot",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:franprix",
         "name": "Franprix",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:franprix-bio",
+        "name": "Franprix Bio",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -9368,6 +10600,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:freia",
+        "name": "Freia",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -9429,6 +10668,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:frey",
+        "name": "Frey",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -9513,12 +10759,26 @@
         ]
     },
     {
+        "id": "xx:frisk",
+        "name": "Frisk",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:fritos",
         "name": "Fritos",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:frontier-co-op",
+        "name": "Frontier Co-op",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -9558,6 +10818,13 @@
         ]
     },
     {
+        "id": "xx:frosta-chips",
+        "name": "Frosta Chips",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:frosted-flakes",
         "name": "Frosted Flakes",
         "sources": [
@@ -9591,6 +10858,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:fruidor",
+        "name": "Fruidor",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -9675,6 +10949,13 @@
         ]
     },
     {
+        "id": "xx:fuchs",
+        "name": "Fuchs",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:fud",
         "name": "FUD",
         "sources": [
@@ -9708,6 +10989,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:funky-veggie",
+        "name": "Funky Veggie",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -9794,6 +11082,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:gaia",
+        "name": "Gaia",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -9914,6 +11209,13 @@
         ]
     },
     {
+        "id": "xx:garbit",
+        "name": "Garbit",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:gardein",
         "name": "Gardein",
         "sources": [
@@ -10027,6 +11329,13 @@
         ]
     },
     {
+        "id": "xx:genusswelt",
+        "name": "Genusswelt",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:georges-duboeuf",
         "name": "Georges Duboeuf",
         "sources": [
@@ -10042,6 +11351,20 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:gerlinea",
+        "name": "Gerlinéa",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:germline",
+        "name": "Germline",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -10078,6 +11401,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:ghirardelli",
+        "name": "Ghirardelli",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -10160,6 +11490,13 @@
         ]
     },
     {
+        "id": "xx:giraudet",
+        "name": "Giraudet",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:glen-crinan",
         "name": "Glen Crinan",
         "sources": [
@@ -10235,6 +11572,13 @@
         ]
     },
     {
+        "id": "xx:go-bio",
+        "name": "Go Bio",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:go-nuts",
         "name": "Go Nuts",
         "sources": [
@@ -10277,6 +11621,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:gogreen",
+        "name": "GoGreen",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -10352,6 +11703,13 @@
         ]
     },
     {
+        "id": "xx:golden-toast",
+        "name": "Golden Toast",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:goldfield",
         "name": "Goldfield",
         "sources": [
@@ -10394,6 +11752,20 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:gomacro",
+        "name": "GoMacro",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:goman",
+        "name": "Goman",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -10442,6 +11814,13 @@
         ]
     },
     {
+        "id": "xx:goodles",
+        "name": "Goodles",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:googoo-cluster",
         "name": "GooGoo Cluster",
         "sources": [
@@ -10469,12 +11848,33 @@
         ]
     },
     {
+        "id": "xx:goya",
+        "name": "Goya",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:grafenwalder",
         "name": "Grafenwalder",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:grafschafter",
+        "name": "Grafschafter",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:grain-de-frais",
+        "name": "Grain de Frais",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -10487,12 +11887,26 @@
         ]
     },
     {
+        "id": "xx:graines-d-alisa",
+        "name": "Graines d'Alisa",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:grainway",
         "name": "Grainway",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:grainea",
+        "name": "Grainéa",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -10559,6 +11973,13 @@
         ]
     },
     {
+        "id": "xx:granoro",
+        "name": "Granoro",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:grans",
         "name": "Grans",
         "sources": [
@@ -10613,12 +12034,33 @@
         ]
     },
     {
+        "id": "xx:graza",
+        "name": "Graza",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:great-ocean-road",
         "name": "Great Ocean Road",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:great-value",
+        "name": "Great Value",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:green-giant",
+        "name": "Green Giant",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -10798,12 +12240,26 @@
         ]
     },
     {
+        "id": "xx:guittard",
+        "name": "Guittard",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:gulden-s",
         "name": "Gulden's",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:gullon",
+        "name": "Gullón",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -10825,12 +12281,26 @@
         ]
     },
     {
+        "id": "xx:gusti-amo",
+        "name": "Gusti Amo",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:gustoland",
         "name": "Gustoland",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:gut-bio",
+        "name": "Gut Bio",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -10888,6 +12358,13 @@
         ]
     },
     {
+        "id": "xx:geant-vert",
+        "name": "Géant Vert",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:gerard-bertrand",
         "name": "Gérard Bertrand",
         "sources": [
@@ -10901,6 +12378,13 @@
         "name": "göt2b",
         "sources": [
             "obf"
+        ]
+    },
+    {
+        "id": "xx:gu",
+        "name": "Gü",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -10952,6 +12436,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:hafner",
+        "name": "Hafner",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -11034,6 +12525,13 @@
         ]
     },
     {
+        "id": "xx:hamker",
+        "name": "Hamker",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:hanazono-dango",
         "name": "Hanazono Dango",
         "sources": [
@@ -11088,6 +12586,20 @@
         ]
     },
     {
+        "id": "xx:happy-bio",
+        "name": "Happy Bio",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:happy-egg-co",
+        "name": "Happy Egg Co",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:happyvore",
         "name": "HappyVore",
         "sources": [
@@ -11130,6 +12642,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:harry",
+        "name": "Harry",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -11193,6 +12712,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:haudecoeur",
+        "name": "Haudecoeur",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -11433,6 +12959,13 @@
         ]
     },
     {
+        "id": "xx:hengstenberg",
+        "name": "Hengstenberg",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:henkel",
         "name": "Henkel",
         "sources": [
@@ -11477,6 +13010,13 @@
         ]
     },
     {
+        "id": "xx:herdez",
+        "name": "Herdez",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:hereford",
         "name": "Hereford",
         "sources": [
@@ -11492,6 +13032,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:hershey-s",
+        "name": "Hershey's",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -11531,6 +13078,20 @@
         ]
     },
     {
+        "id": "xx:heudebert",
+        "name": "Heudebert",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:heura",
+        "name": "Heura",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "fr:hextril",
         "name": "Hextril",
         "sources": [
@@ -11547,10 +13108,16 @@
         ]
     },
     {
+        "id": "xx:hidden-valley",
+        "name": "Hidden Valley",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:hidden-valley-ranch-dressing",
         "name": "Hidden Valley Ranch Dressing",
         "sources": [
-            "off",
             "obf",
             "opf"
         ]
@@ -11562,6 +13129,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:hikari-miso",
+        "name": "Hikari Miso",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -11634,6 +13208,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:hofer-marktplatz",
+        "name": "Hofer Marktplatz",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -11842,6 +13423,13 @@
         ]
     },
     {
+        "id": "xx:hu",
+        "name": "Hu",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:hub-city-fisheries",
         "name": "Hub City Fisheries",
         "sources": [
@@ -11851,12 +13439,26 @@
         ]
     },
     {
+        "id": "xx:hugo",
+        "name": "Hugo",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:hula-hoops",
         "name": "Hula Hoops",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:hunt-s",
+        "name": "Hunt's",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -11873,6 +13475,13 @@
         "name": "Hurricane",
         "sources": [
             "obf"
+        ]
+    },
+    {
+        "id": "xx:huy-fong-foods",
+        "name": "Huy Fong Foods",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -12097,6 +13706,20 @@
         ]
     },
     {
+        "id": "xx:idun",
+        "name": "Idun",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:igiri",
+        "name": "iGiRi",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:iglo",
         "name": "Iglo",
         "sources": [
@@ -12180,6 +13803,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:impossible",
+        "name": "Impossible",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -12315,6 +13945,13 @@
         ]
     },
     {
+        "id": "xx:iris",
+        "name": "Iris",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:irresistibles",
         "name": "Irresistibles",
         "sources": [
@@ -12445,6 +14082,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:isostar",
+        "name": "Isostar",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -12644,6 +14288,13 @@
         ]
     },
     {
+        "id": "xx:jacques-sablery",
+        "name": "Jacques Sablery",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:jacques-vabre",
         "name": "Jacques Vabre",
         "sources": [
@@ -12659,6 +14310,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:jacquot",
+        "name": "Jacquot",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -12716,6 +14374,13 @@
         ]
     },
     {
+        "id": "xx:jawo",
+        "name": "Jawo",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:jays-foods",
         "name": "Jays Foods",
         "sources": [
@@ -12731,6 +14396,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:jean-martin",
+        "name": "Jean Martin",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -12996,6 +14668,13 @@
         ]
     },
     {
+        "id": "xx:joyfuel",
+        "name": "Joyfuel",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:joyride-sweets",
         "name": "Joyride Sweets",
         "sources": [
@@ -13029,6 +14708,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:juanita-s-foods",
+        "name": "Juanita's Foods",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -13164,6 +14850,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:jutro",
+        "name": "Jütro",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -13336,6 +15029,13 @@
         ]
     },
     {
+        "id": "xx:kambly",
+        "name": "Kambly",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:kame-manjū",
         "name": "Kame Manjū",
         "sources": [
@@ -13408,6 +15108,13 @@
         ]
     },
     {
+        "id": "xx:karelea",
+        "name": "Karéléa",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:kashi",
         "name": "Kashi",
         "sources": [
@@ -13423,6 +15130,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:katjes",
+        "name": "Katjes",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -13453,6 +15167,13 @@
         ]
     },
     {
+        "id": "xx:keebler",
+        "name": "Keebler",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:kellogg-s",
         "name": "Kellogg's",
         "sources": [
@@ -13472,10 +15193,24 @@
         ]
     },
     {
+        "id": "xx:ken-s-steak-house",
+        "name": "Ken's Steak House",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:kenra-professional",
         "name": "Kenra Professional",
         "sources": [
             "obf"
+        ]
+    },
+    {
+        "id": "xx:ker-cadelac",
+        "name": "Ker Cadélac",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -13531,12 +15266,26 @@
         ]
     },
     {
+        "id": "xx:kettle-fire",
+        "name": "Kettle & Fire",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:keventers",
         "name": "Keventers",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:kevin-s-natural-foods",
+        "name": "Kevin's Natural Foods",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -13628,6 +15377,20 @@
         ]
     },
     {
+        "id": "xx:kims",
+        "name": "Kims",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:kind",
+        "name": "KIND",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:kinder",
         "name": "Kinder",
         "sources": [
@@ -13679,6 +15442,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:kinder-s",
+        "name": "Kinder's",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -13771,7 +15541,6 @@
         "id": "xx:kit-kat",
         "name": "Kit Kat",
         "sources": [
-            "off",
             "obf",
             "opf"
         ]
@@ -13836,6 +15605,13 @@
         ]
     },
     {
+        "id": "xx:klimex",
+        "name": "Klimex",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:knockando",
         "name": "Knockando",
         "sources": [
@@ -13863,12 +15639,26 @@
         ]
     },
     {
+        "id": "xx:kodiak-cakes",
+        "name": "Kodiak Cakes",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:kofila",
         "name": "Kofila",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:kohberg",
+        "name": "Kohberg",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -13942,6 +15732,13 @@
         ]
     },
     {
+        "id": "xx:kornmuhle",
+        "name": "Kornmühle",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:kornspitz",
         "name": "Kornspitz",
         "sources": [
@@ -13993,6 +15790,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:kraft",
+        "name": "Kraft",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -14050,6 +15854,13 @@
         ]
     },
     {
+        "id": "xx:krisprolls",
+        "name": "Krisprolls",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:kriter",
         "name": "Kriter",
         "sources": [
@@ -14083,6 +15894,20 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:krema",
+        "name": "Kréma",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:kuchenmeister",
+        "name": "Kuchenmeister",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -14190,12 +16015,47 @@
         ]
     },
     {
+        "id": "xx:kolln",
+        "name": "Kölln",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:kuhlmann",
+        "name": "Kühlmann",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:kuhne",
+        "name": "Kühne",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:l-amandaie",
+        "name": "L'Amandaie",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:l-angelys",
         "name": "L'Angélys",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:l-artisan-tartineur",
+        "name": "L'Artisan Tartineur",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -14226,6 +16086,13 @@
         ]
     },
     {
+        "id": "xx:l-atelier-traiteur",
+        "name": "L'Atelier Traiteur",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:l-extra",
         "name": "L'Extra",
         "sources": [
@@ -14250,6 +16117,20 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:l-italie-des-pates",
+        "name": "L'Italie des Pâtes",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:l-italie-des-saveurs",
+        "name": "L'Italie des Saveurs",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -14354,12 +16235,40 @@
         ]
     },
     {
+        "id": "xx:l-epicier-du-monde",
+        "name": "L'Épicier du Monde",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:l-oeuf-de-la-porte-des-champs",
+        "name": "L'Œuf de la Porte des Champs",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:la-baleine",
         "name": "La Baleine",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:la-banane-francaise",
+        "name": "La Banane Française",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:la-belle-chaurienne",
+        "name": "La Belle Chaurienne",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -14387,6 +16296,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:la-campagna",
+        "name": "La Campagna",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -14426,12 +16342,68 @@
         ]
     },
     {
+        "id": "xx:la-compagnie-des-farines",
+        "name": "La Compagnie des Farines",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:la-compagnie-des-epices",
+        "name": "La Compagnie des Épices",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:la-conquete-des-saveurs",
+        "name": "La Conquête des Saveurs",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:la-costena",
+        "name": "La Costeña",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:la-crema-de-alva",
         "name": "La Crema de Alva",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:la-cuisine-d-autrefois",
+        "name": "La Cuisine d'Autrefois",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:la-cuisine-d-oceane",
+        "name": "La Cuisine d'Océane",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:la-doria",
+        "name": "La Doria",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:la-delicieuse",
+        "name": "La Délicieuse",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -14534,6 +16506,13 @@
         ]
     },
     {
+        "id": "xx:la-molisana",
+        "name": "La Molisana",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:la-mere-poulard",
         "name": "La Mère Poulard",
         "sources": [
@@ -14552,12 +16531,47 @@
         ]
     },
     {
+        "id": "xx:la-nouvelle-agriculture",
+        "name": "La Nouvelle Agriculture",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:la-paulina",
         "name": "La Paulina",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:la-perruche",
+        "name": "La Perruche",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:la-pie-qui-chante",
+        "name": "La Pie qui Chante",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:la-ponote",
+        "name": "La Ponote",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:la-potagere",
+        "name": "La Potagère",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -14586,6 +16600,13 @@
         ]
     },
     {
+        "id": "xx:la-teurgoule-de-cambremer",
+        "name": "La Teurgoule de Cambremer",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:la-tisaniere",
         "name": "La Tisanière",
         "sources": [
@@ -14599,6 +16620,13 @@
         "name": "La Toja",
         "sources": [
             "obf"
+        ]
+    },
+    {
+        "id": "xx:la-tourangelle",
+        "name": "La Tourangelle",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -14626,6 +16654,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:la-victoria",
+        "name": "La Victoria",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -14970,12 +17005,33 @@
         ]
     },
     {
+        "id": "xx:lantmannen",
+        "name": "Lantmännen",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:lao-gan-ma",
+        "name": "Lao Gan Ma",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:laphroaig",
         "name": "Laphroaig",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:lardina",
+        "name": "Lardina",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -15001,6 +17057,13 @@
         "name": "LASCAD",
         "sources": [
             "obf"
+        ]
+    },
+    {
+        "id": "xx:laselva",
+        "name": "Laselva",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -15047,6 +17110,13 @@
         ]
     },
     {
+        "id": "xx:lawry-s",
+        "name": "Lawry's",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:lay-s",
         "name": "Lay's",
         "sources": [
@@ -15083,10 +17153,38 @@
         ]
     },
     {
+        "id": "xx:le-bon-semeur",
+        "name": "Le Bon Semeur",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:le-bonheur-est-dans-le-pot",
+        "name": "Le bonheur est dans le pot",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:le-chat",
         "name": "Le Chat",
         "sources": [
             "obf"
+        ]
+    },
+    {
+        "id": "xx:le-coq-noir",
+        "name": "Le Coq Noir",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:le-delizie-di-mamma-puggia",
+        "name": "Le Delizie di Mamma Puggia",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -15117,12 +17215,40 @@
         ]
     },
     {
+        "id": "xx:le-guillou",
+        "name": "Le Guillou",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:le-gusto",
         "name": "Le Gusto",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:le-guerandais",
+        "name": "Le Guérandais",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:le-jardin-d-orante",
+        "name": "Le Jardin d'Orante",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:le-jardin-de-corentin",
+        "name": "Le Jardin de Corentin",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -15160,6 +17286,20 @@
         ]
     },
     {
+        "id": "xx:le-phare-du-cap-bon",
+        "name": "Le Phare du Cap Bon",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:le-renard",
+        "name": "Le Renard",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:le-rustique",
         "name": "Le Rustique",
         "sources": [
@@ -15178,6 +17318,13 @@
         ]
     },
     {
+        "id": "xx:le-ster",
+        "name": "Le Ster",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:le-tresor-des-dieux",
         "name": "Le Trésor des Dieux",
         "sources": [
@@ -15193,6 +17340,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:lea-perrins",
+        "name": "Lea & Perrins",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -15353,12 +17507,40 @@
         ]
     },
     {
+        "id": "xx:les-3-chouettes",
+        "name": "Les 3 Chouettes",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:les-caracteres",
         "name": "Les Caractères",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:les-compagnons-du-miel",
+        "name": "Les Compagnons du Miel",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:les-comtes-de-provence",
+        "name": "Les Comtes de Provence",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:les-confituriers-du-vieux-cherier",
+        "name": "Les Confituriers du Vieux Chérier",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -15371,12 +17553,26 @@
         ]
     },
     {
+        "id": "xx:les-crudettes",
+        "name": "Les Crudettes",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:les-creations",
         "name": "Les Créations",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:les-desserts-de-jo",
+        "name": "Les Desserts de Jo",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -15434,6 +17630,20 @@
         ]
     },
     {
+        "id": "xx:les-nicois",
+        "name": "Les Niçois",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:les-paysans-de-rougeline",
+        "name": "Les Paysans de Rougeline",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:les-pres-d-ariege",
         "name": "Les Prés d'Ariège",
         "sources": [
@@ -15452,12 +17662,26 @@
         ]
     },
     {
+        "id": "xx:les-ultragustatives",
+        "name": "Les Ultragustatives",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:les-eleveurs-vous-disent-merci",
         "name": "Les Éleveurs vous disent MERCI !",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:les-oeufs-de-chez-nous",
+        "name": "Les Œufs de chez Nous",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -15549,6 +17773,13 @@
         ]
     },
     {
+        "id": "xx:lieken",
+        "name": "Lieken",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:life",
         "name": "Life",
         "sources": [
@@ -15592,6 +17823,13 @@
         ]
     },
     {
+        "id": "xx:lightbody",
+        "name": "Lightbody",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:lightlife",
         "name": "LightLife",
         "sources": [
@@ -15607,6 +17845,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:lily-s",
+        "name": "Lily's",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -15716,6 +17961,13 @@
         ]
     },
     {
+        "id": "xx:litehouse",
+        "name": "Litehouse",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:little-debbie",
         "name": "Little Debbie",
         "sources": [
@@ -15759,12 +18011,26 @@
         ]
     },
     {
+        "id": "xx:loacker",
+        "name": "Loacker",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:lobodis",
         "name": "Lobodis",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:local-hive",
+        "name": "Local Hive",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -15836,6 +18102,13 @@
         ]
     },
     {
+        "id": "xx:lorrain-oeuf",
+        "name": "Lorrain'Œuf",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:losk",
         "name": "Losk",
         "sources": [
@@ -15885,6 +18158,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:louis-martin",
+        "name": "Louis Martin",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -16030,6 +18310,13 @@
         ]
     },
     {
+        "id": "xx:lundberg-family-farms",
+        "name": "Lundberg Family Farms",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:lune-de-miel",
         "name": "Lune de Miel",
         "sources": [
@@ -16039,12 +18326,26 @@
         ]
     },
     {
+        "id": "xx:lunor",
+        "name": "Lunor",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:lupilu",
         "name": "Lupilu",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:lusitana",
+        "name": "Lusitana",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -16100,6 +18401,13 @@
         ]
     },
     {
+        "id": "xx:larabar",
+        "name": "Lärabar",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:latta",
         "name": "Lätta",
         "sources": [
@@ -16115,6 +18423,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:leonce-blanc",
+        "name": "Léonce Blanc",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -16163,12 +18478,26 @@
         ]
     },
     {
+        "id": "xx:ma-vie-sans-gluten",
+        "name": "Ma vie sans gluten",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:maarud",
         "name": "Maarud",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:maayane",
+        "name": "Maayane",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -16205,6 +18534,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:madegood",
+        "name": "MadeGood",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -16366,6 +18702,13 @@
         ]
     },
     {
+        "id": "xx:maison-malartre",
+        "name": "Maison Malartre",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:maison-martin-margiela",
         "name": "Maison Martin Margiela",
         "sources": [
@@ -16415,6 +18758,41 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:maison-rambert",
+        "name": "Maison Rambert",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:maison-riviere",
+        "name": "Maison Rivière",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:maison-sapresti",
+        "name": "Maison Sapresti",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:maison-tino",
+        "name": "Maison Tino",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:maizena",
+        "name": "Maizena",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -16497,12 +18875,26 @@
         ]
     },
     {
+        "id": "xx:mama",
+        "name": "MAMA",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:mamas-babydram",
         "name": "Mamas Babydram",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:mamee",
+        "name": "Mamee",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -16560,6 +18952,13 @@
         ]
     },
     {
+        "id": "xx:manner",
+        "name": "Manner",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:mantecono",
         "name": "Mantecoño",
         "sources": [
@@ -16575,6 +18974,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:maple-joe",
+        "name": "Maple Joe",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -16602,6 +19008,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:maranatha",
+        "name": "MaraNatha",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -16633,6 +19046,13 @@
         ]
     },
     {
+        "id": "xx:maribel",
+        "name": "Maribel",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:marie",
         "name": "Marie",
         "sources": [
@@ -16657,6 +19077,20 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:marie-morin",
+        "name": "Marie Morin",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:marie-s",
+        "name": "Marie's",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -16687,6 +19121,13 @@
         ]
     },
     {
+        "id": "xx:marius-bernard",
+        "name": "Marius Bernard",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:markal",
         "name": "Markal",
         "sources": [
@@ -16702,6 +19143,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:marketside",
+        "name": "Marketside",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -16721,6 +19169,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:markttag",
+        "name": "Markttag",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -16761,6 +19216,13 @@
         ]
     },
     {
+        "id": "xx:martin-pouret",
+        "name": "Martin-Pouret",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:martini",
         "name": "Martini",
         "sources": [
@@ -16779,6 +19241,13 @@
         ]
     },
     {
+        "id": "xx:marukan",
+        "name": "Marukan",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:marvel",
         "name": "Marvel",
         "sources": [
@@ -16788,10 +19257,24 @@
         ]
     },
     {
+        "id": "xx:maryland",
+        "name": "Maryland",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:mas",
         "name": "Mas",
         "sources": [
             "obf"
+        ]
+    },
+    {
+        "id": "xx:masalchi",
+        "name": "Masalchi",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -16844,6 +19327,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:matines",
+        "name": "Matines",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -16908,6 +19398,13 @@
         ]
     },
     {
+        "id": "xx:maya-kaimal",
+        "name": "Maya Kaimal",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:maybelline",
         "name": "Maybelline",
         "sources": [
@@ -16949,6 +19446,20 @@
             "obf",
             "opff",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:maitre-jean-pierre",
+        "name": "Maître Jean Pierre",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:maitre-prunille",
+        "name": "Maître Prunille",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -17040,6 +19551,13 @@
         ]
     },
     {
+        "id": "xx:mei-asia",
+        "name": "Mei Asia",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:meiji",
         "name": "Meiji",
         "sources": [
@@ -17109,6 +19627,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:melfor",
+        "name": "Melfor",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -17198,12 +19723,47 @@
         ]
     },
     {
+        "id": "xx:menu-fraicheur",
+        "name": "Menu Fraîcheur",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:meray",
+        "name": "Meray",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:merba",
+        "name": "Merba",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:mersey-valley",
         "name": "Mersey Valley",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:merveilles-du-monde",
+        "name": "Merveilles du Monde",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:mesterbakeren",
+        "name": "Mesterbakeren",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -17229,6 +19789,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:mezzetta",
+        "name": "Mezzetta",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -17259,6 +19826,13 @@
         ]
     },
     {
+        "id": "xx:michel-augustin",
+        "name": "Michel & Augustin",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:michel-bolard",
         "name": "Michel Bolard",
         "sources": [
@@ -17271,7 +19845,6 @@
         "id": "xx:michel-et-augustin",
         "name": "Michel et Augustin",
         "sources": [
-            "off",
             "obf",
             "opf"
         ]
@@ -17324,6 +19897,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:miel-besacier",
+        "name": "Miel Besacier",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -17494,6 +20074,13 @@
         ]
     },
     {
+        "id": "xx:milton-s",
+        "name": "Milton's",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:mimosa",
         "name": "Mimosa",
         "sources": [
@@ -17509,6 +20096,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:minde",
+        "name": "Minde",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -17600,6 +20194,20 @@
         "name": "Miror",
         "sources": [
             "obf"
+        ]
+    },
+    {
+        "id": "xx:mission",
+        "name": "Mission",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:mister-choc",
+        "name": "Mister Choc",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -17739,12 +20347,26 @@
         ]
     },
     {
+        "id": "xx:momofuku",
+        "name": "Momofuku",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:mon-cheri",
         "name": "Mon Chéri",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:mon-fournil",
+        "name": "Mon Fournil",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -17772,6 +20394,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:monini",
+        "name": "Monini",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -17865,6 +20494,13 @@
         ]
     },
     {
+        "id": "xx:montebello",
+        "name": "Montebello",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:montfleuri",
         "name": "Montfleuri",
         "sources": [
@@ -17910,6 +20546,20 @@
         ]
     },
     {
+        "id": "xx:mori-nu",
+        "name": "Mori-Nu",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:morice",
+        "name": "MoRice",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:morinaga",
         "name": "Morinaga",
         "sources": [
@@ -17943,6 +20593,20 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:morton-bassett-spices",
+        "name": "Morton & Bassett Spices",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:mosaique",
+        "name": "Mosaïque",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -18054,12 +20718,33 @@
         ]
     },
     {
+        "id": "xx:mr-brownie",
+        "name": "Mr. Brownie",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:mr-goodbar",
         "name": "Mr. Goodbar",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:mr-lee",
+        "name": "Mr. Lee",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:mrs-dash",
+        "name": "Mrs Dash",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -18123,6 +20808,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:muir-glen",
+        "name": "Muir Glen",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -18204,6 +20896,20 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:my-motto",
+        "name": "My Motto",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:my-pie",
+        "name": "My Pie",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -18297,6 +21003,13 @@
         ]
     },
     {
+        "id": "xx:møllerens",
+        "name": "Møllerens",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:muhlenhof",
         "name": "Mühlenhof",
         "sources": [
@@ -18321,6 +21034,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:nabisco",
+        "name": "Nabisco",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -18369,12 +21089,26 @@
         ]
     },
     {
+        "id": "xx:nakd",
+        "name": "Nakd",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:nan",
         "name": "NAN",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:napolina",
+        "name": "Napolina",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -18427,6 +21161,13 @@
         ]
     },
     {
+        "id": "xx:nate-s",
+        "name": "Nate's",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:natrel",
         "name": "Natrel",
         "sources": [
@@ -18468,12 +21209,26 @@
         ]
     },
     {
+        "id": "xx:naturaplan",
+        "name": "Naturaplan",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:nature-valley",
         "name": "Nature Valley",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:nature-s-own",
+        "name": "Nature's Own",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -18537,6 +21292,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:navitas-organics",
+        "name": "Navitas Organics",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -19057,10 +21819,24 @@
         ]
     },
     {
+        "id": "xx:notre-jardin",
+        "name": "Notre Jardin",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:novelle",
         "name": "Novelle",
         "sources": [
             "obf"
+        ]
+    },
+    {
+        "id": "xx:novi",
+        "name": "Novi",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -19143,6 +21919,13 @@
         ]
     },
     {
+        "id": "xx:nustikao",
+        "name": "Nustikao",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:nut-goodie",
         "name": "Nut Goodie",
         "sources": [
@@ -19194,6 +21977,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:nutrigold",
+        "name": "Nutrigold",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -19257,6 +22047,20 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:o-food",
+        "name": "O'Food",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:oaklands",
+        "name": "Oaklands",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -19413,6 +22217,13 @@
         ]
     },
     {
+        "id": "xx:ok-snacks",
+        "name": "OK Snacks",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:oka",
         "name": "Oka",
         "sources": [
@@ -19428,6 +22239,20 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:olabe",
+        "name": "Olabé",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:old-bay",
+        "name": "Old Bay",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -19482,6 +22307,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:olive-garden",
+        "name": "Olive Garden",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -19693,6 +22525,34 @@
         ]
     },
     {
+        "id": "xx:oro-di-parma",
+        "name": "Oro di Parma",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:oroweat",
+        "name": "Oroweat",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:orset",
+        "name": "Orset",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:ortega",
+        "name": "Ortega",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:ortiz",
         "name": "Ortiz",
         "sources": [
@@ -19749,6 +22609,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:ostmann",
+        "name": "Ostmann",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -19813,6 +22680,20 @@
         ]
     },
     {
+        "id": "xx:ovomaltine",
+        "name": "Ovomaltine",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:oyakata",
+        "name": "Oyakata",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "fr:p-tit-dop",
         "name": "P'tit Dop",
         "sources": [
@@ -19826,6 +22707,20 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:p-f-chang-s",
+        "name": "P.F. Chang's",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:pace",
+        "name": "Pace",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -19940,6 +22835,20 @@
         ]
     },
     {
+        "id": "xx:panier-du-primeur",
+        "name": "Panier du Primeur",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:pantai",
+        "name": "Pantai",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:panzani",
         "name": "Panzani",
         "sources": [
@@ -19971,6 +22880,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:papadopoulos",
+        "name": "Papadopoulos",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -20091,6 +23007,13 @@
         ]
     },
     {
+        "id": "xx:paso-traiteur",
+        "name": "Paso Traiteur",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:pasquier",
         "name": "Pasquier",
         "sources": [
@@ -20106,6 +23029,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:pasta-roni",
+        "name": "Pasta Roni",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -20159,6 +23089,13 @@
         ]
     },
     {
+        "id": "xx:paul-louise",
+        "name": "Paul & Louise",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:paul-jaboulet-aine",
         "name": "Paul Jaboulet Aîné",
         "sources": [
@@ -20174,6 +23111,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:pause-fraicheur",
+        "name": "Pause Fraîcheur",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -20228,6 +23172,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:pearl-river-bridge",
+        "name": "Pearl River Bridge",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -20301,6 +23252,13 @@
         ]
     },
     {
+        "id": "xx:pelletier",
+        "name": "Pelletier",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:pemolux",
         "name": "Pemolux",
         "sources": [
@@ -20330,6 +23288,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:pepperidge-farm",
+        "name": "Pepperidge Farm",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -20381,6 +23346,13 @@
         ]
     },
     {
+        "id": "xx:pergalė",
+        "name": "Pergalė",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:perl-amande",
         "name": "Perl'Amande",
         "sources": [
@@ -20401,6 +23373,13 @@
         "name": "Perlana",
         "sources": [
             "obf"
+        ]
+    },
+    {
+        "id": "xx:perle-du-nord",
+        "name": "Perle du Nord",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -20522,6 +23501,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:petitjean",
+        "name": "Petitjean",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -20658,6 +23644,13 @@
         ]
     },
     {
+        "id": "xx:pierre-schmidt",
+        "name": "Pierre Schmidt",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:pietra",
         "name": "Pietra",
         "sources": [
@@ -20682,6 +23675,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:pillsbury",
+        "name": "Pillsbury",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -20838,6 +23838,20 @@
         ]
     },
     {
+        "id": "xx:planted",
+        "name": "Planted",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:planters",
+        "name": "Planters",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:planteur-des-tropiques",
         "name": "Planteur des Tropiques",
         "sources": [
@@ -20863,6 +23877,13 @@
         ]
     },
     {
+        "id": "xx:plaza-del-sol",
+        "name": "Plaza del Sol",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:plazma",
         "name": "Plazma",
         "sources": [
@@ -20878,6 +23899,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:pleine-forme",
+        "name": "Pleine Forme",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -20905,6 +23933,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:podravka",
+        "name": "Podravka",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -20941,6 +23976,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:polli",
+        "name": "Polli",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -20992,6 +24034,20 @@
         ]
     },
     {
+        "id": "xx:pom-bistro",
+        "name": "Pom Bistro",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:pom-lisse",
+        "name": "Pom'Lisse",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:pom-potes",
         "name": "Pom'Potes",
         "sources": [
@@ -21010,6 +24066,13 @@
         ]
     },
     {
+        "id": "xx:pompeian",
+        "name": "Pompeian",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:ponal",
         "name": "Ponal",
         "sources": [
@@ -21021,6 +24084,20 @@
         "name": "Pond's",
         "sources": [
             "obf"
+        ]
+    },
+    {
+        "id": "xx:ponnath",
+        "name": "Ponnath",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:ponti",
+        "name": "Ponti",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -21069,6 +24146,13 @@
         ]
     },
     {
+        "id": "xx:popp",
+        "name": "Popp",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:poppi",
         "name": "Poppi",
         "sources": [
@@ -21111,6 +24195,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:post",
+        "name": "Post",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -21270,6 +24361,20 @@
         ]
     },
     {
+        "id": "xx:primadonna",
+        "name": "Primadonna",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:primal-kitchen",
+        "name": "Primal Kitchen",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:prime",
         "name": "Prime",
         "sources": [
@@ -21294,6 +24399,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:primeale",
+        "name": "Priméale",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -21443,6 +24555,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:pronatura",
+        "name": "Pronatura",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -21611,6 +24730,20 @@
         ]
     },
     {
+        "id": "xx:pure-via",
+        "name": "Pure Via",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:purely-elizabeth",
+        "name": "Purely Elizabeth",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:pureness",
         "name": "Pureness",
         "sources": [
@@ -21661,12 +24794,33 @@
         ]
     },
     {
+        "id": "xx:pates-grand-mere",
+        "name": "Pâtes Grand'Mère",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:patissons",
+        "name": "Pâtissons!",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:paturages",
         "name": "Pâturages",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:pandy",
+        "name": "Pändy",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -21792,6 +24946,13 @@
         ]
     },
     {
+        "id": "xx:qualite-traiteur",
+        "name": "Qualité Traiteur",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:quavers",
         "name": "Quavers",
         "sources": [
@@ -21807,6 +24968,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:quintesens",
+        "name": "Quintesens",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -21868,6 +25036,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:ragu",
+        "name": "Ragú",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -21941,6 +25116,20 @@
         ]
     },
     {
+        "id": "xx:randy",
+        "name": "Randy",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:rao-s",
+        "name": "Rao's",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:rapunzel",
         "name": "Rapunzel",
         "sources": [
@@ -21977,6 +25166,13 @@
         ]
     },
     {
+        "id": "xx:raynal-et-roquelaure",
+        "name": "Raynal et Roquelaure",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:real-crisps",
         "name": "Real Crisps",
         "sources": [
@@ -21992,6 +25188,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:real-thai",
+        "name": "Real Thai",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -22062,6 +25265,13 @@
         "name": "Redken 5th Avenue NYC",
         "sources": [
             "obf"
+        ]
+    },
+    {
+        "id": "xx:reese-s",
+        "name": "Reese's",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -22143,6 +25353,20 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:regent-s-park",
+        "name": "Regent's Park",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:reis-fit",
+        "name": "Reis-Fit",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -22495,6 +25719,13 @@
         ]
     },
     {
+        "id": "xx:riso-gallo",
+        "name": "Riso Gallo",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:riso-scotti",
         "name": "Riso Scotti",
         "sources": [
@@ -22504,10 +25735,30 @@
         ]
     },
     {
+        "id": "xx:rita",
+        "name": "Rita",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:ritter-sport",
+        "name": "Ritter Sport",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:ritz",
+        "name": "Ritz",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:ritz-crackers",
         "name": "Ritz Crackers",
         "sources": [
-            "off",
             "obf",
             "opf"
         ]
@@ -22583,6 +25834,13 @@
         ]
     },
     {
+        "id": "xx:rochefontaine",
+        "name": "Rochefontaine",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:rockstar",
         "name": "Rockstar",
         "sources": [
@@ -22601,10 +25859,24 @@
         ]
     },
     {
+        "id": "xx:roger",
+        "name": "Roger",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "fr:roger-gallet",
         "name": "Roger & Gallet",
         "sources": [
             "obf"
+        ]
+    },
+    {
+        "id": "xx:roger-roger",
+        "name": "Roger & Roger",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -22632,6 +25904,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:rolnik",
+        "name": "Rolnik",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -22779,6 +26058,13 @@
         ]
     },
     {
+        "id": "xx:royco",
+        "name": "Royco",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:rozana",
         "name": "Rozana",
         "sources": [
@@ -22849,6 +26135,13 @@
         ]
     },
     {
+        "id": "xx:rummo",
+        "name": "Rummo",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:rustica",
         "name": "Rustica",
         "sources": [
@@ -22892,6 +26185,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:regal-soupe",
+        "name": "Régal Soupe",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -22967,12 +26267,33 @@
         ]
     },
     {
+        "id": "xx:s-w",
+        "name": "S&W",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:s-budget",
+        "name": "S-Budget",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:s-quito-free",
         "name": "S-QUiTO free",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:sabarot",
+        "name": "Sabarot",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -22991,6 +26312,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:sacla",
+        "name": "Saclà",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -23103,6 +26431,13 @@
         ]
     },
     {
+        "id": "xx:saint-jean",
+        "name": "Saint Jean",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:saint-louis",
         "name": "Saint Louis",
         "sources": [
@@ -23166,6 +26501,13 @@
         ]
     },
     {
+        "id": "xx:saitaku",
+        "name": "Saitaku",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:sakura-cheese",
         "name": "Sakura cheese",
         "sources": [
@@ -23175,12 +26517,26 @@
         ]
     },
     {
+        "id": "xx:saladinettes",
+        "name": "Saladinettes",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:salakis",
         "name": "Salakis",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:saldac",
+        "name": "Saldac",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -23236,6 +26592,13 @@
         ]
     },
     {
+        "id": "xx:samia",
+        "name": "Samia",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:samsung",
         "name": "Samsung",
         "sources": [
@@ -23249,6 +26612,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:san-carlo",
+        "name": "San Carlo",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -23285,6 +26655,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:san-j",
+        "name": "San-J",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -23331,12 +26708,26 @@
         ]
     },
     {
+        "id": "xx:sanofruit",
+        "name": "Sanofruit",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:santa-clara",
         "name": "Santa Clara",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:santa-claus-in-town",
+        "name": "Santa Claus in Town",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -23355,6 +26746,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:sapporo-ichiban",
+        "name": "Sapporo Ichiban",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -23389,6 +26787,13 @@
         "name": "Sard Wonder",
         "sources": [
             "obf"
+        ]
+    },
+    {
+        "id": "xx:sarita-s",
+        "name": "Sarita's",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -23464,10 +26869,24 @@
         ]
     },
     {
+        "id": "xx:savino",
+        "name": "Savino",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "fr:savon-le-naturel",
         "name": "Savon le naturel",
         "sources": [
             "obf"
+        ]
+    },
+    {
+        "id": "xx:saveol",
+        "name": "Savéol",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -23538,6 +26957,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:schogetten",
+        "name": "Schogetten",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -23767,6 +27193,13 @@
         ]
     },
     {
+        "id": "xx:seitenbacher",
+        "name": "Seitenbacher",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:selection",
         "name": "Selection",
         "sources": [
@@ -23814,6 +27247,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:senfas",
+        "name": "Senfas",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -23867,6 +27307,20 @@
         ]
     },
     {
+        "id": "xx:serebis",
+        "name": "Serebis",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:sereno",
+        "name": "Sereno",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "fr:serge-lutens",
         "name": "Serge Lutens",
         "sources": [
@@ -23896,6 +27350,20 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:shaki-shaki",
+        "name": "Shaki Shaki",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:sharwood-s",
+        "name": "Sharwood's",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -24078,6 +27546,13 @@
         ]
     },
     {
+        "id": "xx:siete",
+        "name": "Siete",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:siggi-s",
         "name": "Siggi's",
         "sources": [
@@ -24155,6 +27630,13 @@
         ]
     },
     {
+        "id": "xx:silver-hills",
+        "name": "Silver Hills",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:silvercrest",
         "name": "Silvercrest",
         "sources": [
@@ -24207,12 +27689,26 @@
         ]
     },
     {
+        "id": "xx:simple-mills",
+        "name": "Simple Mills",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:simple-pleasures",
         "name": "Simple Pleasures",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:simply-organic",
+        "name": "Simply Organic",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -24304,6 +27800,13 @@
         "name": "Skip",
         "sources": [
             "opf"
+        ]
+    },
+    {
+        "id": "xx:skippy",
+        "name": "Skippy",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -24492,6 +27995,13 @@
         ]
     },
     {
+        "id": "xx:smucker-s",
+        "name": "Smucker's",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:snack-barz",
         "name": "Snack Barz",
         "sources": [
@@ -24598,6 +28108,13 @@
         ]
     },
     {
+        "id": "xx:sodastream",
+        "name": "SodaStream",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:sodebo",
         "name": "Sodebo",
         "sources": [
@@ -24673,6 +28190,13 @@
         ]
     },
     {
+        "id": "xx:sojami",
+        "name": "Sojami",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:sojasun",
         "name": "Sojasun",
         "sources": [
@@ -24734,6 +28258,13 @@
         ]
     },
     {
+        "id": "xx:soleou",
+        "name": "Soléou",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:somat",
         "name": "Somat",
         "sources": [
@@ -24775,6 +28306,13 @@
         ]
     },
     {
+        "id": "xx:sonoma-gourmet",
+        "name": "Sonoma Gourmet",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:sonrisas",
         "name": "Sonrisas",
         "sources": [
@@ -24797,6 +28335,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:sopps",
+        "name": "Sopps",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -24909,6 +28454,13 @@
         ]
     },
     {
+        "id": "xx:spar-natur-pur",
+        "name": "Spar Natur*pur",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:special-k",
         "name": "Special K",
         "sources": [
@@ -24916,6 +28468,13 @@
             "obf",
             "opff",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:spectrum",
+        "name": "Spectrum",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -24998,6 +28557,13 @@
         ]
     },
     {
+        "id": "xx:st-mamet",
+        "name": "St Mamet",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:st-michel",
         "name": "St Michel",
         "sources": [
@@ -25058,6 +28624,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:st-dalfour",
+        "name": "St. Dalfour",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -25151,6 +28724,13 @@
         ]
     },
     {
+        "id": "xx:steinhaus",
+        "name": "Steinhaus",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:stella",
         "name": "Stella",
         "sources": [
@@ -25227,6 +28807,27 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:stollwerck",
+        "name": "Stollwerck",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:stonewall-kitchen",
+        "name": "Stonewall Kitchen",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:storck",
+        "name": "Storck",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -25352,12 +28953,26 @@
         ]
     },
     {
+        "id": "xx:suchard",
+        "name": "Suchard",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:suddenly",
         "name": "Suddenly",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:sultanines",
+        "name": "Sultanines",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -25397,6 +29012,13 @@
         ]
     },
     {
+        "id": "xx:sun-maid",
+        "name": "Sun-Maid",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:sun-pat",
         "name": "Sun-Pat",
         "sources": [
@@ -25412,6 +29034,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:sunbutter",
+        "name": "SunButter",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -25439,6 +29068,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:sunny-via",
+        "name": "Sunny Via",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -25500,6 +29136,13 @@
         "name": "Sunsilk",
         "sources": [
             "obf"
+        ]
+    },
+    {
+        "id": "xx:suntat",
+        "name": "Suntat",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -25619,6 +29262,13 @@
         ]
     },
     {
+        "id": "xx:sweet-baby-ray-s",
+        "name": "Sweet Baby Ray's",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:sweet-valley",
         "name": "Sweet Valley",
         "sources": [
@@ -25673,6 +29323,13 @@
         ]
     },
     {
+        "id": "xx:swizzels",
+        "name": "Swizzels",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:symphony-candy",
         "name": "Symphony (candy)",
         "sources": [
@@ -25698,12 +29355,33 @@
         ]
     },
     {
+        "id": "xx:saetre",
+        "name": "Sætre",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:sodervidinge",
         "name": "Södervidinge",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:sola",
+        "name": "Söla",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:sørlandschips",
+        "name": "Sørlandschips",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -25731,6 +29409,34 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:tabasco",
+        "name": "Tabasco",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:tables-du-monde",
+        "name": "Tables du Monde",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:tablette-d-or",
+        "name": "Tablette d'Or",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:tablier-blanc",
+        "name": "Tablier Blanc",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -25765,6 +29471,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:tajin",
+        "name": "Tajín",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -25883,6 +29596,13 @@
         ]
     },
     {
+        "id": "xx:tante-lea",
+        "name": "Tante Léa",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:tao-kae-noi",
         "name": "Tao Kae Noi",
         "sources": [
@@ -25907,6 +29627,20 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:tartefrais",
+        "name": "Tartefrais",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:tartex",
+        "name": "Tartex",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -26000,12 +29734,26 @@
         ]
     },
     {
+        "id": "xx:tate-s-bake-shop",
+        "name": "Tate's Bake Shop",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:tateishimochi",
         "name": "Tateishimochi",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:taureau-aile",
+        "name": "Taureau Ailé",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -26033,6 +29781,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:taza-chocolate",
+        "name": "Taza Chocolate",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -26166,6 +29921,13 @@
         ]
     },
     {
+        "id": "xx:terra-delyssa",
+        "name": "Terra Delyssa",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:terra-etica",
         "name": "Terra Etica",
         "sources": [
@@ -26202,12 +29964,40 @@
         ]
     },
     {
+        "id": "xx:terres-et-cereales",
+        "name": "Terres et Céréales",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:terry-s",
+        "name": "Terry's",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:tetley",
         "name": "Tetley",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:thai-heritage",
+        "name": "Thai Heritage",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:thai-kitchen",
+        "name": "Thai Kitchen",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -26236,6 +30026,20 @@
         ]
     },
     {
+        "id": "xx:the-foodie-market",
+        "name": "The Foodie Market",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:the-happy-egg-co",
+        "name": "The Happy Egg Co.",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:the-hummus-house",
         "name": "The Hummus House",
         "sources": [
@@ -26254,6 +30058,13 @@
         ]
     },
     {
+        "id": "xx:the-snack-nut-company",
+        "name": "The Snack & Nut Company",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:the-switch",
         "name": "The Switch",
         "sources": [
@@ -26269,6 +30080,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:theo",
+        "name": "Theo",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -26303,6 +30121,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:thomas",
+        "name": "Thomas'",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -26366,6 +30191,20 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:tien-shan",
+        "name": "Tien Shan",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:tilda",
+        "name": "Tilda",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -26445,6 +30284,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:tiptree",
+        "name": "Tiptree",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -26587,6 +30433,20 @@
         ]
     },
     {
+        "id": "xx:tony-s-chocolonely",
+        "name": "Tony's Chocolonely",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:too-good",
+        "name": "Too Good",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:too-yumm",
         "name": "Too Yumm",
         "sources": [
@@ -26614,6 +30474,20 @@
         ]
     },
     {
+        "id": "xx:toque-du-chef",
+        "name": "Toque du Chef",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:toro",
+        "name": "Toro",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:tortex",
         "name": "Tortex",
         "sources": [
@@ -26629,6 +30503,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:toscoro",
+        "name": "Toscoro",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -26674,6 +30555,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:tourtons-du-champsaur",
+        "name": "Tourtons du Champsaur",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -26768,12 +30656,33 @@
         ]
     },
     {
+        "id": "xx:transition",
+        "name": "Transition",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:traou-mad",
+        "name": "Traou Mad",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:tre-stelle",
         "name": "Tre Stelle",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:treblec",
+        "name": "Treblec",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -26894,6 +30803,13 @@
         ]
     },
     {
+        "id": "xx:trolli",
+        "name": "Trolli",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:trolli-gummi-pop",
         "name": "Trolli Gummi Pop",
         "sources": [
@@ -26909,6 +30825,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:tropic-apero",
+        "name": "Tropic Apéro",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -26945,6 +30868,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:trs",
+        "name": "TRS",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -27136,6 +31066,13 @@
         ]
     },
     {
+        "id": "xx:tyrrell-s",
+        "name": "Tyrrell's",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:tyson",
         "name": "Tyson",
         "sources": [
@@ -27169,6 +31106,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:u-bon-vegetarien",
+        "name": "U Bon & Végétarien",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -27310,6 +31254,13 @@
         ]
     },
     {
+        "id": "xx:unsere-heimat",
+        "name": "Unsere Heimat",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:upfront",
         "name": "Upfront",
         "sources": [
@@ -27410,12 +31361,33 @@
         ]
     },
     {
+        "id": "xx:val-d-or",
+        "name": "Val d'Or",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:val-de-rance",
         "name": "Val de Rance",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:valade",
+        "name": "Valade",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:valfleuri",
+        "name": "Valfleuri",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -27518,12 +31490,26 @@
         ]
     },
     {
+        "id": "xx:van-houten",
+        "name": "Van Houten",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:van-leeuwen",
         "name": "Van Leeuwen",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:vandemoortele",
+        "name": "Vandemoortele",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -27627,6 +31613,20 @@
         ]
     },
     {
+        "id": "xx:vendome",
+        "name": "Vendôme",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:vergers-des-alpilles",
+        "name": "Vergers des Alpilles",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:veritas",
         "name": "Veritas",
         "sources": [
@@ -27679,12 +31679,26 @@
         ]
     },
     {
+        "id": "xx:verquin",
+        "name": "Verquin",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:verstegen",
         "name": "Verstegen",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:vestlandslefsa",
+        "name": "Vestlandslefsa",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -27749,6 +31763,20 @@
         ]
     },
     {
+        "id": "xx:vifon",
+        "name": "Vifon",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:vigean",
+        "name": "Vigean",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:vigor",
         "name": "Vigor",
         "sources": [
@@ -27776,6 +31804,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:villars",
+        "name": "Villars",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -27837,6 +31872,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:vital-farms",
+        "name": "Vital Farms",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -27937,6 +31979,13 @@
         ]
     },
     {
+        "id": "xx:vivien-paille",
+        "name": "Vivien Paille",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:vivo",
         "name": "Vivo",
         "sources": [
@@ -28000,6 +32049,13 @@
         ]
     },
     {
+        "id": "xx:volpone",
+        "name": "Volpone",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:volvic",
         "name": "Volvic",
         "sources": [
@@ -28018,6 +32074,13 @@
         ]
     },
     {
+        "id": "xx:vrai-de-nature",
+        "name": "Vrai de Nature",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:vu",
         "name": "Vu",
         "sources": [
@@ -28031,6 +32094,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:vege",
+        "name": "Végé",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -28102,6 +32172,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:walima",
+        "name": "Walima",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -28218,6 +32295,20 @@
         ]
     },
     {
+        "id": "xx:wei-ming",
+        "name": "Wei Ming",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:weight-watchers",
+        "name": "Weight Watchers",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:weihenstephan",
         "name": "Weihenstephan",
         "sources": [
@@ -28240,6 +32331,13 @@
         "name": "Weisser Riese",
         "sources": [
             "obf"
+        ]
+    },
+    {
+        "id": "xx:welch-s",
+        "name": "Welch's",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -28267,6 +32365,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:werder",
+        "name": "Werder",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -28315,6 +32420,13 @@
         ]
     },
     {
+        "id": "xx:whaou",
+        "name": "Whaou!",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:whatchamacallit",
         "name": "Whatchamacallit",
         "sources": [
@@ -28339,6 +32451,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:wheaty",
+        "name": "Wheaty",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -28378,6 +32497,13 @@
         ]
     },
     {
+        "id": "xx:whole-earth",
+        "name": "Whole Earth",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:whoppers",
         "name": "Whoppers",
         "sources": [
@@ -28414,6 +32540,13 @@
         ]
     },
     {
+        "id": "xx:wiha",
+        "name": "Wiha",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:wild-planet",
         "name": "Wild Planet",
         "sources": [
@@ -28429,6 +32562,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:wilhelm-reuss",
+        "name": "Wilhelm Reuss",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -28493,6 +32633,13 @@
         ]
     },
     {
+        "id": "xx:wish-bone",
+        "name": "Wish-Bone",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:wispa",
         "name": "Wispa",
         "sources": [
@@ -28543,6 +32690,13 @@
         ]
     },
     {
+        "id": "xx:wonderful",
+        "name": "Wonderful",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:wonnemeyer-feinkost",
         "name": "Wonnemeyer Feinkost",
         "sources": [
@@ -28552,12 +32706,26 @@
         ]
     },
     {
+        "id": "xx:woodcote",
+        "name": "Woodcote",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:wotsits",
         "name": "Wotsits",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:wrigley-s",
+        "name": "Wrigley's",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -28576,6 +32744,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:wurzgut",
+        "name": "WürzGut",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -28683,6 +32858,13 @@
         ]
     },
     {
+        "id": "xx:yann-de-bretagne",
+        "name": "Yann de Bretagne",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:yassa-manjū",
         "name": "Yassa Manjū",
         "sources": [
@@ -28698,6 +32880,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:yellowbird",
+        "name": "Yellowbird",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -28791,6 +32980,13 @@
         ]
     },
     {
+        "id": "xx:youcook",
+        "name": "Youcook",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:young-hearts",
         "name": "Young Hearts",
         "sources": [
@@ -28841,6 +33037,13 @@
         ]
     },
     {
+        "id": "xx:yum-yum",
+        "name": "Yum Yum",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:yeti",
         "name": "Yéti",
         "sources": [
@@ -28875,6 +33078,20 @@
         ]
     },
     {
+        "id": "xx:zaini",
+        "name": "Zaini",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:zakia",
+        "name": "Zakia",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:zalg",
         "name": "Zalg",
         "sources": [
@@ -28899,6 +33116,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:zapetti",
+        "name": "Zapetti",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -28949,6 +33173,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:zespri",
+        "name": "Zespri",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -29067,6 +33298,13 @@
         ]
     },
     {
+        "id": "xx:elise-felicie",
+        "name": "Élise & Félicie",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:elephant",
         "name": "Éléphant",
         "sources": [
@@ -29082,6 +33320,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:epi-d-or",
+        "name": "Épi d'Or",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -29139,12 +33384,33 @@
         ]
     },
     {
+        "id": "xx:ultje",
+        "name": "ültje",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:ōte-manjū",
         "name": "Ōte Manjū",
         "sources": [
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:oeuf-de-nos-villages",
+        "name": "Œuf de nos Villages",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:oeufs-de-nos-regions",
+        "name": "Œufs de nos Régions",
+        "sources": [
+            "off"
         ]
     },
     {

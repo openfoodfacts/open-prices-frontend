@@ -47,12 +47,12 @@ What it does:
 
 ### Stats
 
-- Last run: 2026-11-24
-- Input (OFF taxonomy): 2916 brands
+- Last run: 2026-12-02
+- Input (OFF taxonomy): 3522 brands
 - Input (OBF taxonomy): 3286 brands
 - Input (OPFF taxonomy): 26 brands
 - Input (OPF taxonomy): 2961 brands
-- Output (JSON): 3328 brands
+- Output (JSON): 3938 brands
 
 ## Categories (with translations)
 
