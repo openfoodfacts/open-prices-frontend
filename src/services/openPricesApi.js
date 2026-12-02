@@ -822,7 +822,7 @@ export default {
   getStats() {
     // the total stats are kept in the store until their next backend refresh
     const store = useAppStore();
-    const totalStats = store.getValidTotalStats;
+    const totalStats = store.getValidTotalStats();
     if (totalStats) {
       return Promise.resolve(totalStats);
     }

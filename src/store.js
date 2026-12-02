@@ -38,8 +38,9 @@ export const useAppStore = defineStore("app", {
     },
   }),
   getters: {
-    getValidTotalStats: (state) => {
+    getValidTotalStats: (state) => () => {
       // valid until the next backend refresh (see TOTAL_STATS_REFRESH_INTERVAL_HOURS)
+      // returns a function: Pinia caches getter results, but the expiry depends on Date.now()
       const totalStats = state.stats?.total;
       if (!totalStats?.updated) return null;
       const expiresAt =
