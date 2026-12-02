@@ -1,5 +1,27 @@
 # Changelog
 
+## [1.183.0](https://github.com/openfoodfacts/open-prices-frontend/compare/v1.182.0...v1.183.0) (2026-12-02)
+
+
+### Features
+
+* **Data:** new brands list, generated from the brands taxonomies (all flavors) ([#2605](https://github.com/openfoodfacts/open-prices-frontend/issues/2605)) ([69cd362](https://github.com/openfoodfacts/open-prices-frontend/commit/69cd362b433848564bfabbf72306af41cfb0493d))
+* **Receipt:** suggest the barcode read on the receipt by the AI (fallback on the barcode found via existing prices) ([#2619](https://github.com/openfoodfacts/open-prices-frontend/issues/2619)) ([1c8b748](https://github.com/openfoodfacts/open-prices-frontend/commit/1c8b7483e27ebac99031c37ee128e1f3c0cafe0b))
+
+
+### Bug Fixes
+
+* **Data:** read & write the generated data with an explicit UTF-8 encoding ([#2621](https://github.com/openfoodfacts/open-prices-frontend/issues/2621)) ([540e237](https://github.com/openfoodfacts/open-prices-frontend/commit/540e23752d612e4d833a89f6b6ce0c8819c78de3))
+
+
+### Technical
+
+* **Data:** update generated data from taxonomies ([#2610](https://github.com/openfoodfacts/open-prices-frontend/issues/2610)) ([e78e25a](https://github.com/openfoodfacts/open-prices-frontend/commit/e78e25a4090858b1914716c24aaefa4151ee0311))
+* **deps:** group GitHub Actions updates in Dependabot ([#2614](https://github.com/openfoodfacts/open-prices-frontend/issues/2614)) ([abbf79e](https://github.com/openfoodfacts/open-prices-frontend/commit/abbf79e6d47338daa873519492c2ae1474e1229e))
+* **Labeler:** update labeler.yml for new files and labels ([#2572](https://github.com/openfoodfacts/open-prices-frontend/issues/2572)) ([9cdea31](https://github.com/openfoodfacts/open-prices-frontend/commit/9cdea315ceb87d30692bde4049feb061bc76d300))
+* replace pull_request_target with pull_request ([#2620](https://github.com/openfoodfacts/open-prices-frontend/issues/2620)) ([ecde723](https://github.com/openfoodfacts/open-prices-frontend/commit/ecde7238033e36a37050d0bc218e979b320bb75f))
+* **Stats:** keep the total stats in the store until their next refresh ([#2600](https://github.com/openfoodfacts/open-prices-frontend/issues/2600)) ([a008b4a](https://github.com/openfoodfacts/open-prices-frontend/commit/a008b4ad4d3033d7b877ebf7c39b7b8c5950b5ea))
+
 ## [1.182.0](https://github.com/openfoodfacts/open-prices-frontend/compare/v1.181.0...v1.182.0) (2026-11-25)
 
 
