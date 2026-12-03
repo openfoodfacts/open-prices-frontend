@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.183.1](https://github.com/openfoodfacts/open-prices-frontend/compare/v1.183.0...v1.183.1) (2026-12-03)
+
+
+### Technical
+
+* **deps:** bump the github-actions group with 3 updates ([#2617](https://github.com/openfoodfacts/open-prices-frontend/issues/2617)) ([09314f1](https://github.com/openfoodfacts/open-prices-frontend/commit/09314f190d9e08c5c763d1bcdcc5a118ecd7b479))
+
 ## [1.183.0](https://github.com/openfoodfacts/open-prices-frontend/compare/v1.182.0...v1.183.0) (2026-12-02)
 
 

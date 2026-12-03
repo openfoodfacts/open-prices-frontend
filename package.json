@@ -1,6 +1,6 @@
 {
   "name": "open-prices",
-  "version": "1.183.0",
+  "version": "1.183.1",
   "private": true,
   "type": "module",
   "scripts": {
