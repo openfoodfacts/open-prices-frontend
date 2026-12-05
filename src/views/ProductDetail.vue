@@ -1,7 +1,11 @@
 <template>
   <v-row>
     <v-col cols="12" sm="6">
-      <ProductCard v-if="!productIsCategory" :product="product" />
+      <ProductCard
+        v-if="!productIsCategory"
+        :product="productForCard"
+        :hideProductBarcode="!productNotFound || !productForCard.product_name"
+      />
       <CategoryCard
         v-else
         :category="category"
@@ -120,6 +124,7 @@ import constants from "../constants";
 import data_utils from "../utils/data.js";
 import date_utils from "../utils/date.js";
 import geo_utils from "../utils/geo.js";
+import price_utils from "../utils/price.js";
 import utils from "../utils.js";
 
 export default {
@@ -172,6 +177,7 @@ export default {
       productId: this.$route.params.id, // product_code or product_category
       // data
       product: null,
+      namedPrice: null,
       category: null,
       priceList: [],
       priceTotal: null,
@@ -200,6 +206,19 @@ export default {
     },
     productNotFound() {
       return !this.productIsCategory && this.product && !this.product.source;
+    },
+    productForCard() {
+      if (
+        this.productNotFound &&
+        !this.product.product_name?.trim() &&
+        this.namedPrice?.product_code === this.product.code
+      ) {
+        return {
+          ...this.product,
+          product_name: this.namedPrice.product_name.trim(),
+        };
+      }
+      return this.product;
     },
     categoryFound() {
       return this.category && !this.category.status;
@@ -311,6 +330,12 @@ export default {
         .then((data) => {
           if (!data.items) return;
           this.priceList.push(...data.items);
+          if (
+            !this.productIsCategory &&
+            this.namedPrice?.product_code !== this.productId
+          ) {
+            this.namedPrice = price_utils.findPriceWithProductName(data.items);
+          }
           this.priceTotal = data.total;
           data.items.forEach((price) => {
             if (price.location) {
