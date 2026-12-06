@@ -30,15 +30,13 @@
       >
         {{ $t("Common.SuggestedLocationsWithColon") }}
         <div v-for="location in suggestedLocations" :key="location.id">
-          <a
+          <button
+            type="button"
             class="fake-link"
-            role="link"
-            tabindex="0"
             @click="setLocationData(location)"
-            @keydown.enter="setLocationData(location)"
           >
             {{ getSuggestedLocationTitle(location) }}
-          </a>
+          </button>
         </div>
       </div>
 

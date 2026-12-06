@@ -107,15 +107,13 @@
             />
             <div v-if="showProductCodeSuggestion(item)" class="text-caption">
               {{ $t("Common.SuggestedBarcodeWithColon") }}
-              <a
+              <button
+                type="button"
                 class="fake-link"
-                role="link"
-                tabindex="0"
                 @click="handleClickProductCodeSuggestion(item)"
-                @keydown.enter="handleClickProductCodeSuggestion(item)"
               >
                 {{ item.predicted_product_code }}
-              </a>
+              </button>
             </div>
           </template>
           <template v-else>
