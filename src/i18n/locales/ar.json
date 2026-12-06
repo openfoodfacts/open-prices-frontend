@@ -786,6 +786,7 @@
 		"InvalidBarcodeLength": "طول الباركود غير صالح",
 		"ProductBrandMissing": "العلامة التجارية للمنتج غير متوفرة",
 		"ProductCategoriesMissing": "فئات المنتجات مفقودة",
+		"ProductNameFromPrice": "Name taken from a contributed price: this product is not in Open Food Facts yet",
 		"ProductQuantityGram": "{0} g",
 		"ProductQuantityKilogram": "{0} كجم",
 		"ProductQuantityLitre": "{0} L",
