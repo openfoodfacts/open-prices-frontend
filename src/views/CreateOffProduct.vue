@@ -70,7 +70,7 @@
         <v-card-text>
           <v-row>
             <v-col class="pt-0 pb-0">
-              <CountTextChip kind="product" :count="productTotal" />
+              <CountTextChip kind="price" :count="priceTotal" />
               <FilterMenu
                 kind="productCreate"
                 :currentFilterList="currentFilterList"
@@ -466,7 +466,7 @@ export default {
       step: 1,
       // product missing list
       missingProductsWithPrices: [], // list of { product, name }
-      productTotal: 0,
+      priceTotal: 0,
       // product missing form
       product: null,
       productForm: {},
@@ -621,7 +621,7 @@ export default {
           this.missingProductsWithPrices = Array.from(
             productMap.values(),
           ).slice(0, MISSING_PRODUCT_DISPLAY_MAX);
-          this.productTotal = data.total; // Only true if products have only one price, but it's good enough ..
+          this.priceTotal = data.total;
         })
         .finally(() => {
           this.loading = false;
