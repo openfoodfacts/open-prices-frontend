@@ -430,6 +430,7 @@ import { useAppStore } from "../store";
 import openPricesApi from "../services/openPricesApi";
 import constants from "../constants";
 import proof_utils from "../utils/proof.js";
+import price_utils from "../utils/price.js";
 import utils from "../utils";
 import data_utils from "../utils/data.js";
 import geo_utils from "../utils/geo.js";
@@ -703,12 +704,15 @@ export default {
               ),
             );
             const lastPrice = this.priceList[0];
+            const namedPrice = price_utils.findPriceWithProductName(
+              this.priceList,
+            );
             this.productCountryCode =
               lastPrice.location.osm_address_country_code;
             this.productForm = {
               ...this.productForm,
-              product_name: lastPrice.product_name
-                ? utils.toTitleCase(lastPrice.product_name)
+              product_name: namedPrice
+                ? utils.toTitleCase(namedPrice.product_name.trim())
                 : null,
               stores: stores,
               countries: countries,
