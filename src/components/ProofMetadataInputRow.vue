@@ -28,15 +28,13 @@
           />
           <div v-if="showSuggestion('date')" class="text-caption mt-1">
             {{ $t("Common.SuggestedWithColon") }}
-            <a
+            <button
+              type="button"
               class="fake-link"
-              role="link"
-              tabindex="0"
               @click="applySuggestion('date')"
-              @keydown.enter="applySuggestion('date')"
             >
               {{ suggestedProofMetadata.date }}
-            </a>
+            </button>
           </div>
         </v-col>
         <v-col cols="6">
@@ -60,15 +58,13 @@
           />
           <div v-if="showSuggestion('currency')" class="text-caption mt-1">
             {{ $t("Common.SuggestedWithColon") }}
-            <a
+            <button
+              type="button"
               class="fake-link"
-              role="link"
-              tabindex="0"
               @click="applySuggestion('currency')"
-              @keydown.enter="applySuggestion('currency')"
             >
               {{ suggestedProofMetadata.currency }}
-            </a>
+            </button>
           </div>
         </v-col>
       </v-row>
@@ -94,15 +90,13 @@
             class="text-caption mt-1"
           >
             {{ $t("Common.SuggestedWithColon") }}
-            <a
+            <button
+              type="button"
               class="fake-link"
-              role="link"
-              tabindex="0"
               @click="applySuggestion('receipt_price_count')"
-              @keydown.enter="applySuggestion('receipt_price_count')"
             >
               {{ suggestedProofMetadata.receipt_price_count }}
-            </a>
+            </button>
           </div>
         </v-col>
         <v-col cols="6">
@@ -131,16 +125,14 @@
             class="text-caption mt-1"
           >
             {{ $t("Common.SuggestedWithColon") }}
-            <a
+            <button
+              type="button"
               class="fake-link"
-              role="link"
-              tabindex="0"
               @click="applySuggestion('receipt_price_total')"
-              @keydown.enter="applySuggestion('receipt_price_total')"
             >
               {{ suggestedProofMetadata.receipt_price_total }}
               {{ proofMetadataForm.currency }}
-            </a>
+            </button>
           </div>
         </v-col>
       </v-row>
@@ -170,15 +162,13 @@
       </v-row>
       <v-row v-if="!multiple" class="mt-0">
         <v-col v-if="!displayOwnerCommentField" cols="12">
-          <a
+          <button
+            type="button"
             class="fake-link text-body-2"
-            role="link"
-            tabindex="0"
             @click="displayOwnerCommentField = true"
-            @keydown.enter="displayOwnerCommentField = true"
           >
             {{ $t("Common.AddComment") }}
-          </a>
+          </button>
         </v-col>
         <v-col v-else cols="12">
           <div class="text-body-2">

@@ -136,15 +136,13 @@
   </v-row>
   <v-row class="mt-0">
     <v-col v-if="!displayOwnerCommentField" cols="12">
-      <a
+      <button
+        type="button"
         class="fake-link text-body-2"
-        role="link"
-        tabindex="0"
         @click="displayOwnerCommentField = true"
-        @keydown.enter="displayOwnerCommentField = true"
       >
         {{ $t("Common.AddComment") }}
-      </a>
+      </button>
     </v-col>
     <v-col v-else cols="12">
       <div class="text-body-2">
