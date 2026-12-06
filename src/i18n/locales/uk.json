@@ -786,6 +786,7 @@
 		"InvalidBarcodeLength": "Недійсна довжина штрих-коду",
 		"ProductBrandMissing": "Бренд продукту відсутній",
 		"ProductCategoriesMissing": "Категорії товарів відсутні",
+		"ProductNameFromPrice": "Name taken from a contributed price: this product is not in Open Food Facts yet",
 		"ProductQuantityGram": "{0} г",
 		"ProductQuantityKilogram": "{0} кг",
 		"ProductQuantityLitre": "{0} Л",
