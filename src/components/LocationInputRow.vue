@@ -28,7 +28,7 @@
         v-if="!selectedLocation && suggestedLocations.length"
         class="text-caption mt-1"
       >
-        {{ $t("Common.SuggestedLocations") }}
+        {{ $t("Common.SuggestedLocationsWithColon") }}
         <div v-for="location in suggestedLocations" :key="location.id">
           <a
             class="fake-link"

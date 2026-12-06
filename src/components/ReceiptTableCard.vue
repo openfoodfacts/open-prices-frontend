@@ -106,7 +106,7 @@
               :hideProductBarcode="false"
             />
             <div v-if="showProductCodeSuggestion(item)" class="text-caption">
-              {{ $t("Common.SuggestedBarcode") }}
+              {{ $t("Common.SuggestedBarcodeWithColon") }}
               <a
                 class="fake-link"
                 role="link"
