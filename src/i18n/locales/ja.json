@@ -786,6 +786,7 @@
 		"InvalidBarcodeLength": "バーコードの長さが無効です",
 		"ProductBrandMissing": "製品ブランドがありません",
 		"ProductCategoriesMissing": "製品カテゴリがありません",
+		"ProductNameFromPrice": "Name taken from a contributed price: this product is not in Open Food Facts yet",
 		"ProductQuantityGram": "{0} グラム",
 		"ProductQuantityKilogram": "{0}kg",
 		"ProductQuantityLitre": "{0} / L",
