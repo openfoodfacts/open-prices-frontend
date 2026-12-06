@@ -106,7 +106,7 @@
 		},
 		"CategoryPricePer": {
 			"PerKg": "Prijs per kg",
-			"PerLiter": "Price per liter",
+			"PerLiter": "Prijs per liter",
 			"PerUnit": "Prijs per eenheid"
 		},
 		"Title": "Voeg een enkele prijs toe",
@@ -120,7 +120,7 @@
 		}
 	},
 	"BarcodeScanner": {
-		"CameraError": "The camera could not be started: {error}",
+		"CameraError": "De camera kon niet worden gestart: {error}",
 		"Htlm5-qrcode": {
 			"Text": "mogelijk gemaakt door {url}"
 		},
@@ -152,7 +152,7 @@
 			"line1": "Many products belong to the challenge categories but are not yet categorized as such in {name}, so their prices don't count towards the challenge.",
 			"line2": "Hunger Games is a game where you confirm the categories our robots have guessed for products. Answering the questions for the challenge categories will add the missing products.",
 			"line3": "Questions are grouped by sub-category, so the game will first show you a list of sub-categories to choose from.",
-			"line4": "Pick a category to start playing!"
+			"line4": "Kies een categorie om te beginnen met spelen!"
 		},
 		"PicturesAddedByYou": "Door jou toegevoegde foto's",
 		"Prices": "{challenge_title} prijzen",
@@ -238,7 +238,7 @@
 		"Community": "Gemeenschap",
 		"CommunityPrices": "Gemeenschapsprijzen",
 		"CommunityProofs": "Gemeenschapsbewijzen",
-		"Congratulations": "Congratulations",
+		"Congratulations": "Gefeliciteerd",
 		"CongratulationsFirstPriceInLocation": "Congratulations, you're the first contributor to upload a price in this location!",
 		"CongratulationsFirstProofInLocation": "Congratulations, you're the first contributor to upload a proof in this location!",
 		"Consumption": "Consumptie",
@@ -249,7 +249,7 @@
 		"Contributions": "Bijdragen",
 		"Confirm": "Bevestig",
 		"Count": "Aantal",
-		"CountToday": "+{count} today",
+		"CountToday": "+{count} vandaag",
 		"Country": "Land",
 		"Countries": "Landen",
 		"CountryCount": "{count} landen | {count} land | {count} landen",
@@ -271,7 +271,7 @@
 		"DisplayPriceMap": "Kaart",
 		"DisplayPriceChart": "Grafiek",
 		"Done": "Voltooid",
-		"EndingSoon": "Ending soon",
+		"EndingSoon": "Eindigt binnenkort",
 		"Error": "Foutmelding",
 		"Experiment": "Experiment",
 		"Experiments": "Experimenten",
@@ -323,7 +323,7 @@
 		"ExamplesWithColonAndValue": "Voorbeelden: {value}",
 		"Edit": "Bewerken",
 		"End": "Einde",
-		"ErrorServer": "Error: server error",
+		"ErrorServer": "Fout: serverfout",
 		"Favorite": "Favoriet",
 		"FavoritesAdd": "Toevoegen aan favorieten",
 		"FavoritesRemove": "Verwijderd uit favorieten",
@@ -356,8 +356,8 @@
 		"Help": "Help",
 		"Here": "Hier",
 		"History": "Geschiedenis",
-		"HistoryPrice": "Price history",
-		"HistoryProof": "Proof history",
+		"HistoryPrice": "Prijsgeschiedenis",
+		"HistoryProof": "Bewijsgeschiedenis",
 		"Image": "Afbeelding",
 		"ImageSelect": "Afbeelding selecteren",
 		"ImageSelectMultiple": "Afbeeldingen selecteren",
@@ -496,7 +496,7 @@
 		"Search": "Zoeken",
 		"Select": "Selecteren",
 		"Send": "Verzenden",
-		"ServerError": "Error: server error",
+		"ServerError": "Fout: serverfout",
 		"Settings": "Instellingen",
 		"SHOP_IMPORT": "Winkel import",
 		"SignInOFFAccount": "Meld u aan met uw {url} inloggegevens",
@@ -511,6 +511,7 @@
 		"Stats": "Statistieken",
 		"Status": "Toestand",
 		"SuggestedBarcode": "Voorgestelde barcode:",
+		"SuggestedLocations": "Suggested locations:",
 		"Summary": "Samenvatting",
 		"TaglineOriginal": "Een open, crowdsourced database van voedselprijzen",
 		"TaglineAlt1": "De open, crowdsourced database van prijzen",
@@ -576,7 +577,7 @@
 		"Beauty": "Schoonheidsindustrie"
 	},
 	"CountryFilter": {
-		"Search": "Search a country"
+		"Search": "Zoek een land"
 	},
 	"ContributionAssistant": {
 		"Steps": {
@@ -624,7 +625,7 @@
 		"HowToUseTheData": "Gebruik de gegevens"
 	},
 	"Contribute": {
-		"OtherWaysToContribute": "Other ways to contribute",
+		"OtherWaysToContribute": "Andere manieren om bij te dragen",
 		"FidelityCardGDPRRequest": "You have a fidelity card? You can {gdpr_request_link}",
 		"GDPRRequestLink": "make a GDPR request and upload the list of prices",
 		"ParticipateInChallenges": "Participate in one of our challenges",
@@ -647,7 +648,7 @@
 		"EnableCropMode": "Bijsnijdmodus inschakelen",
 		"Flavor": "Selecteer het project waarin het product moet worden aangemaakt",
 		"NextProof": "Volgend bewijs",
-		"OtherLanguages": "Other languages",
+		"OtherLanguages": "Andere talen",
 		"PreviousProof": "Vorig bewijs",
 		"ProductAlreadyExists": "Product bestaat al",
 		"ProductLanguage": "Producttaal",
@@ -709,19 +710,19 @@
 		"Warning": "De zoekmachine om een winkel te vinden is momenteel niet erg nauwkeurig.{newline}Aarzel niet om de straatnaam toe te voegen om de resultaten te verfijnen.{newline}Voorbeelden: Carrefour City 15e Parijs; Sainsbury's Camden Londen"
 	},
 	"NearbyPriceFilter": {
-		"ActiveButton": "Nearby ({radius} km)",
-		"Button": "Nearby",
-		"ChooseLocation": "Choose a location",
-		"CurrentPosition": "Current position",
+		"ActiveButton": "In de buurt ({radius} km)",
+		"Button": "In de buurt",
+		"ChooseLocation": "Kies een locatie",
+		"CurrentPosition": "Huidige positie",
 		"GeolocationFailed": "Your position could not be retrieved. Check the browser location permission or choose a location instead.",
 		"GeolocationUnsupported": "Location is not supported by this browser. Choose a location instead.",
 		"LocationSourceHelp": "The selected place is used only for its coordinates. Price addresses come from the Open Prices location data enriched from OpenStreetMap.",
 		"MissingCoordinates": "This place has no usable coordinates.",
-		"Radius": "Radius",
+		"Radius": "Straal",
 		"RadiusValue": "{radius} km",
-		"SelectedLocation": "Selected location",
-		"Title": "Prices near a location",
-		"UseCurrentPosition": "Use my position"
+		"SelectedLocation": "Geselecteerde locatie",
+		"Title": "Prijzen in de buurt van een bepaalde locatie",
+		"UseCurrentPosition": "Gebruik mijn positie"
 	},
 	"NotFound": {
 		"Subtitle": "De door u opgevraagde pagina lijkt niet te bestaan...",
@@ -843,14 +844,14 @@
 		"Success": "Bewijs aangepast!"
 	},
 	"ReceiptAnonymize": {
-		"Title": "Anonymize a receipt",
+		"Title": "Een ontvangstbewijs anonimiseren",
 		"Save": "Opslaan",
 		"EditRedactBoxes": "Edit & redact boxes",
 		"EnableBoxDrawMode": "Enable box draw mode",
 		"EnableBoxRemoveMode": "Enable box remove mode",
 		"WaitingForReceiptUpload": "Waiting for receipt upload...",
 		"WaitingForAnonymizationPrediction": "Waiting for anonymization prediction...",
-		"Anonymize": "Anonymize"
+		"Anonymize": "Anonimiseren"
 	},
 	"ReceiptAssistant": {
 		"AddNewItem": "Nieuw artikel toevoegen",
