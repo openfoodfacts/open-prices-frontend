@@ -786,6 +786,7 @@
 		"InvalidBarcodeLength": "Longitud de código de barras no válida",
 		"ProductBrandMissing": "Falta la marca del producto",
 		"ProductCategoriesMissing": "Faltan las categorías del producto",
+		"ProductNameFromPrice": "Name taken from a contributed price: this product is not in Open Food Facts yet",
 		"ProductQuantityGram": "{0} g",
 		"ProductQuantityKilogram": "{0} kilogramos",
 		"ProductQuantityLitre": "{0} L",
