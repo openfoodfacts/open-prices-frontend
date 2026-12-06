@@ -211,7 +211,7 @@ export default {
       if (
         this.productNotFound &&
         !this.product.product_name?.trim() &&
-        this.namedPrice?.product_code === this.product.code
+        this.namedPrice
       ) {
         return {
           ...this.product,
@@ -330,10 +330,7 @@ export default {
         .then((data) => {
           if (!data.items) return;
           this.priceList.push(...data.items);
-          if (
-            !this.productIsCategory &&
-            this.namedPrice?.product_code !== this.productId
-          ) {
+          if (!this.productIsCategory && !this.namedPrice) {
             this.namedPrice = price_utils.findPriceWithProductName(data.items);
           }
           this.priceTotal = data.total;
