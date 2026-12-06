@@ -183,6 +183,7 @@ import { mapStores } from "pinia";
 import { useAppStore } from "../store";
 import openPricesApi from "../services/openPricesApi";
 import constants from "../constants";
+import utils from "../utils.js";
 
 export default {
   components: {
@@ -304,32 +305,26 @@ export default {
     loadProofWithReceiptItems(callback) {
       // Call receipt items API until we have at least one item
       // Question: callback vs Promise ? Neither are really used in the rest of the code base
-      let maxTries = 10;
-      let tries = 0;
-      const load = () => {
-        // Old proof? only try once
-        const oneDayInMs = 24 * 60 * 60 * 1000;
-        const proofCreatedDate = new Date(this.proofObject.created);
-        if (proofCreatedDate.getTime() < Date.now() - oneDayInMs) {
-          maxTries = 1;
-        }
-        openPricesApi
-          .getReceiptItems({ proof_id: this.proofObject.id, size: 100 })
-          .then((data) => {
-            const receiptItems = data.items;
-            if (receiptItems.length) {
-              callback(receiptItems);
-            } else {
-              tries += 1;
-              if (tries >= maxTries) {
-                callback([]);
-                return;
-              }
-              setTimeout(load, 5000); // maximum wait time: maxTries * 5s (50s)
-            }
-          });
-      };
-      load();
+      let maxTries = 10; // maximum wait time: maxTries * 5s (50s)
+      // Old proof? only try once
+      const oneDayInMs = 24 * 60 * 60 * 1000;
+      const proofCreatedDate = new Date(this.proofObject.created);
+      if (proofCreatedDate.getTime() < Date.now() - oneDayInMs) {
+        maxTries = 1;
+      }
+      utils
+        .pollUntil({
+          fetch: () =>
+            openPricesApi.getReceiptItems({
+              proof_id: this.proofObject.id,
+              size: 100,
+            }),
+          isDone: (data) => data.items.length > 0,
+          maxTries,
+        })
+        .then(({ data, done }) => {
+          callback(done ? data.items : []);
+        });
     },
     itemIsCategory(item) {
       return item.type === constants.PRICE_TYPE_CATEGORY;

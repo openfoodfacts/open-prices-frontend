@@ -8,6 +8,39 @@ function debounce(callback, wait) {
   };
 }
 
+/**
+ * Call fetch() until isDone(data) is true, or maxTries is reached
+ * Resolves with { data, done }
+ * - data: the last response (undefined if the last call failed)
+ * - done: true if isDone(data) was reached
+ * A failed call stops the polling (instead of waiting forever)
+ */
+function pollUntil({ fetch, isDone, maxTries = 10, interval = 5000 }) {
+  return new Promise((resolve) => {
+    let tries = 0;
+    const load = () => {
+      fetch()
+        .then((data) => {
+          if (isDone(data)) {
+            resolve({ data, done: true });
+            return;
+          }
+          tries += 1;
+          if (tries >= maxTries) {
+            resolve({ data, done: false });
+            return;
+          }
+          window.setTimeout(load, interval);
+        })
+        .catch((error) => {
+          console.log(error);
+          resolve({ data: undefined, done: false });
+        });
+    };
+    load();
+  });
+}
+
 function getDocumentScrollPercentage() {
   return (
     ((document.documentElement.scrollTop + document.body.scrollTop) /
@@ -159,6 +192,7 @@ function getOFFUsernameFromAuthToken(token) {
 
 export default {
   debounce,
+  pollUntil,
   getDocumentScrollPercentage,
   isNumber,
   numericOnly,
