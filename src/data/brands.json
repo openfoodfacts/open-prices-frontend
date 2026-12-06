@@ -52,6 +52,13 @@
         ]
     },
     {
+        "id": "xx:365",
+        "name": "365",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:3bears",
         "name": "3Bears",
         "sources": [
@@ -451,6 +458,13 @@
         ]
     },
     {
+        "id": "xx:ajinomoto",
+        "name": "Ajinomoto",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:akafuku-mochi",
         "name": "Akafuku Mochi",
         "sources": [
@@ -673,6 +687,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:alnatura",
+        "name": "Alnatura",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -1081,6 +1102,13 @@
         ]
     },
     {
+        "id": "xx:annie-s",
+        "name": "Annie's",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:anosteke",
         "name": "Anosteké",
         "sources": [
@@ -1216,6 +1244,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:applegate",
+        "name": "Applegate",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -1382,6 +1417,13 @@
     {
         "id": "xx:artisana-organics",
         "name": "Artisana Organics",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:artisans-du-monde",
+        "name": "Artisans du Monde",
         "sources": [
             "off"
         ]
@@ -2036,6 +2078,13 @@
         ]
     },
     {
+        "id": "xx:baresa",
+        "name": "Baresa",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:barfuss",
         "name": "Barfuss",
         "sources": [
@@ -2382,6 +2431,13 @@
     {
         "id": "xx:bellasan",
         "name": "Bellasan",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:belle-france",
+        "name": "Belle France",
         "sources": [
             "off"
         ]
@@ -2808,6 +2864,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:bio-par-nature",
+        "name": "Bio par nature",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -3451,6 +3514,13 @@
         ]
     },
     {
+        "id": "xx:bonpreu",
+        "name": "Bonpreu",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:bonarea",
         "name": "bonÀrea",
         "sources": [
@@ -3633,6 +3703,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:bowl-basket",
+        "name": "Bowl & Basket",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -6144,6 +6221,13 @@
         ]
     },
     {
+        "id": "xx:clever",
+        "name": "Clever",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:clif",
         "name": "Clif",
         "sources": [
@@ -6712,6 +6796,13 @@
         ]
     },
     {
+        "id": "xx:cora",
+        "name": "Cora",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:coraya",
         "name": "Coraya",
         "sources": [
@@ -6809,6 +6900,13 @@
     {
         "id": "xx:couleurs-vives",
         "name": "Couleurs Vives",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:counter-culture-coffee",
+        "name": "Counter Culture Coffee",
         "sources": [
             "off"
         ]
@@ -7240,6 +7338,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:cote-croc",
+        "name": "Côté Croc",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -7745,6 +7850,13 @@
         ]
     },
     {
+        "id": "xx:deco",
+        "name": "Decò",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:deep-n-delicious",
         "name": "Deep 'n Delicious",
         "sources": [
@@ -7833,6 +7945,20 @@
     {
         "id": "xx:delacre",
         "name": "Delacre",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:delhaize",
+        "name": "Delhaize",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:delhaize-bio",
+        "name": "Delhaize Bio",
         "sources": [
             "off"
         ]
@@ -8293,6 +8419,13 @@
         "name": "Dixi",
         "sources": [
             "obf"
+        ]
+    },
+    {
+        "id": "xx:dm",
+        "name": "dm",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -8808,10 +8941,24 @@
         ]
     },
     {
+        "id": "xx:dynasty",
+        "name": "Dynasty",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:decap-four",
         "name": "Décap'Four",
         "sources": [
             "obf"
+        ]
+    },
+    {
+        "id": "xx:delichoc",
+        "name": "DéliChoc",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -9444,6 +9591,13 @@
         ]
     },
     {
+        "id": "xx:escal",
+        "name": "Escal",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:eskiss",
         "name": "Eskiss",
         "sources": [
@@ -10004,6 +10158,13 @@
         ]
     },
     {
+        "id": "xx:fever-tree",
+        "name": "Fever-Tree",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:fewa",
         "name": "Fewa",
         "sources": [
@@ -10153,6 +10314,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:first-street",
+        "name": "First Street",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -11268,6 +11436,13 @@
         ]
     },
     {
+        "id": "xx:gatorade",
+        "name": "Gatorade",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:gavottes",
         "name": "Gavottes",
         "sources": [
@@ -11283,6 +11458,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:gayelord-hauser",
+        "name": "Gayelord Hauser",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -11778,6 +11960,13 @@
         ]
     },
     {
+        "id": "xx:good-gather",
+        "name": "Good & Gather",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:good-plenty",
         "name": "Good & Plenty",
         "sources": [
@@ -11916,6 +12105,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:grand-frais",
+        "name": "Grand Frais",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -14844,6 +15040,13 @@
         ]
     },
     {
+        "id": "xx:juvamine",
+        "name": "Juvamine",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:jagermeister",
         "name": "Jägermeister",
         "sources": [
@@ -15135,6 +15338,13 @@
     {
         "id": "xx:katjes",
         "name": "Katjes",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:kaufland",
+        "name": "Kaufland",
         "sources": [
             "off"
         ]
@@ -15529,6 +15739,13 @@
         ]
     },
     {
+        "id": "xx:kirkland-signature",
+        "name": "Kirkland Signature",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:kismet",
         "name": "Kismet",
         "sources": [
@@ -15689,6 +15906,13 @@
         ]
     },
     {
+        "id": "xx:kolonihagen",
+        "name": "Kolonihagen",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:kong-strong",
         "name": "Kong Strong",
         "sources": [
@@ -15781,6 +16005,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:kotimaista",
+        "name": "Kotimaista",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -17471,6 +17702,13 @@
         ]
     },
     {
+        "id": "xx:leroux",
+        "name": "Leroux",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:lerum",
         "name": "Lerum",
         "sources": [
@@ -17591,6 +17829,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:les-delices-de-belle-france",
+        "name": "Les Délices de Belle France",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -19923,6 +20168,13 @@
         ]
     },
     {
+        "id": "xx:migros",
+        "name": "Migros",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:mikado-kaffee",
         "name": "Mikado Kaffee",
         "sources": [
@@ -20295,6 +20547,13 @@
         ]
     },
     {
+        "id": "xx:mmm",
+        "name": "Mmm!",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:modern-girl",
         "name": "Modern Girl",
         "sources": [
@@ -20584,6 +20843,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:morrisons",
+        "name": "Morrisons",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -21186,6 +21452,13 @@
         ]
     },
     {
+        "id": "xx:natur-avenir",
+        "name": "Natur'Avenir",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:natural-easy",
         "name": "Natural & Easy",
         "sources": [
@@ -21504,6 +21777,13 @@
         ]
     },
     {
+        "id": "xx:netto",
+        "name": "Netto",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:neutrakal",
         "name": "Neutrakal",
         "sources": [
@@ -21731,6 +22011,13 @@
         ]
     },
     {
+        "id": "xx:nora",
+        "name": "Nora",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:nord",
         "name": "Nord",
         "sources": [
@@ -21862,6 +22149,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:nu3",
+        "name": "nu3",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -22047,6 +22341,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:o-organics",
+        "name": "O Organics",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -22403,6 +22704,13 @@
         ]
     },
     {
+        "id": "xx:open-nature",
+        "name": "Open Nature",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:opti",
         "name": "Opti",
         "sources": [
@@ -22687,6 +22995,13 @@
         ]
     },
     {
+        "id": "xx:oxfam",
+        "name": "Oxfam",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:oyakata",
         "name": "Oyakata",
         "sources": [
@@ -22766,6 +23081,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:palais-des-mets",
+        "name": "Palais des Mets",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -23225,6 +23547,13 @@
         ]
     },
     {
+        "id": "xx:peet-s-coffee",
+        "name": "Peet's Coffee",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:pelforth",
         "name": "Pelforth",
         "sources": [
@@ -23279,6 +23608,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:penny",
+        "name": "Penny",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -23596,6 +23932,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:pic-express",
+        "name": "Pic'Express",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -24248,6 +24591,13 @@
         ]
     },
     {
+        "id": "xx:powerade",
+        "name": "Powerade",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:powerbar",
         "name": "PowerBar",
         "sources": [
@@ -24358,6 +24708,13 @@
         "name": "Prim'âge",
         "sources": [
             "obf"
+        ]
+    },
+    {
+        "id": "xx:prima",
+        "name": "Prima",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -25055,6 +25412,13 @@
         ]
     },
     {
+        "id": "xx:rainbow",
+        "name": "Rainbow",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:raincoast-crisps",
         "name": "Raincoast Crisps",
         "sources": [
@@ -25070,6 +25434,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:raley-s",
+        "name": "Raley's",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -25451,6 +25822,13 @@
         "name": "Revital",
         "sources": [
             "obf"
+        ]
+    },
+    {
+        "id": "xx:rewe",
+        "name": "REWE",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -25995,6 +26373,13 @@
         ]
     },
     {
+        "id": "xx:rossmann",
+        "name": "Rossmann",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:rougemont",
         "name": "Rougemont",
         "sources": [
@@ -26337,6 +26722,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:safeway-kitchens",
+        "name": "Safeway Kitchens",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -26731,6 +27123,13 @@
         ]
     },
     {
+        "id": "xx:santa-cruz-organic",
+        "name": "Santa Cruz Organic",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:santa-maria",
         "name": "Santa Maria",
         "sources": [
@@ -26787,6 +27186,13 @@
         "name": "Sard Wonder",
         "sources": [
             "obf"
+        ]
+    },
+    {
+        "id": "xx:sargento",
+        "name": "Sargento",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -27586,6 +27992,20 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:signature-kitchens",
+        "name": "Signature Kitchens",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:signature-select",
+        "name": "Signature Select",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -28454,6 +28874,13 @@
         ]
     },
     {
+        "id": "xx:spar",
+        "name": "Spar",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:spar-natur-pur",
         "name": "Spar Natur*pur",
         "sources": [
@@ -28557,6 +28984,13 @@
         ]
     },
     {
+        "id": "xx:sprouts-farmers-market",
+        "name": "Sprouts Farmers Market",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:st-mamet",
         "name": "St Mamet",
         "sources": [
@@ -28629,6 +29063,13 @@
     {
         "id": "xx:st-dalfour",
         "name": "St. Dalfour",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:stabburet",
+        "name": "Stabburet",
         "sources": [
             "off"
         ]
@@ -29978,6 +30419,20 @@
         ]
     },
     {
+        "id": "xx:tesco",
+        "name": "Tesco",
+        "sources": [
+            "off"
+        ]
+    },
+    {
+        "id": "xx:tesco-finest",
+        "name": "Tesco Finest",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:tetley",
         "name": "Tetley",
         "sources": [
@@ -30121,6 +30576,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:thomas-le-prince",
+        "name": "Thomas Le Prince",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -32504,6 +32966,13 @@
         ]
     },
     {
+        "id": "xx:whole-foods-market",
+        "name": "Whole Foods Market",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:whoppers",
         "name": "Whoppers",
         "sources": [
@@ -33250,6 +33719,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:zuruck-zum-ursprung",
+        "name": "Zurück zum Ursprung",
+        "sources": [
+            "off"
         ]
     },
     {
