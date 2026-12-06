@@ -786,6 +786,7 @@
 		"InvalidBarcodeLength": "Ugyldig stregkodelængde",
 		"ProductBrandMissing": "Produktmærke mangler",
 		"ProductCategoriesMissing": "Produktkategorier mangler",
+		"ProductNameFromPrice": "Name taken from a contributed price: this product is not in Open Food Facts yet",
 		"ProductQuantityGram": "{0} g",
 		"ProductQuantityKilogram": "{0} kg",
 		"ProductQuantityLitre": "{0} L",
