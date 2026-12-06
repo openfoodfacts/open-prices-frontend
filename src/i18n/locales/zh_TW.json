@@ -786,6 +786,7 @@
 		"InvalidBarcodeLength": "Invalid barcode length",
 		"ProductBrandMissing": "缺少產品品牌",
 		"ProductCategoriesMissing": "缺少產品類別",
+		"ProductNameFromPrice": "Name taken from a contributed price: this product is not in Open Food Facts yet",
 		"ProductQuantityGram": "{0} 公克",
 		"ProductQuantityKilogram": "{0} 公斤",
 		"ProductQuantityLitre": "{0} 公升",
