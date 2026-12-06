@@ -786,6 +786,7 @@
 		"InvalidBarcodeLength": "Μη έγκυρο μήκος γραμμωτού κώδικα (barcode)",
 		"ProductBrandMissing": "Λείπει η επωνυμία προϊόντος",
 		"ProductCategoriesMissing": "Λείπουν κατηγορίες προϊόντων",
+		"ProductNameFromPrice": "Name taken from a contributed price: this product is not in Open Food Facts yet",
 		"ProductQuantityGram": "{0} γρ.",
 		"ProductQuantityKilogram": "{0} κιλά",
 		"ProductQuantityLitre": "{0} Λ",
