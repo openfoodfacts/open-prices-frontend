@@ -27,7 +27,7 @@
             hide-details="auto"
           />
           <div v-if="showSuggestion('date')" class="text-caption mt-1">
-            {{ $t("Common.Suggested") }}
+            {{ $t("Common.SuggestedWithColon") }}
             <a
               class="fake-link"
               role="link"
@@ -59,7 +59,7 @@
             hide-details="auto"
           />
           <div v-if="showSuggestion('currency')" class="text-caption mt-1">
-            {{ $t("Common.Suggested") }}
+            {{ $t("Common.SuggestedWithColon") }}
             <a
               class="fake-link"
               role="link"
@@ -93,7 +93,7 @@
             v-if="showSuggestion('receipt_price_count')"
             class="text-caption mt-1"
           >
-            {{ $t("Common.Suggested") }}
+            {{ $t("Common.SuggestedWithColon") }}
             <a
               class="fake-link"
               role="link"
@@ -130,7 +130,7 @@
             v-if="showSuggestion('receipt_price_total')"
             class="text-caption mt-1"
           >
-            {{ $t("Common.Suggested") }}
+            {{ $t("Common.SuggestedWithColon") }}
             <a
               class="fake-link"
               role="link"
