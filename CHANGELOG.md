@@ -1,5 +1,28 @@
 # Changelog
 
+## [1.184.0](https://github.com/openfoodfacts/open-prices-frontend/compare/v1.183.0...v1.184.0) (2026-12-06)
+
+
+### Features
+
+* **Locations:** LocationInputRow: new suggestedLocations prop (displayed below, like the suggested barcode) ([#2643](https://github.com/openfoodfacts/open-prices-frontend/issues/2643)) ([340db7a](https://github.com/openfoodfacts/open-prices-frontend/commit/340db7aed6f691cebfdd42ac80c3f7a8db47a5c6))
+* **Proofs:** ProofMetadataInputRow: new suggestedProofMetadata prop (date, currency, receipt price count & total), displayed below each field ([#2644](https://github.com/openfoodfacts/open-prices-frontend/issues/2644)) ([5ad83b9](https://github.com/openfoodfacts/open-prices-frontend/commit/5ad83b9df37e8cf0462ce8b8b846d67e5943d913))
+
+
+### Bug Fixes
+
+* **Proofs:** metadata input row: base the currency field border on the currency (instead of the date) ([#2640](https://github.com/openfoodfacts/open-prices-frontend/issues/2640)) ([6a1750b](https://github.com/openfoodfacts/open-prices-frontend/commit/6a1750be5178b6e734007d89f1a24671af1175dc))
+
+
+### Technical
+
+* **a11y:** fake-link: use native buttons instead of anchors without href (built-in keyboard activation) ([#2646](https://github.com/openfoodfacts/open-prices-frontend/issues/2646)) ([42d1c14](https://github.com/openfoodfacts/open-prices-frontend/commit/42d1c14a41ee0536bd8c1065e1e98b2c4d31d5ab))
+* **Data:** update generated data from taxonomies ([#2631](https://github.com/openfoodfacts/open-prices-frontend/issues/2631)) ([0bbd3e6](https://github.com/openfoodfacts/open-prices-frontend/commit/0bbd3e68736aff35a5b17b77009bdda6b3573cb6))
+* **deps:** bump the github-actions group with 3 updates ([#2617](https://github.com/openfoodfacts/open-prices-frontend/issues/2617)) ([09314f1](https://github.com/openfoodfacts/open-prices-frontend/commit/09314f190d9e08c5c763d1bcdcc5a118ecd7b479))
+* **i18n:** rename the Suggested label keys with a WithColon suffix (Common.SuggestedWithColon, SuggestedBarcodeWithColon, SuggestedLocationsWithColon) ([#2645](https://github.com/openfoodfacts/open-prices-frontend/issues/2645)) ([1f5f88c](https://github.com/openfoodfacts/open-prices-frontend/commit/1f5f88cf21f52ccd25b56a469194c4e936c150c6))
+* **Proofs:** new compressProofImage util in utils/image.js (shared by the proof upload & the receipt anonymizer), with the Compressor defaults ([#2641](https://github.com/openfoodfacts/open-prices-frontend/issues/2641)) ([4d36442](https://github.com/openfoodfacts/open-prices-frontend/commit/4d364429b80101e40b4a4bad7c306a3e40df2e9c))
+* **Proofs:** new pollUntil util (shared by the receipt anonymizer, the receipt assistant & the price tag assistant), stops on API errors ([#2642](https://github.com/openfoodfacts/open-prices-frontend/issues/2642)) ([7f8961c](https://github.com/openfoodfacts/open-prices-frontend/commit/7f8961c984105a5bf576168102ef41c8de35adbb))
+
 ## [1.183.0](https://github.com/openfoodfacts/open-prices-frontend/compare/v1.182.0...v1.183.0) (2026-12-02)
 
 
