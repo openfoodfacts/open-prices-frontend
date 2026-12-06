@@ -3,9 +3,9 @@
     <v-col cols="12" sm="6">
       <ProductCard
         v-if="!productIsCategory"
-        :product="productForCard"
-        :hideProductBarcode="!productNotFound || !productForCard.product_name"
-        :productNameFromPrice="productForCard !== product"
+        :product="product"
+        :hideProductBarcode="!productNotFound || !productNameFromPrice"
+        :productNameFallback="productNameFromPrice"
       />
       <CategoryCard
         v-else
@@ -208,18 +208,16 @@ export default {
     productNotFound() {
       return !this.productIsCategory && this.product && !this.product.source;
     },
-    productForCard() {
+    productNameFromPrice() {
+      // unknown product without a name: use the name from one of its prices
       if (
         this.productNotFound &&
-        !this.product.product_name?.trim() &&
+        !this.product.product_name &&
         this.namedPrice
       ) {
-        return {
-          ...this.product,
-          product_name: this.namedPrice.product_name.trim(),
-        };
+        return this.namedPrice.product_name.trim();
       }
-      return this.product;
+      return null;
     },
     categoryFound() {
       return this.category && !this.category.status;
