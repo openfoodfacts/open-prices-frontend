@@ -169,7 +169,6 @@
 </template>
 
 <script>
-import Compressor from "compressorjs";
 import ExifReader from "exifreader";
 import { defineAsyncComponent } from "vue";
 import { mapStores } from "pinia";
@@ -177,15 +176,8 @@ import { useAppStore } from "../store";
 import openPricesApi from "../services/openPricesApi";
 import constants from "../constants";
 import date_utils from "../utils/date.js";
+import image_utils from "../utils/image.js";
 import proof_utils from "../utils/proof.js";
-
-Compressor.setDefaults({
-  checkOrientation: true, // default
-  retainExif: true,
-  // quality: 0.6,
-  mimeType: "image/webp",
-  // maxWidth: 3000
-});
 
 export default {
   components: {
@@ -430,17 +422,6 @@ export default {
         });
       }
     },
-    compressProof(proofImage) {
-      return new Promise((resolve, reject) => {
-        new Compressor(proofImage, {
-          success: resolve,
-          error: reject,
-        });
-      }).catch((error) => {
-        alert("Error: compression");
-        console.log(JSON.stringify(error));
-      });
-    },
     uploadProofList() {
       this.step = 2;
       if (this.receiptDraftProof) {
@@ -466,19 +447,25 @@ export default {
       this.loading = true;
       // eslint-disable-next-line no-unused-vars
       return new Promise((resolve, reject) => {
-        this.compressProof(proofImage).then((proofImageCompressed) => {
-          openPricesApi
-            .createProof(proofImageCompressed, this.proofForm, this.$route.path)
-            .then((data) => {
-              this.loading = false;
-              resolve(data);
-            })
-            .catch((error) => {
-              alert(`Error: ${error.message}`);
-              console.log(error);
-              this.loading = false;
-            });
-        });
+        image_utils
+          .compressProofImage(proofImage)
+          .then((proofImageCompressed) => {
+            openPricesApi
+              .createProof(
+                proofImageCompressed,
+                this.proofForm,
+                this.$route.path,
+              )
+              .then((data) => {
+                this.loading = false;
+                resolve(data);
+              })
+              .catch((error) => {
+                alert(`Error: ${error.message}`);
+                console.log(error);
+                this.loading = false;
+              });
+          });
         // .finally(() => {
         //   console.log('Compress complete')
         // })
