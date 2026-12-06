@@ -33,8 +33,13 @@
         <v-col style="max-width: 80%">
           <v-row>
             <v-col :cols="!showActionButton ? '12' : '10'">
+              <!-- before the title: the icon floats right on its line -->
+              <InfoTooltipIcon v-if="productNameFromPrice">
+                {{ $t("ProductCard.ProductNameFromPrice") }}
+              </InfoTooltipIcon>
               <h3
                 id="product-title"
+                :class="{ 'font-italic': productNameFromPrice }"
                 role="link"
                 tabindex="0"
                 @click="clickProduct()"
@@ -101,6 +106,9 @@ export default {
     PriceFooterRow: defineAsyncComponent(
       () => import("../components/PriceFooterRow.vue"),
     ),
+    InfoTooltipIcon: defineAsyncComponent(
+      () => import("../components/InfoTooltipIcon.vue"),
+    ),
   },
   props: {
     product: {
@@ -122,6 +130,10 @@ export default {
     hideProductBarcode: {
       type: Boolean,
       default: true,
+    },
+    productNameFromPrice: {
+      type: Boolean,
+      default: false,
     },
     hideActionMenuButton: {
       type: Boolean,

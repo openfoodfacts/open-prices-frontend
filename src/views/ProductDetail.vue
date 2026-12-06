@@ -5,6 +5,7 @@
         v-if="!productIsCategory"
         :product="productForCard"
         :hideProductBarcode="!productNotFound || !productForCard.product_name"
+        :productNameFromPrice="productForCard !== product"
       />
       <CategoryCard
         v-else
