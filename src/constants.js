@@ -389,7 +389,12 @@ export default {
       value: "OrderPriceCreatedDESC",
       icon: "mdi-clock-outline",
     },
-    { key: "-proof_count", value: "OrderProofCountDESC", icon: PROOF_ICON },
+    {
+      // prices API: group the prices of a same product (product_id)
+      key: "-product__proof_count,product_id",
+      value: "OrderProofCountDESC",
+      icon: PROOF_ICON,
+    },
   ],
   PRICE_ORDER_LIST: [
     { key: "-price", value: "OrderPriceDESC", icon: "mdi-cash" },

@@ -70,7 +70,7 @@
         <v-card-text>
           <v-row>
             <v-col class="pt-0 pb-0">
-              <CountTextChip kind="product" :count="productTotal" />
+              <CountTextChip kind="price" :count="priceTotal" />
               <FilterMenu
                 kind="productCreate"
                 :currentFilterList="currentFilterList"
@@ -81,7 +81,6 @@
                 @update:currentCountry="updateCountryFilter($event)"
               />
               <OrderMenu
-                v-if="!usePricesApi"
                 kind="productCreate"
                 :currentOrder="currentOrder"
                 @update:currentOrder="updateOrder($event)"
@@ -435,8 +434,10 @@ import price_utils from "../utils/price.js";
 import utils from "../utils";
 import data_utils from "../utils/data.js";
 import geo_utils from "../utils/geo.js";
-import order_utils from "../utils/order.js";
 import "vue-zoomable/dist/style.css";
+
+// a page of prices can contain several prices of a same product
+const MISSING_PRODUCT_DISPLAY_MAX = 10;
 
 export default {
   components: {
@@ -465,7 +466,7 @@ export default {
       step: 1,
       // product missing list
       missingProductsWithPrices: [], // list of { product, name }
-      productTotal: 0,
+      priceTotal: 0,
       // product missing form
       product: null,
       productForm: {},
@@ -490,10 +491,10 @@ export default {
   computed: {
     ...mapStores(useAppStore),
     currentOrder() {
-      return (
-        this.$route.query[constants.ORDER_PARAM] ||
-        constants.PRODUCT_CREATE_ORDER_LIST[0].key // -created
-      );
+      // ignore unknown orders (e.g. the former "-proof_count")
+      const orderKeys = constants.PRODUCT_CREATE_ORDER_LIST.map((o) => o.key);
+      const order = this.$route.query[constants.ORDER_PARAM];
+      return orderKeys.includes(order) ? order : orderKeys[0]; // -created
     },
     currentFilterList() {
       return utils.toArray(this.$route.query[constants.FILTER_PARAM]);
@@ -545,22 +546,12 @@ export default {
     countryFilter() {
       return geo_utils.getCountryFilter(this.$route.query);
     },
-    usePricesApi() {
-      // the products API has no owner or country filter
-      return (
-        this.currentFilterList.includes("price__owner") || !!this.countryFilter
-      );
-    },
     getPricesParams() {
       let defaultParams = {
         product__source__isnull: true,
         product_id__isnull: false,
         proof__type: constants.PROOF_TYPE_PRICE_TAG,
-        // the prices API can't order by proof_count: fallback to the most recent prices
-        order_by:
-          order_utils.getOrderField(this.currentOrder) === "created"
-            ? this.currentOrder
-            : "-created",
+        order_by: this.currentOrder,
       };
       if (this.currentFilterList.includes("price__owner")) {
         defaultParams["owner"] = this.appStore.user.username;
@@ -608,52 +599,29 @@ export default {
     getMissingProductsWithPrices() {
       this.missingProductsWithPrices = [];
       this.loading = true;
-      // Use price API in some cases
-      if (
-        this.usePricesApi ||
-        order_utils.getOrderField(this.currentOrder) === "created"
-      ) {
-        // Using prices API lets us do finer filtering, typically limiting to price tags proofs
-        return openPricesApi
-          .getPrices(this.getPricesParams)
-          .then((data) => {
-            // product_code -> { product, name }
-            // (only the prices API returns names, from the price tags)
-            const productMap = new Map();
-            data.items.forEach((price) => {
-              if (!price.product) return;
-              const name = price.product_name?.trim() || null;
-              const item = productMap.get(price.product.code);
-              if (!item) {
-                productMap.set(price.product.code, {
-                  product: price.product,
-                  name,
-                });
-              } else if (!item.name) {
-                item.name = name;
-              }
-            });
-            this.missingProductsWithPrices = Array.from(productMap.values());
-            this.productTotal = data.total; // Only true if products have only one price, but it's good enough ..
-          })
-          .finally(() => {
-            this.loading = false;
-          });
-      }
-      // Default to product API, this.currentOrder is '-proof_count', which is only available in the product API
-      // this.productTotal is accurate, but it also includes other, less useful, proof types (receipt, gdpr_request, etc.)
+      // prices API: filters (price tag proofs, owner, country) & product names
       return openPricesApi
-        .getProducts({
-          price_count__gte: 1,
-          source__isnull: true,
-          order_by: this.currentOrder,
-        })
+        .getPrices(this.getPricesParams)
         .then((data) => {
-          this.missingProductsWithPrices = data.items.map((product) => ({
-            product,
-            name: null,
-          }));
-          this.productTotal = data.total;
+          // product_code -> { product, name }
+          const productMap = new Map();
+          data.items.forEach((price) => {
+            if (!price.product) return;
+            const name = price.product_name?.trim() || null;
+            const item = productMap.get(price.product.code);
+            if (!item) {
+              productMap.set(price.product.code, {
+                product: price.product,
+                name,
+              });
+            } else if (!item.name) {
+              item.name = name;
+            }
+          });
+          this.missingProductsWithPrices = Array.from(
+            productMap.values(),
+          ).slice(0, MISSING_PRODUCT_DISPLAY_MAX);
+          this.priceTotal = data.total;
         })
         .finally(() => {
           this.loading = false;
