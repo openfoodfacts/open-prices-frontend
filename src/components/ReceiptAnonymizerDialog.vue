@@ -95,6 +95,7 @@ import constants from "../constants";
 import openPricesApi from "../services/openPricesApi";
 import image_utils from "../utils/image.js";
 import proof_utils from "../utils/proof.js";
+import utils from "../utils.js";
 import "vue-zoomable/dist/style.css";
 
 export default {
@@ -182,46 +183,46 @@ export default {
     loadProofAnonymizationPrediction() {
       this.step = 2;
       this.loading = true;
-      let tries = 0;
-      const maxTries = 5;
-      const load = () => {
-        openPricesApi
-          .getDraftProofById(this.draftProof.id)
-          .then((draftProof) => {
-            this.draftProof = draftProof;
-            this.proofImageSrc = proof_utils.getImageFullUrl(
-              this.draftProof.file_path,
-            );
-            const anonymizationPrediction = (
-              draftProof?.predictions || []
-            ).find((prediction) => prediction.type === "RECEIPT_ANONYMIZATION");
-            if (anonymizationPrediction?.data?.words) {
-              this.boundingBoxesFromServer =
-                anonymizationPrediction.data.words.map((word) => {
-                  return {
-                    boundingBox: [
-                      word.bounding_box[1], // y_min
-                      word.bounding_box[0], // x_min
-                      word.bounding_box[3], // y_max
-                      word.bounding_box[2], // x_max
-                    ],
-                  };
-                });
-              this.loading = false;
-              this.step = 3;
-            } else {
-              tries += 1;
-              if (tries < maxTries) {
-                setTimeout(load, 5000);
-              } else {
-                this.boundingBoxesFromServer = [];
-                this.loading = false;
-                this.step = 3;
-              }
-            }
-          });
-      };
-      load();
+      const getAnonymizationPrediction = (draftProof) =>
+        (draftProof?.predictions || []).find(
+          (prediction) => prediction.type === "RECEIPT_ANONYMIZATION",
+        );
+      utils
+        .pollUntil({
+          fetch: () =>
+            openPricesApi
+              .getDraftProofById(this.draftProof.id)
+              .then((draftProof) => {
+                this.draftProof = draftProof;
+                this.proofImageSrc = proof_utils.getImageFullUrl(
+                  this.draftProof.file_path,
+                );
+                return draftProof;
+              }),
+          isDone: (draftProof) =>
+            !!getAnonymizationPrediction(draftProof)?.data?.words,
+          maxTries: 5,
+        })
+        .then(({ data, done }) => {
+          if (done) {
+            this.boundingBoxesFromServer = getAnonymizationPrediction(
+              data,
+            ).data.words.map((word) => {
+              return {
+                boundingBox: [
+                  word.bounding_box[1], // y_min
+                  word.bounding_box[0], // x_min
+                  word.bounding_box[3], // y_max
+                  word.bounding_box[2], // x_max
+                ],
+              };
+            });
+          } else {
+            this.boundingBoxesFromServer = [];
+          }
+          this.loading = false;
+          this.step = 3;
+        });
     },
     onProductImageDraw(extractedBoundings) {
       this.extractedBoundings = extractedBoundings.map(

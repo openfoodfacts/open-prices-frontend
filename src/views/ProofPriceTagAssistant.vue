@@ -427,6 +427,7 @@ import openPricesApi, { OpenPricesApiError } from "../services/openPricesApi";
 import { useAppStore } from "../store.js";
 import geo_utils from "../utils/geo.js";
 import proof_utils from "../utils/proof.js";
+import utils from "../utils.js";
 
 export default {
   components: {
@@ -651,41 +652,32 @@ export default {
       callback,
     ) {
       // Call price tag API until we have at least minNumberOfPriceTagWithPredictions
-      let maxTries = 10;
-      let tries = 0;
-      const load = () => {
-        // Old proof? only try once
-        const oneDayInMs = 24 * 60 * 60 * 1000;
-        const proofCreatedDate = new Date(this.proofObject.created);
-        if (proofCreatedDate.getTime() < Date.now() - oneDayInMs) {
-          // forceLoad is true when coming from processLabels (to fetch any new user-created priceTags)
-          maxTries = forceLoad ? maxTries : 1;
-        }
-        openPricesApi.getPriceTags(this.getPriceTagsParams).then((data) => {
-          const priceTagsWithPredictions = data.items.filter(
-            proof_utils.priceTagHasValidPredictions,
-          );
-          const expectedNumberOfPriceTagsWithPredictions = Math.max(
-            minNumberOfPriceTagWithPredictions,
-            data.items.length,
-          );
-          if (
-            priceTagsWithPredictions.length >=
-            expectedNumberOfPriceTagsWithPredictions
-          ) {
-            callback(priceTagsWithPredictions);
+      let maxTries = 10; // maximum wait time: maxTries * 5s (50s)
+      // Old proof? only try once
+      const oneDayInMs = 24 * 60 * 60 * 1000;
+      const proofCreatedDate = new Date(this.proofObject.created);
+      if (proofCreatedDate.getTime() < Date.now() - oneDayInMs) {
+        // forceLoad is true when coming from processLabels (to fetch any new user-created priceTags)
+        maxTries = forceLoad ? maxTries : 1;
+      }
+      const getPriceTagsWithPredictions = (data) =>
+        data.items.filter(proof_utils.priceTagHasValidPredictions);
+      utils
+        .pollUntil({
+          fetch: () => openPricesApi.getPriceTags(this.getPriceTagsParams),
+          isDone: (data) =>
+            getPriceTagsWithPredictions(data).length >=
+            Math.max(minNumberOfPriceTagWithPredictions, data.items.length),
+          maxTries,
+        })
+        .then(({ data, done }) => {
+          if (done) {
+            callback(getPriceTagsWithPredictions(data));
           } else {
-            tries += 1;
-            if (tries >= maxTries) {
-              // Give up, return whatever we have and let users deal with incomplete price tags
-              callback(data.items);
-              return;
-            }
-            setTimeout(load, 5000); //   // maximum wait time: maxTries * 5s (50s)
+            // Give up, return whatever we have and let users deal with incomplete price tags
+            callback(data?.items || []);
           }
         });
-      };
-      load();
     },
     onExtractedLabels(extractedLabels) {
       // Called every time a label is drawn on the canvas
