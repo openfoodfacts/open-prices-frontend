@@ -24,6 +24,23 @@
       >
         {{ $t("Common.LocationFindShop") }}
       </v-btn>
+      <div
+        v-if="!selectedLocation && suggestedLocations.length"
+        class="text-caption mt-1"
+      >
+        {{ $t("Common.SuggestedLocations") }}
+        <div v-for="location in suggestedLocations" :key="location.id">
+          <a
+            class="fake-link"
+            role="link"
+            tabindex="0"
+            @click="setLocationData(location)"
+            @keydown.enter="setLocationData(location)"
+          >
+            {{ getSuggestedLocationTitle(location) }}
+          </a>
+        </div>
+      </div>
 
       <LocationSelectorDialog
         v-if="locationSelectorDialog"
@@ -63,6 +80,10 @@ export default {
     existingLocation: {
       type: Object,
       default: null,
+    },
+    suggestedLocations: {
+      type: Array,
+      default: () => [],
     },
   },
   emits: ["location"],
@@ -111,6 +132,10 @@ export default {
       if (this.existingLocation) {
         this.selectedLocation = this.existingLocation;
       }
+    },
+    getSuggestedLocationTitle(location) {
+      if (location.type === "ONLINE") return location.website_url;
+      return geo_utils.getLocationOSMTitle(location, true, true, true);
     },
     showLocationSelectorDialog() {
       this.locationSelectorDialog = true;
