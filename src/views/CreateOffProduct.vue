@@ -97,6 +97,7 @@
             >
               <ProductCard
                 :product="missingProduct"
+                :productNameFallback="missingProductNames[missingProduct.code]"
                 elevation="1"
                 height="100%"
                 readonly
@@ -464,6 +465,7 @@ export default {
       step: 1,
       // product missing list
       missingProductsWithPrices: [],
+      missingProductNames: {}, // product_code -> name from one of its prices
       productTotal: 0,
       // product missing form
       product: null,
@@ -606,6 +608,7 @@ export default {
     },
     getMissingProductsWithPrices() {
       this.missingProductsWithPrices = [];
+      this.missingProductNames = {};
       this.loading = true;
       // Use price API in some cases
       if (
@@ -620,6 +623,11 @@ export default {
             data.items.forEach((price) => {
               if (price.product && !productMap.has(price.product.code)) {
                 productMap.set(price.product.code, price.product);
+              }
+              // only the prices API returns names (from the price tags)
+              const name = price.product_name?.trim();
+              if (name && !this.missingProductNames[price.product_code]) {
+                this.missingProductNames[price.product_code] = name;
               }
             });
             this.missingProductsWithPrices = Array.from(productMap.values());
