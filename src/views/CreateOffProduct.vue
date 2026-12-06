@@ -91,16 +91,17 @@
           <v-row :dense="$vuetify.display.xs">
             <v-col
               v-for="missingProduct in missingProductsWithPrices"
-              :key="missingProduct"
+              :key="missingProduct.product.code"
               cols="12"
               sm="6"
             >
               <ProductCard
-                :product="missingProduct"
+                :product="missingProduct.product"
+                :productNameFallback="missingProduct.name"
                 elevation="1"
                 height="100%"
                 readonly
-                @click="missingProductClicked(missingProduct)"
+                @click="missingProductClicked(missingProduct.product)"
               />
             </v-col>
           </v-row>
@@ -463,7 +464,7 @@ export default {
     return {
       step: 1,
       // product missing list
-      missingProductsWithPrices: [],
+      missingProductsWithPrices: [], // list of { product, name }
       productTotal: 0,
       // product missing form
       product: null,
@@ -616,10 +617,20 @@ export default {
         return openPricesApi
           .getPrices(this.getPricesParams)
           .then((data) => {
+            // product_code -> { product, name }
+            // (only the prices API returns names, from the price tags)
             const productMap = new Map();
             data.items.forEach((price) => {
-              if (price.product && !productMap.has(price.product.code)) {
-                productMap.set(price.product.code, price.product);
+              if (!price.product) return;
+              const name = price.product_name?.trim() || null;
+              const item = productMap.get(price.product.code);
+              if (!item) {
+                productMap.set(price.product.code, {
+                  product: price.product,
+                  name,
+                });
+              } else if (!item.name) {
+                item.name = name;
               }
             });
             this.missingProductsWithPrices = Array.from(productMap.values());
@@ -638,7 +649,10 @@ export default {
           order_by: this.currentOrder,
         })
         .then((data) => {
-          this.missingProductsWithPrices = data.items;
+          this.missingProductsWithPrices = data.items.map((product) => ({
+            product,
+            name: null,
+          }));
           this.productTotal = data.total;
         })
         .finally(() => {
