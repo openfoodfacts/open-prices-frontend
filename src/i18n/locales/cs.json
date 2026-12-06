@@ -786,6 +786,7 @@
 		"InvalidBarcodeLength": "Neplatná délka čárového kódu",
 		"ProductBrandMissing": "Chybí značka produktu",
 		"ProductCategoriesMissing": "Chybí kategorie produktu",
+		"ProductNameFromPrice": "Name taken from a contributed price: this product is not in Open Food Facts yet",
 		"ProductQuantityGram": "{0} g",
 		"ProductQuantityKilogram": "{0} kg",
 		"ProductQuantityLitre": "{0} l",
