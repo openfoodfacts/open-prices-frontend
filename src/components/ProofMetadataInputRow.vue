@@ -26,6 +26,18 @@
             :max="currentDate"
             hide-details="auto"
           />
+          <div v-if="showSuggestion('date')" class="text-caption mt-1">
+            {{ $t("Common.Suggested") }}
+            <a
+              class="fake-link"
+              role="link"
+              tabindex="0"
+              @click="applySuggestion('date')"
+              @keydown.enter="applySuggestion('date')"
+            >
+              {{ suggestedProofMetadata.date }}
+            </a>
+          </div>
         </v-col>
         <v-col cols="6">
           <div class="text-body-2 required">
@@ -46,6 +58,18 @@
             :items="userFavoriteCurrencies"
             hide-details="auto"
           />
+          <div v-if="showSuggestion('currency')" class="text-caption mt-1">
+            {{ $t("Common.Suggested") }}
+            <a
+              class="fake-link"
+              role="link"
+              tabindex="0"
+              @click="applySuggestion('currency')"
+              @keydown.enter="applySuggestion('currency')"
+            >
+              {{ suggestedProofMetadata.currency }}
+            </a>
+          </div>
         </v-col>
       </v-row>
 
@@ -65,6 +89,21 @@
             :rules="priceCountRules"
             hide-details="auto"
           />
+          <div
+            v-if="showSuggestion('receipt_price_count')"
+            class="text-caption mt-1"
+          >
+            {{ $t("Common.Suggested") }}
+            <a
+              class="fake-link"
+              role="link"
+              tabindex="0"
+              @click="applySuggestion('receipt_price_count')"
+              @keydown.enter="applySuggestion('receipt_price_count')"
+            >
+              {{ suggestedProofMetadata.receipt_price_count }}
+            </a>
+          </div>
         </v-col>
         <v-col cols="6">
           <div class="text-body-2">
@@ -87,6 +126,22 @@
                   replaceCommaWithDot(newValue))
             "
           />
+          <div
+            v-if="showSuggestion('receipt_price_total')"
+            class="text-caption mt-1"
+          >
+            {{ $t("Common.Suggested") }}
+            <a
+              class="fake-link"
+              role="link"
+              tabindex="0"
+              @click="applySuggestion('receipt_price_total')"
+              @keydown.enter="applySuggestion('receipt_price_total')"
+            >
+              {{ suggestedProofMetadata.receipt_price_total }}
+              {{ proofMetadataForm.currency }}
+            </a>
+          </div>
         </v-col>
       </v-row>
       <v-row v-if="proofIsTypeReceipt && locationIsTypeOnline" class="mt-0">
@@ -231,6 +286,11 @@ export default {
       type: String,
       default: null,
     },
+    suggestedProofMetadata: {
+      // same keys as proofMetadataForm (date, currency, receipt_price_count, receipt_price_total)
+      type: Object,
+      default: () => ({}),
+    },
   },
   data() {
     return {
@@ -304,6 +364,22 @@ export default {
     },
     replaceCommaWithDot(input) {
       return utils.replaceCommaWithDot(input);
+    },
+    showSuggestion(key) {
+      // only if there is a suggestion, different from the current value
+      const suggestedValue = this.suggestedProofMetadata[key];
+      if (suggestedValue === null || suggestedValue === undefined) return false;
+      const currentValue = this.proofMetadataForm[key];
+      if (currentValue === null || currentValue === undefined) return true;
+      if (currentValue === "") return true;
+      if (["receipt_price_count", "receipt_price_total"].includes(key)) {
+        return Number(currentValue) !== Number(suggestedValue); // e.g. "12.50" vs 12.5
+      }
+      return String(currentValue) !== String(suggestedValue);
+    },
+    applySuggestion(key) {
+      // store a string, as if typed by the user (the field rules expect strings)
+      this.proofMetadataForm[key] = String(this.suggestedProofMetadata[key]);
     },
   },
 };
