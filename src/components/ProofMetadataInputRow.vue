@@ -37,7 +37,7 @@
           <v-select
             v-model="proofMetadataForm.currency"
             :class="
-              proofMetadataForm.date
+              proofMetadataForm.currency
                 ? 'outline-border-success'
                 : 'outline-border-error'
             "
