@@ -91,9 +91,9 @@
 
 <script>
 import { defineAsyncComponent } from "vue";
-import Compressor from "compressorjs";
 import constants from "../constants";
 import openPricesApi from "../services/openPricesApi";
+import image_utils from "../utils/image.js";
 import proof_utils from "../utils/proof.js";
 import "vue-zoomable/dist/style.css";
 
@@ -157,33 +157,27 @@ export default {
     }
   },
   methods: {
-    compressProof(proofImage) {
-      return new Promise((resolve, reject) => {
-        new Compressor(proofImage, {
-          success: resolve,
-          error: reject,
-        });
-      }).catch((error) => {
-        alert("Error: compression");
-        console.log(JSON.stringify(error));
-      });
-    },
     uploadProofAsDraft(proofImage) {
       this.loading = true;
-      this.compressProof(proofImage).then((proofImageCompressed) => {
-        openPricesApi
-          .createDraftProof(proofImageCompressed, constants.PROOF_TYPE_RECEIPT)
-          .then((data) => {
-            this.loading = false;
-            this.draftProof = data;
-            this.loadProofAnonymizationPrediction();
-          })
-          .catch((error) => {
-            alert(`Error: ${error.message}`);
-            console.log(error);
-            this.loading = false;
-          });
-      });
+      image_utils
+        .compressProofImage(proofImage)
+        .then((proofImageCompressed) => {
+          openPricesApi
+            .createDraftProof(
+              proofImageCompressed,
+              constants.PROOF_TYPE_RECEIPT,
+            )
+            .then((data) => {
+              this.loading = false;
+              this.draftProof = data;
+              this.loadProofAnonymizationPrediction();
+            })
+            .catch((error) => {
+              alert(`Error: ${error.message}`);
+              console.log(error);
+              this.loading = false;
+            });
+        });
     },
     loadProofAnonymizationPrediction() {
       this.step = 2;
