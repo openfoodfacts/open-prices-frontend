@@ -372,13 +372,14 @@ export default {
       const currentValue = this.proofMetadataForm[key];
       if (currentValue === null || currentValue === undefined) return true;
       if (currentValue === "") return true;
-      if (typeof suggestedValue === "number") {
-        return Number(currentValue) !== suggestedValue; // e.g. "12.50" vs 12.5
+      if (["receipt_price_count", "receipt_price_total"].includes(key)) {
+        return Number(currentValue) !== Number(suggestedValue); // e.g. "12.50" vs 12.5
       }
       return String(currentValue) !== String(suggestedValue);
     },
     applySuggestion(key) {
-      this.proofMetadataForm[key] = this.suggestedProofMetadata[key];
+      // store a string, as if typed by the user (the field rules expect strings)
+      this.proofMetadataForm[key] = String(this.suggestedProofMetadata[key]);
     },
   },
 };
