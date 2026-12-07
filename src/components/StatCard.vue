@@ -1,5 +1,9 @@
 <template>
-  <v-card :title="value" variant="tonal" density="compact" :to="to ? to : null">
+  <v-card variant="tonal" density="compact" height="100%" :to="to ? to : null">
+    <template #title>
+      <!-- long values (e.g. "128086 / 4955497") wrap instead of being cut -->
+      <span class="text-wrap">{{ value }}</span>
+    </template>
     <template v-if="subtitle" #subtitle>
       <span v-if="subtitlePrependIcon" class="mr-1">
         <v-icon :icon="subtitlePrependIcon" size="small" />
