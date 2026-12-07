@@ -415,8 +415,16 @@ export default {
                   `Failed to start scanner with camera ${targetCameraId}, retrying with fallback`,
                   error,
                 );
-                return this.stopQrcodeScanner().then(() => {
-                  if (this.isUnmounted || !this.qrcodeScannerActive) return;
+                const stopPromise = this.stopQrcodeScanner();
+                const retrySessionId = this.scannerSessionId;
+                return stopPromise.then(() => {
+                  if (
+                    this.isUnmounted ||
+                    !this.qrcodeScannerActive ||
+                    this.scannerSessionId !== retrySessionId
+                  ) {
+                    return;
+                  }
                   return this.createQrcodeScanner(null, true);
                 });
               }
@@ -498,9 +506,17 @@ export default {
       this.selectedCameraId = newCameraId;
       this.appStore.setBarcodeScannerCameraId(newCameraId);
       this.isSwitchingCamera = true;
-      this.stopQrcodeScanner()
+      const stopPromise = this.stopQrcodeScanner();
+      const switchSessionId = this.scannerSessionId;
+      stopPromise
         .then(() => {
-          if (this.isUnmounted || !this.qrcodeScannerActive) return;
+          if (
+            this.isUnmounted ||
+            !this.qrcodeScannerActive ||
+            this.scannerSessionId !== switchSessionId
+          ) {
+            return;
+          }
           return this.createQrcodeScanner(newCameraId);
         })
         .finally(() => {

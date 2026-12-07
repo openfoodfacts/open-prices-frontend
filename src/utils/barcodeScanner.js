@@ -67,48 +67,78 @@ function getPreferredCameraId(cameras, savedCameraId) {
   return sorted[0]?.id || null;
 }
 
+function getVideoInputs(devices) {
+  return devices.filter((device) => device.kind === "videoinput");
+}
+
+function mapVideoInputs(videoInputs) {
+  return videoInputs.map((device, index) => ({
+    id: device.deviceId,
+    label: device.label || `Camera ${index + 1}`,
+  }));
+}
+
+function stopMediaStream(stream) {
+  if (!stream) return;
+  stream.getTracks().forEach((track) => {
+    track.enabled = false;
+    track.stop();
+  });
+}
+
 /**
  * Query available camera devices.
  * Returns a Promise that resolves to an array of { id: string, label: string }.
  */
 function getCameras() {
-  if (navigator?.mediaDevices?.enumerateDevices) {
-    return navigator.mediaDevices
-      .enumerateDevices()
-      .then((devices) => {
-        const videoDevices = devices
-          .filter((device) => device.kind === "videoinput")
-          .map((device, index) => ({
-            id: device.deviceId,
-            label: device.label || `Camera ${index + 1}`,
-          }));
-        if (
-          videoDevices.length > 0 &&
-          videoDevices.some((d) => d.label && !d.label.startsWith("Camera "))
-        ) {
-          return sortCameras(videoDevices);
-        }
-        return Html5Qrcode.getCameras()
-          .then((html5Cameras) => {
-            const list =
-              html5Cameras && html5Cameras.length > 0
-                ? html5Cameras
-                : videoDevices;
-            return sortCameras(list);
-          })
-          .catch(() => sortCameras(videoDevices));
-      })
-      .catch(() => {
-        return Html5Qrcode.getCameras()
-          .then((cameras) => sortCameras(cameras))
-          .catch((error) => {
-            console.warn(error);
-            return [];
-          });
-      });
+  if (!navigator?.mediaDevices?.enumerateDevices) {
+    if (!navigator?.mediaDevices) {
+      return Html5Qrcode.getCameras()
+        .then((cameras) => sortCameras(cameras))
+        .catch((error) => {
+          console.warn(error);
+          return [];
+        });
+    }
+    return Promise.resolve([]);
   }
-  return Html5Qrcode.getCameras()
-    .then((cameras) => sortCameras(cameras))
+
+  return navigator.mediaDevices
+    .enumerateDevices()
+    .then((devices) => {
+      const videoInputs = getVideoInputs(devices);
+      const videoDevices = mapVideoInputs(videoInputs);
+      const hasDeviceLabels = videoInputs.some((device) =>
+        Boolean(device.label),
+      );
+      if (videoDevices.length > 0 && hasDeviceLabels) {
+        return sortCameras(videoDevices);
+      }
+      if (!navigator.mediaDevices.getUserMedia) {
+        return sortCameras(videoDevices);
+      }
+      return navigator.mediaDevices
+        .getUserMedia({ audio: false, video: true })
+        .then((stream) => {
+          return navigator.mediaDevices
+            .enumerateDevices()
+            .then((refreshedDevices) => {
+              const refreshedVideoDevices = mapVideoInputs(
+                getVideoInputs(refreshedDevices),
+              );
+              const list =
+                refreshedVideoDevices.length > 0
+                  ? refreshedVideoDevices
+                  : videoDevices;
+              return sortCameras(list);
+            })
+            .catch(() => sortCameras(videoDevices))
+            .finally(() => {
+              stopMediaStream(stream);
+            });
+        })
+        .catch(() => sortCameras(videoDevices));
+    })
     .catch((error) => {
       console.warn(error);
       return [];
