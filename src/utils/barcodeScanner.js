@@ -151,12 +151,16 @@ function startHtml5QrcodeScanner(
 ) {
   const scanner = new Html5Qrcode(elementId, HTML5_QRCODE_DECODER_CONFIG);
   let stopRequested = false;
-  let stopCalled = false;
+  let stopPromise = null;
 
   const stopScanner = () => {
-    if (stopCalled) return Promise.resolve();
-    stopCalled = true;
-    return scanner.stop().catch((error) => console.error(error));
+    if (stopPromise) return stopPromise;
+    if (scanner.getState() !== Html5QrcodeScannerState.NOT_STARTED) {
+      stopPromise = scanner.stop().catch((error) => console.error(error));
+      return stopPromise;
+    }
+    stopPromise = Promise.resolve();
+    return stopPromise;
   };
 
   const started = scanner
@@ -183,7 +187,7 @@ function startHtml5QrcodeScanner(
       if (scanner.getState() !== Html5QrcodeScannerState.NOT_STARTED) {
         return stopScanner();
       }
-      return Promise.resolve();
+      return started.catch(() => {}).then(() => stopScanner());
     },
   };
 }
