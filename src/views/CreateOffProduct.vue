@@ -664,6 +664,15 @@ export default {
           if (callback) callback(product);
         });
     },
+    getCreatedProduct() {
+      return this.getProduct((product) => {
+        // the product might not be synced from OFF yet (no source):
+        // use the selected flavor, so that the links point to the right project
+        if (!product.source) {
+          this.product = { ...product, source: this.productForm.flavor };
+        }
+      });
+    },
     getProductPrices(product) {
       return openPricesApi
         .getPrices({
@@ -799,7 +808,7 @@ export default {
               .updateOffProductImage(this.productForm.product_code, inputData)
               .then(() => {
                 this.loading = false;
-                this.getProduct();
+                this.getCreatedProduct();
               })
               .catch((error) => {
                 console.log(error);
@@ -807,7 +816,7 @@ export default {
               });
           } else {
             this.loading = false;
-            this.getProduct();
+            this.getCreatedProduct();
           }
         })
         .catch((error) => {
