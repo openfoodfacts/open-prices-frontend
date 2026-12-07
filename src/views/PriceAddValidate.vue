@@ -22,6 +22,7 @@
         size="x-small"
         prepend-icon="mdi-view-agenda-outline"
         :active="displayOneColumn"
+        :aria-pressed="displayOneColumn"
         @click="toggleDisplayOneColumn"
       >
         {{ $t("Common.DisplayOneColumn") }}
