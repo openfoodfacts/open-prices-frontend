@@ -30,7 +30,7 @@
     </v-col>
   </v-row>
 
-  <v-row class="mt-0">
+  <v-row class="mt-0" :dense="$vuetify.display.xs">
     <v-col
       v-for="product in brandProductList"
       :key="product"
@@ -82,12 +82,18 @@ export default {
       brandProductTotal: null,
       brandProductPage: 0,
       loading: false,
-      // filter & order
-      currentFilterList: [],
-      currentOrder: constants.PRODUCT_ORDER_LIST[0].key, // price_count
     };
   },
   computed: {
+    currentOrder() {
+      return (
+        this.$route.query[constants.ORDER_PARAM] ||
+        constants.PRODUCT_ORDER_LIST[0].key // price_count
+      );
+    },
+    currentFilterList() {
+      return utils.toArray(this.$route.query[constants.FILTER_PARAM]);
+    },
     getProductsParams() {
       let defaultParams = {
         brands__like: this.brandId,
@@ -115,11 +121,6 @@ export default {
     },
   },
   mounted() {
-    this.currentFilterList =
-      utils.toArray(this.$route.query[constants.FILTER_PARAM]) ||
-      this.currentFilterList;
-    this.currentOrder =
-      this.$route.query[constants.ORDER_PARAM] || this.currentOrder;
     this.initBrand();
     // load more
     this.handleDebouncedScroll = utils.debounce(this.handleScroll, 100);
@@ -156,22 +157,20 @@ export default {
         });
     },
     updateFilterList(newFilterList) {
-      this.currentFilterList = newFilterList;
       this.$router.push({
         query: {
           ...this.$route.query,
-          [constants.FILTER_PARAM]: this.currentFilterList,
+          [constants.FILTER_PARAM]: newFilterList,
         },
       });
       // this.initBrand() will be called in watch $route
     },
     updateOrder(orderKey) {
       if (this.currentOrder !== orderKey) {
-        this.currentOrder = orderKey;
         this.$router.push({
           query: {
             ...this.$route.query,
-            [constants.ORDER_PARAM]: this.currentOrder,
+            [constants.ORDER_PARAM]: orderKey,
           },
         });
         // this.initBrand() will be called in watch $route

@@ -10,9 +10,13 @@
         <FilterMenu
           kind="price"
           :currentFilterList="currentFilterList"
-          :currentType="currentType"
+          :currentType="typeFilter"
           @update:currentFilterList="updateFilterList($event)"
           @update:currentType="togglePriceType($event)"
+        />
+        <CountryFilter
+          :currentCountry="countryFilter"
+          @update:currentCountry="updateCountryFilter($event)"
         />
         <NearbyPriceFilter
           :currentFilter="nearbyFilter"
@@ -22,7 +26,7 @@
     </v-col>
   </v-row>
 
-  <v-row class="mt-0">
+  <v-row class="mt-0" :dense="$vuetify.display.xs">
     <v-col
       v-for="price in priceList"
       :key="price"
@@ -66,6 +70,9 @@ export default {
     FilterMenu: defineAsyncComponent(
       () => import("../components/FilterMenu.vue"),
     ),
+    CountryFilter: defineAsyncComponent(
+      () => import("../components/CountryFilter.vue"),
+    ),
     NearbyPriceFilter: defineAsyncComponent(
       () => import("../components/NearbyPriceFilter.vue"),
     ),
@@ -79,13 +86,20 @@ export default {
       priceTotal: null,
       pricePage: 0,
       loading: false,
-      // filter & order
-      currentFilterList: [],
-      currentType: "",
-      currentOrder: constants.PRICE_ORDER_LIST[3].key, // created first
+      // order
+      currentOrder: constants.PRICE_ORDER_LIST[2].key, // created first
     };
   },
   computed: {
+    currentFilterList() {
+      return utils.toArray(this.$route.query[constants.FILTER_PARAM]);
+    },
+    typeFilter() {
+      return this.$route.query[constants.TYPE_PARAM] || "";
+    },
+    countryFilter() {
+      return geo_utils.getCountryFilter(this.$route.query);
+    },
     nearbyFilter() {
       return geo_utils.getNearbyFilter(this.$route.query);
     },
@@ -94,11 +108,15 @@ export default {
       if (this.currentFilterList.includes("show_last_month")) {
         defaultParams["date__gte"] = date_utils.oneMonthAgoDate();
       }
-      if (this.currentType) {
-        defaultParams[constants.TYPE_PARAM] = this.currentType;
+      if (this.typeFilter) {
+        defaultParams[constants.TYPE_PARAM] = this.typeFilter;
       }
       if (this.nearbyFilter) {
         Object.assign(defaultParams, this.nearbyFilter);
+      }
+      if (this.countryFilter) {
+        defaultParams["location__osm_address_country_code"] =
+          this.countryFilter;
       }
       return defaultParams;
     },
@@ -115,11 +133,6 @@ export default {
     },
   },
   mounted() {
-    this.currentFilterList =
-      utils.toArray(this.$route.query[constants.FILTER_PARAM]) ||
-      this.currentFilterList;
-    this.currentType =
-      this.$route.query[constants.TYPE_PARAM] || this.currentType;
     this.initPrices();
     // load more
     this.handleDebouncedScroll = utils.debounce(this.handleScroll, 100);
@@ -152,12 +165,20 @@ export default {
         });
     },
     updateFilterList(newFilterList) {
-      this.currentFilterList = newFilterList;
       this.$router.push({
         query: {
           ...this.$route.query,
-          [constants.FILTER_PARAM]: this.currentFilterList,
+          [constants.FILTER_PARAM]: newFilterList,
         },
+      });
+      // this.initPrices() will be called in watch $route
+    },
+    updateCountryFilter(countryCode) {
+      this.$router.push({
+        query: geo_utils.buildCountryFilterQuery(
+          this.$route.query,
+          countryCode,
+        ),
       });
       // this.initPrices() will be called in watch $route
     },
@@ -171,11 +192,10 @@ export default {
       // this.initPrices() will be called in watch $route
     },
     togglePriceType(typeKey) {
-      this.currentType = this.currentType !== typeKey ? typeKey : "";
       this.$router.push({
         query: {
           ...this.$route.query,
-          [constants.TYPE_PARAM]: this.currentType,
+          [constants.TYPE_PARAM]: this.typeFilter !== typeKey ? typeKey : "",
         },
       });
       // this.initPrices() will be called in watch $route

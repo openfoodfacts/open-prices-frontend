@@ -106,6 +106,9 @@ export default {
   APP_NAME: "Open Prices",
   APP_DESCRIPTION: "An open crowdsourced database of prices",
   APP_URL: import.meta.env.VITE_OPEN_PRICES_APP_URL,
+  // total stats (/stats): refreshed by the backend every X hours (update_total_stats_task)
+  // they are kept in the store until their next refresh
+  TOTAL_STATS_REFRESH_INTERVAL_HOURS: 24,
   APP_API_URL: `${import.meta.env.VITE_OPEN_PRICES_APP_URL}/api/docs`,
   APP_USER_AGENT: "Open Prices Web App",
   APP_HOME_ICONS: "🏷🍊💲",
@@ -158,6 +161,7 @@ export default {
   QUERY_PARAM: "q",
   FILTER_PARAM: "filter",
   ORDER_PARAM: "order",
+  COUNTRY_PARAM: "country",
   DISPLAY_PARAM: "display",
   TAB_PARAM: "tab",
   // prices
@@ -339,7 +343,6 @@ export default {
   ],
   PRICE_TAG_FILTER_LIST: [
     { key: "proof__owner", value: "FilterPriceTagWithProofOwner" },
-    { key: "proof_user_country", value: "FilterPriceTagWithProofUserCountry" },
     // { key: 'tag_prediction_barcode_valid', value: 'FilterPriceTagWithTagPredictionBarcodeValid' },
     {
       key: "tag_prediction_product_exists",
@@ -386,19 +389,15 @@ export default {
       value: "OrderPriceCreatedDESC",
       icon: "mdi-clock-outline",
     },
-    { key: "-proof_count", value: "OrderProofCountDESC", icon: PROOF_ICON },
+    {
+      // prices API: group the prices of a same product (product_id)
+      key: "-product__proof_count,product_id",
+      value: "OrderProofCountDESC",
+      icon: PROOF_ICON,
+    },
   ],
   PRICE_ORDER_LIST: [
-    {
-      key: "price",
-      value: "OrderPriceASC",
-      icon: "mdi-order-numeric-ascending",
-    },
-    {
-      key: "-price",
-      value: "OrderPriceDESC",
-      icon: "mdi-order-numeric-descending",
-    },
+    { key: "-price", value: "OrderPriceDESC", icon: "mdi-cash" },
     { key: "-date,-created", value: "OrderPriceDateDESC", icon: DATE_ICON },
     {
       key: "-created",
@@ -558,6 +557,10 @@ export default {
       value: "Category",
       icon: PRICE_TYPE_CATEGORY_ICON,
     },
+  ],
+  PRODUCT_PRICE_TAB_LIST: [
+    { key: "products", value: "Products", icon: PRODUCT_ICON },
+    { key: "prices", value: "Prices", icon: PRICE_ICON },
   ],
   USER_DASHBOARD_TAB_LIST: [
     { key: "all", value: "All", icon: "mdi-home" },

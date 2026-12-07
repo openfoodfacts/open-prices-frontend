@@ -34,8 +34,21 @@ export const useAppStore = defineStore("app", {
       barcode_scanner_library: constants.BARCODE_SCANNER_DISPLAY_LIST[0].key,
       barcode_scanner_camera_id: null,
     },
+    stats: {
+      total: null, // see openPricesApi.getStats
+    },
   }),
   getters: {
+    getValidTotalStats: (state) => () => {
+      // valid until the next backend refresh (see TOTAL_STATS_REFRESH_INTERVAL_HOURS)
+      // returns a function: Pinia caches getter results, but the expiry depends on Date.now()
+      const totalStats = state.stats?.total;
+      if (!totalStats?.updated) return null;
+      const expiresAt =
+        new Date(totalStats.updated).getTime() +
+        constants.TOTAL_STATS_REFRESH_INTERVAL_HOURS * 60 * 60 * 1000;
+      return Date.now() < expiresAt ? totalStats : null;
+    },
     getFavoriteLocations: (state) => {
       return state.user.favorite_locations || [];
     },
@@ -162,6 +175,9 @@ export const useAppStore = defineStore("app", {
     },
     setBarcodeScannerCameraId(cameraId) {
       this.user.barcode_scanner_camera_id = cameraId;
+    },
+    setTotalStats(totalStats) {
+      this.stats = { ...this.stats, total: totalStats };
     },
   },
   // pinia-plugin-persistedstate

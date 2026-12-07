@@ -10,7 +10,7 @@
         <FilterMenu
           kind="product"
           :currentFilterList="currentFilterList"
-          :currentSource="currentSource"
+          :currentSource="sourceFilter"
           @update:currentFilterList="updateFilterList($event)"
           @update:currentSource="toggleProductSource($event)"
         />
@@ -23,7 +23,7 @@
     </v-col>
   </v-row>
 
-  <v-row class="mt-0">
+  <v-row class="mt-0" :dense="$vuetify.display.xs">
     <v-col
       v-for="product in productList"
       :key="product"
@@ -74,13 +74,21 @@ export default {
       productTotal: null,
       productPage: 0,
       loading: false,
-      // filter & order
-      currentFilterList: [],
-      currentSource: "",
-      currentOrder: constants.PRODUCT_ORDER_LIST[0].key, // price_count
     };
   },
   computed: {
+    currentOrder() {
+      return (
+        this.$route.query[constants.ORDER_PARAM] ||
+        constants.PRODUCT_ORDER_LIST[0].key // price_count
+      );
+    },
+    currentFilterList() {
+      return utils.toArray(this.$route.query[constants.FILTER_PARAM]);
+    },
+    sourceFilter() {
+      return this.$route.query[constants.SOURCE_PARAM] || "";
+    },
     getProductsParams() {
       let defaultParams = {
         order_by: this.currentOrder,
@@ -91,8 +99,8 @@ export default {
       } else if (this.currentFilterList.includes("price_count_0")) {
         defaultParams["price_count"] = 0;
       }
-      if (this.currentSource) {
-        defaultParams["source"] = this.currentSource;
+      if (this.sourceFilter) {
+        defaultParams["source"] = this.sourceFilter;
       }
       return defaultParams;
     },
@@ -109,13 +117,6 @@ export default {
     },
   },
   mounted() {
-    this.currentFilterList =
-      utils.toArray(this.$route.query[constants.FILTER_PARAM]) ||
-      this.currentFilterList;
-    this.currentSource =
-      this.$route.query[constants.SOURCE_PARAM] || this.currentSource;
-    this.currentOrder =
-      this.$route.query[constants.ORDER_PARAM] || this.currentOrder;
     this.initProductList();
     // load more
     this.handleDebouncedScroll = utils.debounce(this.handleScroll, 100);
@@ -151,32 +152,30 @@ export default {
         });
     },
     updateFilterList(newFilterList) {
-      this.currentFilterList = newFilterList;
       this.$router.push({
         query: {
           ...this.$route.query,
-          [constants.FILTER_PARAM]: this.currentFilterList,
+          [constants.FILTER_PARAM]: newFilterList,
         },
       });
       // this.initProductList() will be called in watch $route
     },
     toggleProductSource(sourceKey) {
-      this.currentSource = this.currentSource !== sourceKey ? sourceKey : "";
       this.$router.push({
         query: {
           ...this.$route.query,
-          [constants.SOURCE_PARAM]: this.currentSource,
+          [constants.SOURCE_PARAM]:
+            this.sourceFilter !== sourceKey ? sourceKey : "",
         },
       });
       // this.initProductList() will be called in watch $route
     },
     updateOrder(orderKey) {
       if (this.currentOrder !== orderKey) {
-        this.currentOrder = orderKey;
         this.$router.push({
           query: {
             ...this.$route.query,
-            [constants.ORDER_PARAM]: this.currentOrder,
+            [constants.ORDER_PARAM]: orderKey,
           },
         });
         // this.initProductList() will be called in watch $route

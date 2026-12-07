@@ -10,12 +10,16 @@
         <FilterMenu
           kind="price"
           :currentFilterList="currentFilterList"
-          :currentType="currentType"
-          :currentKind="currentKind"
+          :currentType="typeFilter"
+          :currentKind="kindFilter"
           :showKind="true"
           @update:currentFilterList="updateFilterList($event)"
           @update:currentType="togglePriceType($event)"
           @update:currentKind="togglePriceKind($event)"
+        />
+        <CountryFilter
+          :currentCountry="countryFilter"
+          @update:currentCountry="updateCountryFilter($event)"
         />
         <OrderMenu
           kind="price"
@@ -33,7 +37,7 @@
 
   <v-window v-model="currentDisplay" disabled>
     <v-window-item value="list">
-      <v-row class="mt-0 mb-1">
+      <v-row class="mt-0 mb-1" :dense="$vuetify.display.xs">
         <v-col
           v-for="price in priceList"
           :key="price"
@@ -77,6 +81,7 @@ import { useAppStore } from "../store";
 import openPricesApi from "../services/openPricesApi";
 import constants from "../constants";
 import date_utils from "../utils/date.js";
+import geo_utils from "../utils/geo.js";
 import utils from "../utils.js";
 
 export default {
@@ -89,6 +94,9 @@ export default {
     ),
     FilterMenu: defineAsyncComponent(
       () => import("../components/FilterMenu.vue"),
+    ),
+    CountryFilter: defineAsyncComponent(
+      () => import("../components/CountryFilter.vue"),
     ),
     OrderMenu: defineAsyncComponent(
       () => import("../components/OrderMenu.vue"),
@@ -114,16 +122,30 @@ export default {
       pricePage: 0,
       priceLocationList: [],
       loading: false,
-      // filter, order & display
-      currentFilterList: [],
-      currentType: "",
-      currentKind: "",
-      currentOrder: constants.PRICE_ORDER_LIST[3].key, // created first
+      // display
       currentDisplay: constants.DISPLAY_LIST[0].key, // list
     };
   },
   computed: {
     ...mapStores(useAppStore),
+    currentOrder() {
+      return (
+        this.$route.query[constants.ORDER_PARAM] ||
+        constants.PRICE_ORDER_LIST[2].key // created first
+      );
+    },
+    currentFilterList() {
+      return utils.toArray(this.$route.query[constants.FILTER_PARAM]);
+    },
+    typeFilter() {
+      return this.$route.query[constants.TYPE_PARAM] || "";
+    },
+    countryFilter() {
+      return geo_utils.getCountryFilter(this.$route.query);
+    },
+    kindFilter() {
+      return this.$route.query[constants.KIND_PARAM] || "";
+    },
     username() {
       return this.appStore.user.username;
     },
@@ -136,11 +158,15 @@ export default {
       if (this.currentFilterList.includes("show_last_month")) {
         defaultParams["date__gte"] = date_utils.oneMonthAgoDate();
       }
-      if (this.currentType) {
-        defaultParams[constants.TYPE_PARAM] = this.currentType;
+      if (this.typeFilter) {
+        defaultParams[constants.TYPE_PARAM] = this.typeFilter;
       }
-      if (this.currentKind) {
-        defaultParams[constants.KIND_PARAM] = this.currentKind;
+      if (this.kindFilter) {
+        defaultParams[constants.KIND_PARAM] = this.kindFilter;
+      }
+      if (this.countryFilter) {
+        defaultParams["location__osm_address_country_code"] =
+          this.countryFilter;
       }
       return defaultParams;
     },
@@ -157,15 +183,6 @@ export default {
     },
   },
   mounted() {
-    this.currentFilterList =
-      utils.toArray(this.$route.query[constants.FILTER_PARAM]) ||
-      this.currentFilterList;
-    this.currentType =
-      this.$route.query[constants.TYPE_PARAM] || this.currentType;
-    this.currentKind =
-      this.$route.query[constants.KIND_PARAM] || this.currentKind;
-    this.currentOrder =
-      this.$route.query[constants.ORDER_PARAM] || this.currentOrder;
     this.currentDisplay =
       this.$route.query[constants.DISPLAY_PARAM] ||
       this.appStore.user.price_list_display_default_mode ||
@@ -208,42 +225,47 @@ export default {
         });
     },
     updateFilterList(newFilterList) {
-      this.currentFilterList = newFilterList;
       this.$router.push({
         query: {
           ...this.$route.query,
-          [constants.FILTER_PARAM]: this.currentFilterList,
+          [constants.FILTER_PARAM]: newFilterList,
         },
       });
       // this.initPriceList() will be called in watch $route
     },
+    updateCountryFilter(countryCode) {
+      this.$router.push({
+        query: geo_utils.buildCountryFilterQuery(
+          this.$route.query,
+          countryCode,
+        ),
+      });
+      // this.initPriceList() will be called in watch $route
+    },
     togglePriceType(typeKey) {
-      this.currentType = this.currentType !== typeKey ? typeKey : "";
       this.$router.push({
         query: {
           ...this.$route.query,
-          [constants.TYPE_PARAM]: this.currentType,
+          [constants.TYPE_PARAM]: this.typeFilter !== typeKey ? typeKey : "",
         },
       });
       // this.initPriceList() will be called in watch $route
     },
     togglePriceKind(kindKey) {
-      this.currentKind = this.currentKind !== kindKey ? kindKey : "";
       this.$router.push({
         query: {
           ...this.$route.query,
-          [constants.KIND_PARAM]: this.currentKind,
+          [constants.KIND_PARAM]: this.kindFilter !== kindKey ? kindKey : "",
         },
       });
       // this.initPriceList() will be called in watch $route
     },
     updateOrder(orderKey) {
       if (this.currentOrder !== orderKey) {
-        this.currentOrder = orderKey;
         this.$router.push({
           query: {
             ...this.$route.query,
-            [constants.ORDER_PARAM]: this.currentOrder,
+            [constants.ORDER_PARAM]: orderKey,
           },
         });
         // this.initPriceList() will be called in watch $route

@@ -50,6 +50,7 @@
         inputmode="decimal"
         :rules="priceRules"
         :suffix="priceForm.currency"
+        persistent-placeholder
         :hint="getPricePerUnit(priceForm.price)"
         persistent-hint
         @update:modelValue="
@@ -69,6 +70,7 @@
         inputmode="decimal"
         :rules="priceRulesOptional"
         :suffix="priceForm.currency"
+        persistent-placeholder
         :hint="getPricePerUnit(priceForm.price_without_discount)"
         persistent-hint
         @update:modelValue="
@@ -123,6 +125,7 @@
         inputmode="decimal"
         :rules="receiptQuantityRules"
         :suffix="receiptQuantitySuffix"
+        persistent-placeholder
         hide-details="auto"
         @update:modelValue="
           (newValue) =>
@@ -133,15 +136,13 @@
   </v-row>
   <v-row class="mt-0">
     <v-col v-if="!displayOwnerCommentField" cols="12">
-      <a
+      <button
+        type="button"
         class="fake-link text-body-2"
-        role="link"
-        tabindex="0"
         @click="displayOwnerCommentField = true"
-        @keydown.enter="displayOwnerCommentField = true"
       >
         {{ $t("Common.AddComment") }}
-      </a>
+      </button>
     </v-col>
     <v-col v-else cols="12">
       <div class="text-body-2">

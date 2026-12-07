@@ -26,6 +26,16 @@
             :max="currentDate"
             hide-details="auto"
           />
+          <div v-if="showSuggestion('date')" class="text-caption mt-1">
+            {{ $t("Common.SuggestedWithColon") }}
+            <button
+              type="button"
+              class="fake-link"
+              @click="applySuggestion('date')"
+            >
+              {{ suggestedProofMetadata.date }}
+            </button>
+          </div>
         </v-col>
         <v-col cols="6">
           <div class="text-body-2 required">
@@ -37,7 +47,7 @@
           <v-select
             v-model="proofMetadataForm.currency"
             :class="
-              proofMetadataForm.date
+              proofMetadataForm.currency
                 ? 'outline-border-success'
                 : 'outline-border-error'
             "
@@ -46,6 +56,16 @@
             :items="userFavoriteCurrencies"
             hide-details="auto"
           />
+          <div v-if="showSuggestion('currency')" class="text-caption mt-1">
+            {{ $t("Common.SuggestedWithColon") }}
+            <button
+              type="button"
+              class="fake-link"
+              @click="applySuggestion('currency')"
+            >
+              {{ suggestedProofMetadata.currency }}
+            </button>
+          </div>
         </v-col>
       </v-row>
 
@@ -65,6 +85,19 @@
             :rules="priceCountRules"
             hide-details="auto"
           />
+          <div
+            v-if="showSuggestion('receipt_price_count')"
+            class="text-caption mt-1"
+          >
+            {{ $t("Common.SuggestedWithColon") }}
+            <button
+              type="button"
+              class="fake-link"
+              @click="applySuggestion('receipt_price_count')"
+            >
+              {{ suggestedProofMetadata.receipt_price_count }}
+            </button>
+          </div>
         </v-col>
         <v-col cols="6">
           <div class="text-body-2">
@@ -79,6 +112,7 @@
             inputmode="decimal"
             :rules="priceTotalRules"
             :suffix="proofMetadataForm.currency"
+            persistent-placeholder
             hide-details="auto"
             @update:modelValue="
               (newValue) =>
@@ -86,6 +120,20 @@
                   replaceCommaWithDot(newValue))
             "
           />
+          <div
+            v-if="showSuggestion('receipt_price_total')"
+            class="text-caption mt-1"
+          >
+            {{ $t("Common.SuggestedWithColon") }}
+            <button
+              type="button"
+              class="fake-link"
+              @click="applySuggestion('receipt_price_total')"
+            >
+              {{ suggestedProofMetadata.receipt_price_total }}
+              {{ proofMetadataForm.currency }}
+            </button>
+          </div>
         </v-col>
       </v-row>
       <v-row v-if="proofIsTypeReceipt && locationIsTypeOnline" class="mt-0">
@@ -102,6 +150,7 @@
             inputmode="decimal"
             :rules="priceOnlineDeliveryCostsRules"
             :suffix="proofMetadataForm.currency"
+            persistent-placeholder
             hide-details="auto"
             @update:modelValue="
               (newValue) =>
@@ -113,15 +162,13 @@
       </v-row>
       <v-row v-if="!multiple" class="mt-0">
         <v-col v-if="!displayOwnerCommentField" cols="12">
-          <a
+          <button
+            type="button"
             class="fake-link text-body-2"
-            role="link"
-            tabindex="0"
             @click="displayOwnerCommentField = true"
-            @keydown.enter="displayOwnerCommentField = true"
           >
             {{ $t("Common.AddComment") }}
-          </a>
+          </button>
         </v-col>
         <v-col v-else cols="12">
           <div class="text-body-2">
@@ -229,6 +276,11 @@ export default {
       type: String,
       default: null,
     },
+    suggestedProofMetadata: {
+      // same keys as proofMetadataForm (date, currency, receipt_price_count, receipt_price_total)
+      type: Object,
+      default: () => ({}),
+    },
   },
   data() {
     return {
@@ -302,6 +354,22 @@ export default {
     },
     replaceCommaWithDot(input) {
       return utils.replaceCommaWithDot(input);
+    },
+    showSuggestion(key) {
+      // only if there is a suggestion, different from the current value
+      const suggestedValue = this.suggestedProofMetadata[key];
+      if (suggestedValue === null || suggestedValue === undefined) return false;
+      const currentValue = this.proofMetadataForm[key];
+      if (currentValue === null || currentValue === undefined) return true;
+      if (currentValue === "") return true;
+      if (["receipt_price_count", "receipt_price_total"].includes(key)) {
+        return Number(currentValue) !== Number(suggestedValue); // e.g. "12.50" vs 12.5
+      }
+      return String(currentValue) !== String(suggestedValue);
+    },
+    applySuggestion(key) {
+      // store a string, as if typed by the user (the field rules expect strings)
+      this.proofMetadataForm[key] = String(this.suggestedProofMetadata[key]);
     },
   },
 };

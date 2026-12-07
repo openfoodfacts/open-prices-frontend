@@ -70,33 +70,37 @@
         <v-card-text>
           <v-row>
             <v-col class="pt-0 pb-0">
-              <CountTextChip kind="product" :count="productTotal" />
+              <CountTextChip kind="price" :count="priceTotal" />
               <FilterMenu
                 kind="productCreate"
                 :currentFilterList="currentFilterList"
                 @update:currentFilterList="updateFilterList($event)"
               />
+              <CountryFilter
+                :currentCountry="countryFilter"
+                @update:currentCountry="updateCountryFilter($event)"
+              />
               <OrderMenu
-                v-if="!currentFilterList.includes('price__owner')"
                 kind="productCreate"
                 :currentOrder="currentOrder"
                 @update:currentOrder="updateOrder($event)"
               />
             </v-col>
           </v-row>
-          <v-row>
+          <v-row :dense="$vuetify.display.xs">
             <v-col
               v-for="missingProduct in missingProductsWithPrices"
-              :key="missingProduct"
+              :key="missingProduct.product.code"
               cols="12"
               sm="6"
             >
               <ProductCard
-                :product="missingProduct"
+                :product="missingProduct.product"
+                :productNameFallback="missingProduct.name"
                 elevation="1"
                 height="100%"
                 readonly
-                @click="missingProductClicked(missingProduct)"
+                @click="missingProductClicked(missingProduct.product)"
               />
             </v-col>
           </v-row>
@@ -154,17 +158,22 @@
               :rules="[fieldRequired]"
               required
             />
-            <div class="text-body-2">
-              {{ $t("CreateOffProduct.ProductLanguage") }}
+            <!-- don't overwrite the main language of existing products -->
+            <div v-if="!productExists">
+              <div class="text-body-2">
+                {{ $t("CreateOffProduct.ProductLanguage") }}
+              </div>
+              <v-autocomplete
+                v-model="productForm.product_language"
+                :items="productLanguageList"
+                item-title="name"
+                item-value="language_code_2"
+                density="compact"
+                variant="outlined"
+                :rules="[fieldRequired]"
+                required
+              />
             </div>
-            <v-autocomplete
-              v-model="productForm.product_language"
-              :items="languageList"
-              item-title="native"
-              item-value="code"
-              density="compact"
-              variant="outlined"
-            />
 
             <div class="text-body-2">
               {{ $t("Common.ProductName") }}
@@ -289,7 +298,10 @@
                   color="primary"
                   variant="flat"
                   type="submit"
-                  :disabled="!productForm.flavor"
+                  :disabled="
+                    !productForm.flavor ||
+                    (!productExists && !productForm.product_language)
+                  "
                 >
                   {{ $t("CreateOffProduct.CreateProduct") }}
                 </v-btn>
@@ -416,12 +428,16 @@ import { defineAsyncComponent } from "vue";
 import { mapStores } from "pinia";
 import { useAppStore } from "../store";
 import openPricesApi from "../services/openPricesApi";
-import languageList from "../i18n/data/languages.json";
 import constants from "../constants";
 import proof_utils from "../utils/proof.js";
+import price_utils from "../utils/price.js";
 import utils from "../utils";
 import data_utils from "../utils/data.js";
+import geo_utils from "../utils/geo.js";
 import "vue-zoomable/dist/style.css";
+
+// a page of prices can contain several prices of a same product
+const MISSING_PRODUCT_DISPLAY_MAX = 10;
 
 export default {
   components: {
@@ -441,20 +457,21 @@ export default {
     OrderMenu: defineAsyncComponent(
       () => import("../components/OrderMenu.vue"),
     ),
+    CountryFilter: defineAsyncComponent(
+      () => import("../components/CountryFilter.vue"),
+    ),
   },
   data() {
     return {
       step: 1,
       // product missing list
-      missingProductsWithPrices: [],
-      currentFilterList: [],
-      currentOrder: constants.PRODUCT_CREATE_ORDER_LIST[0].key, // -created
-      productTotal: 0,
+      missingProductsWithPrices: [], // list of { product, name }
+      priceTotal: 0,
       // product missing form
       product: null,
       productForm: {},
       flavorList: constants.PRODUCT_SOURCE_LIST,
-      languageList,
+      languageList: [], // list of product languages for autocomplete  // see mounted
       countryTags: [], // list of country tags for autocomplete  // see mounted
       priceList: [],
       shownProofIndex: 0,
@@ -465,6 +482,7 @@ export default {
       drawnImageSrc: null,
       imageEditMode: false,
       productExists: false,
+      productCountryCode: null, // proof location country, see getProductPrices
       zoomLevel: 1,
       loading: false,
       panLevel: { x: 0, y: 0 },
@@ -472,6 +490,43 @@ export default {
   },
   computed: {
     ...mapStores(useAppStore),
+    currentOrder() {
+      // ignore unknown orders (e.g. the former "-proof_count")
+      const orderKeys = constants.PRODUCT_CREATE_ORDER_LIST.map((o) => o.key);
+      const order = this.$route.query[constants.ORDER_PARAM];
+      return orderKeys.includes(order) ? order : orderKeys[0]; // -created
+    },
+    currentFilterList() {
+      return utils.toArray(this.$route.query[constants.FILTER_PARAM]);
+    },
+    productLanguageList() {
+      // the proof location country languages first, then all the others
+      const countryLanguageList = geo_utils
+        .getCountryLanguageListFromCode(this.productCountryCode)
+        .map((code) =>
+          this.languageList.find(
+            (language) => language.language_code_2 === code,
+          ),
+        )
+        .filter(Boolean);
+      if (!countryLanguageList.length) return this.languageList;
+      const country = this.countryTags.find(
+        (country) =>
+          country.country_code_2 === this.productCountryCode.toUpperCase(),
+      );
+      return [
+        // subheader title: see item-title
+        {
+          type: "subheader",
+          name: country ? country.name : this.productCountryCode,
+        },
+        ...countryLanguageList,
+        { type: "subheader", name: this.$t("CreateOffProduct.OtherLanguages") },
+        ...this.languageList.filter(
+          (language) => !countryLanguageList.includes(language),
+        ),
+      ];
+    },
     stepItemList() {
       return [
         {
@@ -488,15 +543,22 @@ export default {
         },
       ];
     },
+    countryFilter() {
+      return geo_utils.getCountryFilter(this.$route.query);
+    },
     getPricesParams() {
       let defaultParams = {
         product__source__isnull: true,
         product_id__isnull: false,
         proof__type: constants.PROOF_TYPE_PRICE_TAG,
-        order_by: "-created",
+        order_by: this.currentOrder,
       };
       if (this.currentFilterList.includes("price__owner")) {
         defaultParams["owner"] = this.appStore.user.username;
+      }
+      if (this.countryFilter) {
+        defaultParams["location__osm_address_country_code"] =
+          this.countryFilter;
       }
       return defaultParams;
     },
@@ -515,11 +577,6 @@ export default {
     },
   },
   mounted() {
-    this.currentFilterList =
-      utils.toArray(this.$route.query[constants.FILTER_PARAM]) ||
-      this.currentFilterList;
-    this.currentOrder =
-      this.$route.query[constants.ORDER_PARAM] || this.currentOrder;
     if (this.$route.query.product_code) {
       this.productForm.product_code = this.$route.query.product_code;
       this.onProductCodeSelected();
@@ -529,6 +586,7 @@ export default {
     }
     this.getMissingProductsWithPrices();
     this.setCountryTags();
+    this.setLanguageTags();
     this.getChallenges();
   },
   methods: {
@@ -541,39 +599,29 @@ export default {
     getMissingProductsWithPrices() {
       this.missingProductsWithPrices = [];
       this.loading = true;
-      // Use price API in some cases
-      if (
-        this.currentFilterList.includes("price__owner") ||
-        this.currentOrder === "-created"
-      ) {
-        // Using prices API lets us do finer filtering, typically limiting to price tags proofs
-        return openPricesApi
-          .getPrices(this.getPricesParams)
-          .then((data) => {
-            const productMap = new Map();
-            data.items.forEach((price) => {
-              if (price.product && !productMap.has(price.product.code)) {
-                productMap.set(price.product.code, price.product);
-              }
-            });
-            this.missingProductsWithPrices = Array.from(productMap.values());
-            this.productTotal = data.total; // Only true if products have only one price, but it's good enough ..
-          })
-          .finally(() => {
-            this.loading = false;
-          });
-      }
-      // Default to product API, this.currentOrder is '-proof_count', which is only available in the product API
-      // this.productTotal is accurate, but it also includes other, less useful, proof types (receipt, gdpr_request, etc.)
+      // prices API: filters (price tag proofs, owner, country) & product names
       return openPricesApi
-        .getProducts({
-          price_count__gte: 1,
-          source__isnull: true,
-          order_by: this.currentOrder,
-        })
+        .getPrices(this.getPricesParams)
         .then((data) => {
-          this.missingProductsWithPrices = data.items;
-          this.productTotal = data.total;
+          // product_code -> { product, name }
+          const productMap = new Map();
+          data.items.forEach((price) => {
+            if (!price.product) return;
+            const name = price.product_name?.trim() || null;
+            const item = productMap.get(price.product.code);
+            if (!item) {
+              productMap.set(price.product.code, {
+                product: price.product,
+                name,
+              });
+            } else if (!item.name) {
+              item.name = name;
+            }
+          });
+          this.missingProductsWithPrices = Array.from(
+            productMap.values(),
+          ).slice(0, MISSING_PRODUCT_DISPLAY_MAX);
+          this.priceTotal = data.total;
         })
         .finally(() => {
           this.loading = false;
@@ -620,7 +668,7 @@ export default {
       return openPricesApi
         .getPrices({
           product_code: this.productForm.product_code,
-          order_by: constants.PRICE_ORDER_LIST[2].key,
+          order_by: constants.PRICE_ORDER_LIST[1].key,
         })
         .then((data) => {
           this.priceList = data.items;
@@ -632,28 +680,36 @@ export default {
               new Set(
                 this.priceList
                   .map((price) =>
-                    price.location.osm_address_country_code.toUpperCase(),
+                    price.location.osm_address_country_code?.toUpperCase(),
                   )
-                  .flat(),
+                  .filter(Boolean),
               ),
             );
             const lastPrice = this.priceList[0];
+            const namedPrice = price_utils.findPriceWithProductName(
+              this.priceList,
+            );
+            this.productCountryCode =
+              lastPrice.location.osm_address_country_code;
             this.productForm = {
               ...this.productForm,
-              product_name: lastPrice.product_name
-                ? utils.toTitleCase(lastPrice.product_name)
+              product_name: namedPrice
+                ? utils.toTitleCase(namedPrice.product_name.trim())
                 : null,
               stores: stores,
               countries: countries,
-              product_language:
-                lastPrice.location.osm_address_country_code.toLowerCase() ||
-                "en",
+              // the proof location is the only signal: the product can be
+              // created by any user, from any location
+              product_language: geo_utils.getCountryLanguageFromCode(
+                this.productCountryCode,
+              ),
               quantity: "",
               brands: [],
               categories: [],
             };
             this.setShownProof();
           } else {
+            this.productCountryCode = null;
             this.productForm = {
               ...this.productForm,
               product_name: null,
@@ -682,6 +738,15 @@ export default {
         .getLocaleCountryTags(this.appStore.getUserLanguage)
         .then((module) => {
           this.countryTags = module.default.sort((a, b) =>
+            a.name.localeCompare(b.name),
+          );
+        });
+    },
+    setLanguageTags() {
+      data_utils
+        .getLocaleLanguageTags(this.appStore.getUserLanguage)
+        .then((module) => {
+          this.languageList = module.default.sort((a, b) =>
             a.name.localeCompare(b.name),
           );
         });
@@ -715,6 +780,11 @@ export default {
             .join(","),
         },
       };
+      // not an OFF field: sent as "lang" (main language), for new products only
+      delete inputData.update_params.product_language;
+      if (!this.productExists) {
+        inputData.update_params.lang = this.productForm.product_language;
+      }
       openPricesApi
         .updateOffProduct(this.productForm.product_code, inputData)
         .then(() => {
@@ -799,22 +869,29 @@ export default {
       window.location = window.location.pathname;
     },
     updateFilterList(newFilterList) {
-      this.currentFilterList = newFilterList;
       this.$router.push({
         query: {
           ...this.$route.query,
-          [constants.FILTER_PARAM]: this.currentFilterList,
+          [constants.FILTER_PARAM]: newFilterList,
         },
+      });
+      // this.getMissingProductsWithPrices() will be called in watch $route
+    },
+    updateCountryFilter(countryCode) {
+      this.$router.push({
+        query: geo_utils.buildCountryFilterQuery(
+          this.$route.query,
+          countryCode,
+        ),
       });
       // this.getMissingProductsWithPrices() will be called in watch $route
     },
     updateOrder(orderKey) {
       if (this.currentOrder !== orderKey) {
-        this.currentOrder = orderKey;
         this.$router.push({
           query: {
             ...this.$route.query,
-            [constants.ORDER_PARAM]: this.currentOrder,
+            [constants.ORDER_PARAM]: orderKey,
           },
         });
         // this.getMissingProductsWithPrices() will be called in watch $route

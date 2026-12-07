@@ -89,6 +89,10 @@ function priceSum(priceList) {
   }, 0);
 }
 
+function findPriceWithProductName(prices) {
+  return prices.find((price) => price.product_name?.trim());
+}
+
 function getPriceTypeIcon(priceType) {
   return constants[`PRICE_TYPE_${priceType}_ICON`] || constants.PRICE_ICON;
 }
@@ -100,4 +104,5 @@ export default {
   priceCategoryPerUnit,
   priceSum,
   getPriceTypeIcon,
+  findPriceWithProductName,
 };

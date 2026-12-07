@@ -18,6 +18,42 @@ Most of the scripts require the [openfoodfacts-python](https://github.com/openfo
 pip install openfoodfacts
 ```
 
+## Brands
+
+### Goal
+
+Get the list of brands from the Open Food Facts brands taxonomies (all flavors: Open Food Facts, Open Beauty Facts, Open Pet Food Facts & Open Products Facts).
+Brands are (mostly) language-independent (`xx:` ids), so there is a single file (no translations).
+
+### Open Food Facts taxonomies
+
+Files viewable here:
+
+- shared: [taxonomies/brands.txt](https://github.com/openfoodfacts/openfoodfacts-server/blob/main/taxonomies/brands.txt)
+- OBF: [taxonomies/beauty/brands.txt](https://github.com/openfoodfacts/openfoodfacts-server/blob/main/taxonomies/beauty/brands.txt)
+- OPF: [taxonomies/product/brands.txt](https://github.com/openfoodfacts/openfoodfacts-server/blob/main/taxonomies/product/brands.txt)
+
+### Script
+
+```sh
+python data/brands/generate_brands_json.py
+```
+
+What it does:
+
+1. get the brands taxonomy of each flavor (OFF, OBF, OPFF & OPF)
+2. merge them (by id). Each brand has a `sources` key, listing the flavors having the brand (e.g. `["off", "obf", "opf"]`)
+3. the result is exported to `/src/data/brands.json`
+
+### Stats
+
+- Last run: 2026-12-06
+- Input (OFF taxonomy): 3590 brands
+- Input (OBF taxonomy): 3286 brands
+- Input (OPFF taxonomy): 26 brands
+- Input (OPF taxonomy): 2961 brands
+- Output (JSON): 4006 brands
+
 ## Categories (with translations)
 
 ### Goal
@@ -49,10 +85,10 @@ What it does:
 
 ### Stats
 
-- Last run: 2026-11-15
-- Input (OFF taxonomy): 14946 categories
-- Input (OPF taxonomy): 5560 categories
-- Output (JSON): 3294 categories x 150 languages
+- Last run: 2026-12-06
+- Input (OFF taxonomy): 14981 categories
+- Input (OPF taxonomy): 5564 categories
+- Output (JSON): 3327 categories x 150 languages
 
 ## Countries (with translations)
 
@@ -79,7 +115,7 @@ What it does:
 
 ### Stats
 
-- Last run: 2026-11-15
+- Last run: 2026-12-06
 - Input (Taxonomy): 268 countries
 - Output (JSON): 252 countries x 150 languages
 
@@ -87,12 +123,12 @@ What it does:
 
 ### Goal
 
-Create a JSON file with the list of countries (enriched with OSM name)
+Create a JSON file with the list of countries (enriched with OSM name & currencies)
 
 ### Open Food Facts taxonomy
 
 File viewable here: [taxonomies/countries](https://github.com/openfoodfacts/openfoodfacts-server/blob/main/taxonomies/countries.txt)
-Useful node properties: `country_code_2:en:`, `country_code_3:en:`, `language_codes:en:`, `osm_relation:en:`, `wikidata:en:` (not all are filled)
+Useful node properties: `country_code_2:en:`, `country_code_3:en:`, `currency_codes:en:`, `language_codes:en:`, `osm_relation:en:`, `wikidata:en:` (not all are filled)
 
 ### OpenStreetMap csv
 
@@ -142,9 +178,40 @@ What it does:
 
 ### Stats
 
-- Last run: 2026-11-15
-- Input (Taxonomy): 3083 labels
+- Last run: 2026-12-06
+- Input (Taxonomy): 3084 labels
 - Output (JSON): 1 labels x 150 languages
+
+## Product languages (with translations)
+
+### Goal
+
+Get the list of languages from the Open Food Facts languages taxonomy, with their names translated.
+These languages are displayed in the product creation form (product main language).
+
+Not to be confused with the app languages below (managed in Crowdin).
+
+### Open Food Facts taxonomy
+
+File viewable here: [taxonomies/languages.txt](https://github.com/openfoodfacts/openfoodfacts-server/blob/main/taxonomies/languages.txt)
+
+### Script
+
+```sh
+python data/languages/generate_product_languages_json_per_language.py
+```
+
+What it does:
+
+1. get the OFF languages taxonomy
+2. keep only languages with a `language_code_2:en:` property (OFF expects 2-letter codes for the product main language)
+3. the result is exported to `/src/data/languages` (1 file (JSON) per locale, using `/src/i18n/data/languages.json`)
+
+### Stats
+
+- Last run: 2026-12-06
+- Input (Taxonomy): 189 languages
+- Output (JSON): 189 languages x 150 languages
 
 ## Languages
 
@@ -183,6 +250,6 @@ What it does:
 
 ### Stats
 
-- Last run: 2026-11-15
+- Last run: 2026-12-06
 - Input (Taxonomy): 722 origins
 - Output (JSON): 264 origins x 150 languages

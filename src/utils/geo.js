@@ -1,5 +1,6 @@
 import constants from "../constants";
 import utils from "../utils";
+import countryData from "../data/countries.json";
 
 const NEARBY_FILTER_PARAMETER_NAMES = ["lat", "lon", "radius_km"];
 // the API sets no maximum radius: this list is a UI choice, and the largest
@@ -58,6 +59,31 @@ function getCountryEmojiFromCode(countryCode) {
     .split("")
     .map((char) => 127397 + char.charCodeAt());
   return String.fromCodePoint(...codePoints);
+}
+
+/**
+ * Get the languages of the country (from the OFF countries taxonomy)
+ * Input: country code (e.g. "BE")
+ * Output: language codes, main one first (e.g. ["nl", "fr", "de"])
+ */
+function getCountryLanguageListFromCode(countryCode) {
+  const country = countryData.find(
+    (country) => country.country_code_2 === countryCode?.toUpperCase(),
+  );
+  return country ? country.language_codes : [];
+}
+
+/**
+ * Get the main language of the country (from the OFF countries taxonomy)
+ * Input: country code (e.g. "BE")
+ * Output: the first country language with a 2-letter code (e.g. "nl"), or "en"
+ * (OFF expects 2-letter codes for the product main language)
+ */
+function getCountryLanguageFromCode(countryCode) {
+  const language = getCountryLanguageListFromCode(countryCode).find((code) =>
+    /^[a-z]{2}$/.test(code),
+  );
+  return language || "en";
 }
 
 function getLocationOSMName(locationObject) {
@@ -292,6 +318,29 @@ function hasLocationCoordinates(locationObject) {
   return toFiniteNumber(lat) !== null && toFiniteNumber(lon) !== null;
 }
 
+/**
+ * Country filter: read the country code from the URL query
+ * Input: query (e.g. { country: "fr" }), any case accepted
+ * Output: the uppercase country code (e.g. "FR", like the API), or null
+ */
+function getCountryFilter(query) {
+  const country = query[constants.COUNTRY_PARAM];
+  return typeof country === "string" && country ? country.toUpperCase() : null;
+}
+
+/**
+ * Country filter: write the country code to the URL query
+ * Lowercase (e.g. "?country=fr"), like Hunger Games. Removed if empty
+ */
+function buildCountryFilterQuery(query, countryCode) {
+  return {
+    ...query,
+    [constants.COUNTRY_PARAM]: countryCode
+      ? countryCode.toLowerCase()
+      : undefined,
+  };
+}
+
 function getNearbyFilter(query) {
   const lat = toFiniteNumber(query.lat);
   const lon = toFiniteNumber(query.lon);
@@ -385,6 +434,8 @@ export default {
   getMapBounds,
   getMapCenter,
   getCountryEmojiFromCode,
+  getCountryLanguageListFromCode,
+  getCountryLanguageFromCode,
   getLocationOSMCountryCode,
   getLocationOSMName,
   getLocationOSMRoad,
@@ -399,6 +450,8 @@ export default {
   getLocationOSMLatLng,
   hasLocationCoordinates,
   NEARBY_FILTER_RADIUS_OPTIONS,
+  getCountryFilter,
+  buildCountryFilterQuery,
   getNearbyFilter,
   buildNearbyFilterQuery,
   getLocationOSMBrandLogoPathName,

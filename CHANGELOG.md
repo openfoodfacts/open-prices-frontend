@@ -1,5 +1,162 @@
 # Changelog
 
+## [1.184.0](https://github.com/openfoodfacts/open-prices-frontend/compare/v1.183.0...v1.184.0) (2026-12-06)
+
+
+### Features
+
+* **Locations:** LocationInputRow: new suggestedLocations prop (displayed below, like the suggested barcode) ([#2643](https://github.com/openfoodfacts/open-prices-frontend/issues/2643)) ([340db7a](https://github.com/openfoodfacts/open-prices-frontend/commit/340db7aed6f691cebfdd42ac80c3f7a8db47a5c6))
+* **Proofs:** ProofMetadataInputRow: new suggestedProofMetadata prop (date, currency, receipt price count & total), displayed below each field ([#2644](https://github.com/openfoodfacts/open-prices-frontend/issues/2644)) ([5ad83b9](https://github.com/openfoodfacts/open-prices-frontend/commit/5ad83b9df37e8cf0462ce8b8b846d67e5943d913))
+
+
+### Bug Fixes
+
+* **Proofs:** metadata input row: base the currency field border on the currency (instead of the date) ([#2640](https://github.com/openfoodfacts/open-prices-frontend/issues/2640)) ([6a1750b](https://github.com/openfoodfacts/open-prices-frontend/commit/6a1750be5178b6e734007d89f1a24671af1175dc))
+
+
+### Technical
+
+* **a11y:** fake-link: use native buttons instead of anchors without href (built-in keyboard activation) ([#2646](https://github.com/openfoodfacts/open-prices-frontend/issues/2646)) ([42d1c14](https://github.com/openfoodfacts/open-prices-frontend/commit/42d1c14a41ee0536bd8c1065e1e98b2c4d31d5ab))
+* **Data:** update generated data from taxonomies ([#2631](https://github.com/openfoodfacts/open-prices-frontend/issues/2631)) ([0bbd3e6](https://github.com/openfoodfacts/open-prices-frontend/commit/0bbd3e68736aff35a5b17b77009bdda6b3573cb6))
+* **deps:** bump the github-actions group with 3 updates ([#2617](https://github.com/openfoodfacts/open-prices-frontend/issues/2617)) ([09314f1](https://github.com/openfoodfacts/open-prices-frontend/commit/09314f190d9e08c5c763d1bcdcc5a118ecd7b479))
+* **i18n:** rename the Suggested label keys with a WithColon suffix (Common.SuggestedWithColon, SuggestedBarcodeWithColon, SuggestedLocationsWithColon) ([#2645](https://github.com/openfoodfacts/open-prices-frontend/issues/2645)) ([1f5f88c](https://github.com/openfoodfacts/open-prices-frontend/commit/1f5f88cf21f52ccd25b56a469194c4e936c150c6))
+* **Proofs:** new compressProofImage util in utils/image.js (shared by the proof upload & the receipt anonymizer), with the Compressor defaults ([#2641](https://github.com/openfoodfacts/open-prices-frontend/issues/2641)) ([4d36442](https://github.com/openfoodfacts/open-prices-frontend/commit/4d364429b80101e40b4a4bad7c306a3e40df2e9c))
+* **Proofs:** new pollUntil util (shared by the receipt anonymizer, the receipt assistant & the price tag assistant), stops on API errors ([#2642](https://github.com/openfoodfacts/open-prices-frontend/issues/2642)) ([7f8961c](https://github.com/openfoodfacts/open-prices-frontend/commit/7f8961c984105a5bf576168102ef41c8de35adbb))
+
+## [1.183.0](https://github.com/openfoodfacts/open-prices-frontend/compare/v1.182.0...v1.183.0) (2026-12-02)
+
+
+### Features
+
+* **Data:** new brands list, generated from the brands taxonomies (all flavors) ([#2605](https://github.com/openfoodfacts/open-prices-frontend/issues/2605)) ([69cd362](https://github.com/openfoodfacts/open-prices-frontend/commit/69cd362b433848564bfabbf72306af41cfb0493d))
+* **Receipt:** suggest the barcode read on the receipt by the AI (fallback on the barcode found via existing prices) ([#2619](https://github.com/openfoodfacts/open-prices-frontend/issues/2619)) ([1c8b748](https://github.com/openfoodfacts/open-prices-frontend/commit/1c8b7483e27ebac99031c37ee128e1f3c0cafe0b))
+
+
+### Bug Fixes
+
+* **Data:** read & write the generated data with an explicit UTF-8 encoding ([#2621](https://github.com/openfoodfacts/open-prices-frontend/issues/2621)) ([540e237](https://github.com/openfoodfacts/open-prices-frontend/commit/540e23752d612e4d833a89f6b6ce0c8819c78de3))
+
+
+### Technical
+
+* **Data:** update generated data from taxonomies ([#2610](https://github.com/openfoodfacts/open-prices-frontend/issues/2610)) ([e78e25a](https://github.com/openfoodfacts/open-prices-frontend/commit/e78e25a4090858b1914716c24aaefa4151ee0311))
+* **deps:** group GitHub Actions updates in Dependabot ([#2614](https://github.com/openfoodfacts/open-prices-frontend/issues/2614)) ([abbf79e](https://github.com/openfoodfacts/open-prices-frontend/commit/abbf79e6d47338daa873519492c2ae1474e1229e))
+* **Labeler:** update labeler.yml for new files and labels ([#2572](https://github.com/openfoodfacts/open-prices-frontend/issues/2572)) ([9cdea31](https://github.com/openfoodfacts/open-prices-frontend/commit/9cdea315ceb87d30692bde4049feb061bc76d300))
+* replace pull_request_target with pull_request ([#2620](https://github.com/openfoodfacts/open-prices-frontend/issues/2620)) ([ecde723](https://github.com/openfoodfacts/open-prices-frontend/commit/ecde7238033e36a37050d0bc218e979b320bb75f))
+* **Stats:** keep the total stats in the store until their next refresh ([#2600](https://github.com/openfoodfacts/open-prices-frontend/issues/2600)) ([a008b4a](https://github.com/openfoodfacts/open-prices-frontend/commit/a008b4ad4d3033d7b877ebf7c39b7b8c5950b5ea))
+
+## [1.182.0](https://github.com/openfoodfacts/open-prices-frontend/compare/v1.181.0...v1.182.0) (2026-11-25)
+
+
+### Features
+
+* **CategoryDetail:** new Prices tab ([#2589](https://github.com/openfoodfacts/open-prices-frontend/issues/2589)) ([2c572a1](https://github.com/openfoodfacts/open-prices-frontend/commit/2c572a1b673534eed438d33355e8de2a74d6808c))
+* **Home:** new location & contributor count cards ([#2599](https://github.com/openfoodfacts/open-prices-frontend/issues/2599)) ([971fdc7](https://github.com/openfoodfacts/open-prices-frontend/commit/971fdc7fbd5884babcc61b6bf59b5040cef8b0fb))
+* **Home:** new proof count card ([#2598](https://github.com/openfoodfacts/open-prices-frontend/issues/2598)) ([4f212ab](https://github.com/openfoodfacts/open-prices-frontend/commit/4f212ab76ce6df1c0c8ff53505b509078cc3b7f1))
+* **Home:** show today's counts in the price card ([#2595](https://github.com/openfoodfacts/open-prices-frontend/issues/2595)) ([bb6203e](https://github.com/openfoodfacts/open-prices-frontend/commit/bb6203e962336fc0f27b621857008c3db30ede2f))
+* **LabelDetail:** new Prices tab ([#2590](https://github.com/openfoodfacts/open-prices-frontend/issues/2590)) ([69cd813](https://github.com/openfoodfacts/open-prices-frontend/commit/69cd813e3950ac13f3bc8678128c25d1f65ae621))
+* **Stats:** tighter spacing between the stats cards on mobile ([#2601](https://github.com/openfoodfacts/open-prices-frontend/issues/2601)) ([955833a](https://github.com/openfoodfacts/open-prices-frontend/commit/955833a97459d8a71ae9c0a092122e31de636d9b))
+* **UI:** tighter spacing between the cards of the lists on mobile ([#2602](https://github.com/openfoodfacts/open-prices-frontend/issues/2602)) ([fbf96e7](https://github.com/openfoodfacts/open-prices-frontend/commit/fbf96e7bc6695d690ca532b620bb9282544eb207))
+* **UserDashboard:** show today's counts in the total cards ([#2594](https://github.com/openfoodfacts/open-prices-frontend/issues/2594)) ([f99cfcc](https://github.com/openfoodfacts/open-prices-frontend/commit/f99cfccd26718f3e804534e2e5ab1a73c4488ba2))
+
+
+### Bug Fixes
+
+* **UserDashboard:** align the tabs with the cards ([#2593](https://github.com/openfoodfacts/open-prices-frontend/issues/2593)) ([d13976b](https://github.com/openfoodfacts/open-prices-frontend/commit/d13976b442d4bc73f9640aeae93e53041c30e303))
+
+
+### Technical
+
+* **deps:** bump @xmldom/xmldom from 0.9.10 to 0.9.12 ([#2376](https://github.com/openfoodfacts/open-prices-frontend/issues/2376)) ([773b28b](https://github.com/openfoodfacts/open-prices-frontend/commit/773b28b18d4571ca3a121f4cf18c954ecc156316))
+* **deps:** bump axios from 1.18.1 to 1.21.1 ([#2527](https://github.com/openfoodfacts/open-prices-frontend/issues/2527)) ([713fa0b](https://github.com/openfoodfacts/open-prices-frontend/commit/713fa0be1a4e53e539911e6c1923e73a14081483))
+* **deps:** bump brace-expansion from 1.1.16 to 1.1.22 ([#2576](https://github.com/openfoodfacts/open-prices-frontend/issues/2576)) ([3402684](https://github.com/openfoodfacts/open-prices-frontend/commit/3402684901e444eef919c23beb5b961ba5b48642))
+* **deps:** bump js-yaml from 4.3.0 to 4.3.2 ([#2373](https://github.com/openfoodfacts/open-prices-frontend/issues/2373)) ([5dba2f2](https://github.com/openfoodfacts/open-prices-frontend/commit/5dba2f2eccfcdd155732c309274211ed34096d7a))
+* **deps:** bump nanoid from 3.3.16 to 3.3.20 ([#2424](https://github.com/openfoodfacts/open-prices-frontend/issues/2424)) ([85303d9](https://github.com/openfoodfacts/open-prices-frontend/commit/85303d9b956908a8966d4a759f0636f6ad7cad72))
+* **deps:** bump source-map-js from 1.2.1 to 1.2.4 ([#2577](https://github.com/openfoodfacts/open-prices-frontend/issues/2577)) ([4c64ebf](https://github.com/openfoodfacts/open-prices-frontend/commit/4c64ebfde25a3c0c377768030c37aa10dfc28e39))
+* **l10n:** New Crowdin translations to review and merge ([#2530](https://github.com/openfoodfacts/open-prices-frontend/issues/2530)) ([e938f21](https://github.com/openfoodfacts/open-prices-frontend/commit/e938f2187326cee879a9da0008b2504b5968e15c))
+
+## [1.181.0](https://github.com/openfoodfacts/open-prices-frontend/compare/v1.180.0...v1.181.0) (2026-11-24)
+
+
+### Features
+
+* **Challenge:** prices & proofs: new country filter ([#2583](https://github.com/openfoodfacts/open-prices-frontend/issues/2583)) ([dcd08b8](https://github.com/openfoodfacts/open-prices-frontend/commit/dcd08b8ea70cb6a9ae9b8c0d0aa0fb493b88f8e4))
+* **OrderMenu:** reverse the order by clicking the selected option again ([#2587](https://github.com/openfoodfacts/open-prices-frontend/issues/2587)) ([beafe7b](https://github.com/openfoodfacts/open-prices-frontend/commit/beafe7bcd9cdeeac8fbe67f381afc469088f00d8))
+* **UserDashboard:** prices & proofs: new country filter ([#2581](https://github.com/openfoodfacts/open-prices-frontend/issues/2581)) ([d288c7c](https://github.com/openfoodfacts/open-prices-frontend/commit/d288c7c59b4f5e16af041946c3798116b40d0b59))
+* **UserDetail:** prices & proofs: new country filter ([#2582](https://github.com/openfoodfacts/open-prices-frontend/issues/2582)) ([f01f5c0](https://github.com/openfoodfacts/open-prices-frontend/commit/f01f5c046b6224e0d9bc31626e375083f054174d))
+
+
+### Bug Fixes
+
+* **Order:** read the order from the route, to stay in sync on browser back/forward ([#2584](https://github.com/openfoodfacts/open-prices-frontend/issues/2584)) ([838ad9f](https://github.com/openfoodfacts/open-prices-frontend/commit/838ad9f92a95ea895f33200712bacbeef2a75dc7))
+
+
+### Technical
+
+* **Data:** remove the legacy *-tags.json files ([#2591](https://github.com/openfoodfacts/open-prices-frontend/issues/2591)) ([e7191a0](https://github.com/openfoodfacts/open-prices-frontend/commit/e7191a0783a25aa9049baaa9fb369c31a8d8588d))
+
+## [1.180.0](https://github.com/openfoodfacts/open-prices-frontend/compare/v1.179.0...v1.180.0) (2026-11-24)
+
+
+### Features
+
+* **CreateOffProduct:** filter unknown products by user country ([#2558](https://github.com/openfoodfacts/open-prices-frontend/issues/2558)) ([2dbe191](https://github.com/openfoodfacts/open-prices-frontend/commit/2dbe191cc86115157d7b7eb423c09385a1016b98))
+* **CreateOffProduct:** new country filter, replacing the user country checkbox ([#2564](https://github.com/openfoodfacts/open-prices-frontend/issues/2564)) ([af5a6e1](https://github.com/openfoodfacts/open-prices-frontend/commit/af5a6e1dbd9060a7809f195f620210049323401a))
+* **LocationList:** new country filter ([#2570](https://github.com/openfoodfacts/open-prices-frontend/issues/2570)) ([ce3cfcc](https://github.com/openfoodfacts/open-prices-frontend/commit/ce3cfcc1eea0b8431c37f46374aa1f9ae8d365e6))
+* **PriceAddValidate:** new country filter, replacing the user country checkbox ([#2565](https://github.com/openfoodfacts/open-prices-frontend/issues/2565)) ([47ba013](https://github.com/openfoodfacts/open-prices-frontend/commit/47ba013ee807fb299a6a672b8823e70cd288681e))
+* **PriceList:** new country filter ([#2568](https://github.com/openfoodfacts/open-prices-frontend/issues/2568)) ([c2bf4d5](https://github.com/openfoodfacts/open-prices-frontend/commit/c2bf4d57d715163e2c54102454efa86cdccce252))
+* **ProofList:** new country filter ([#2569](https://github.com/openfoodfacts/open-prices-frontend/issues/2569)) ([df5c493](https://github.com/openfoodfacts/open-prices-frontend/commit/df5c4935a45b5e2be241718716e440e82598d64d))
+
+
+### Bug Fixes
+
+* **filters:** read the filters from the route, to stay in sync on browser back/forward ([#2567](https://github.com/openfoodfacts/open-prices-frontend/issues/2567)) ([f229dd3](https://github.com/openfoodfacts/open-prices-frontend/commit/f229dd364eb5e5b32147cf0b2e0c4fb09b4b1509))
+* **filters:** skip the user country filter when no country is set ([#2562](https://github.com/openfoodfacts/open-prices-frontend/issues/2562)) ([b5607b3](https://github.com/openfoodfacts/open-prices-frontend/commit/b5607b3f5f7d187226c95943cccea67251d8c5f5))
+* **Labeler:** fix concurrency (group by PR number) ([#2571](https://github.com/openfoodfacts/open-prices-frontend/issues/2571)) ([e7643cc](https://github.com/openfoodfacts/open-prices-frontend/commit/e7643ccf12cb5029ac205eb0cf6a77e7bbb19994))
+
+
+### Technical
+
+* **AGENTS:** PR conventions (title with a scope, small PRs, follow the PR template) ([#2559](https://github.com/openfoodfacts/open-prices-frontend/issues/2559)) ([1da96c2](https://github.com/openfoodfacts/open-prices-frontend/commit/1da96c2cbfd0b02fb7ed22aa8e8f02b5b5d90057))
+* **deps:** bump cypress-io/github-action from 7.4.1 to 7.4.8 ([#2500](https://github.com/openfoodfacts/open-prices-frontend/issues/2500)) ([e53c378](https://github.com/openfoodfacts/open-prices-frontend/commit/e53c37802feff5540a208dafc9e4be9484e1c870))
+* **deps:** bump dompurify from 3.4.12 to 3.4.17 ([#2483](https://github.com/openfoodfacts/open-prices-frontend/issues/2483)) ([e14c0c3](https://github.com/openfoodfacts/open-prices-frontend/commit/e14c0c3586288c607c66fb883aa50d2029bb6d1c))
+* **deps:** bump follow-redirects from 1.16.0 to 1.16.3 ([#2526](https://github.com/openfoodfacts/open-prices-frontend/issues/2526)) ([43c0ad6](https://github.com/openfoodfacts/open-prices-frontend/commit/43c0ad69d3d7ce2bd469bd05b02ed641f1fae4ec))
+* **GitHub Actions:** pin actions using workflow lockfile ([#2573](https://github.com/openfoodfacts/open-prices-frontend/issues/2573)) ([7c5cdbe](https://github.com/openfoodfacts/open-prices-frontend/commit/7c5cdbe7a497bc2172c2dfa384561bdaa81a0916))
+* **GitHub Actions:** verify the workflow lockfile ([#2574](https://github.com/openfoodfacts/open-prices-frontend/issues/2574)) ([f464363](https://github.com/openfoodfacts/open-prices-frontend/commit/f464363f9d70b328a64c5a3f0aa9470fc49b5de6))
+
+## [1.179.0](https://github.com/openfoodfacts/open-prices-frontend/compare/v1.178.1...v1.179.0) (2026-11-22)
+
+
+### Features
+
+* **Data:** generate the product languages list from the OFF languages taxonomy ([#2555](https://github.com/openfoodfacts/open-prices-frontend/issues/2555)) ([2896f45](https://github.com/openfoodfacts/open-prices-frontend/commit/2896f45d0e94e63b0dff8c0b450df7a5dfdd335f))
+* **Price validation:** create the price & link the price tag in a single API call ([#2534](https://github.com/openfoodfacts/open-prices-frontend/issues/2534)) ([19d51b4](https://github.com/openfoodfacts/open-prices-frontend/commit/19d51b468d4f42812e89f0ed64277b869a941342))
+* **Proof Price Tag Assistant:** create the price & link the price tag in a single API call ([#2533](https://github.com/openfoodfacts/open-prices-frontend/issues/2533)) ([d88b329](https://github.com/openfoodfacts/open-prices-frontend/commit/d88b32947cb4544846e0ad6cba7d4c43abfd334d))
+
+
+### Bug Fixes
+
+* **CreateOffProduct:** don't overwrite the main language of existing products ([#2549](https://github.com/openfoodfacts/open-prices-frontend/issues/2549)) ([7a53b4e](https://github.com/openfoodfacts/open-prices-frontend/commit/7a53b4e60a2ac4c2cccff5dd5007aefb0e4c7c9d))
+* **CreateOffProduct:** set the default product language from the proof location country ([#2547](https://github.com/openfoodfacts/open-prices-frontend/issues/2547)) ([9db4c36](https://github.com/openfoodfacts/open-prices-frontend/commit/9db4c36fab385eace09254609eaf4dd650e0db37))
+* **Data:** fall back to the base language for regional locales in taxonomy names ([#2554](https://github.com/openfoodfacts/open-prices-frontend/issues/2554)) ([1378725](https://github.com/openfoodfacts/open-prices-frontend/commit/1378725c2d6e3318c879bc86830f95a37e16d2b3))
+* **Inputs:** keep currency and quantity suffixes visible ([#2471](https://github.com/openfoodfacts/open-prices-frontend/issues/2471)) ([932eb19](https://github.com/openfoodfacts/open-prices-frontend/commit/932eb198ef5da23ff2e8bdf373089b25d4595509))
+* **Price add:** remember the last product type used (store key typo) ([#2536](https://github.com/openfoodfacts/open-prices-frontend/issues/2536)) ([cb4c49a](https://github.com/openfoodfacts/open-prices-frontend/commit/cb4c49abb5f560b1d35f54e538a07f54df10304c))
+
+
+### Technical
+
+* **CodeRabbit:** also review stacked PRs (any base branch) ([#2538](https://github.com/openfoodfacts/open-prices-frontend/issues/2538)) ([102221c](https://github.com/openfoodfacts/open-prices-frontend/commit/102221cdcb3509ca5b6cfdb968dc60bc53a59b1e))
+* **CONTRIBUTING:** add yarn install instructions ([#2545](https://github.com/openfoodfacts/open-prices-frontend/issues/2545)) ([8cf598a](https://github.com/openfoodfacts/open-prices-frontend/commit/8cf598a122a577d1525dcd17d51d7029540f4f72))
+* **CreateOffProduct:** list the proof location country languages first ([#2548](https://github.com/openfoodfacts/open-prices-frontend/issues/2548)) ([ada1489](https://github.com/openfoodfacts/open-prices-frontend/commit/ada148968b24acc2dd7c30c96c9c0664db77f38e))
+* **CreateOffProduct:** product language list subheaders (location country, other languages) ([#2557](https://github.com/openfoodfacts/open-prices-frontend/issues/2557)) ([56a6909](https://github.com/openfoodfacts/open-prices-frontend/commit/56a69098ba4513ae1cc2c6639a39c5d24ac4e2e8))
+* **CreateOffProduct:** product language names from the OFF taxonomy ([#2556](https://github.com/openfoodfacts/open-prices-frontend/issues/2556)) ([0ca4def](https://github.com/openfoodfacts/open-prices-frontend/commit/0ca4def8fe40980053c26c3c62813a0d3ad5f3cb))
+* **Data:** add language_codes to the generated countries data ([#2546](https://github.com/openfoodfacts/open-prices-frontend/issues/2546)) ([bf09e5f](https://github.com/openfoodfacts/open-prices-frontend/commit/bf09e5f085d611f50994a505282d81e0c017d382))
+* **Data:** update generated data from taxonomies ([#2531](https://github.com/openfoodfacts/open-prices-frontend/issues/2531)) ([b03f792](https://github.com/openfoodfacts/open-prices-frontend/commit/b03f7928588cb0d08a15ac1ec01492459b2d27c4))
+* **Data:** update generated data from taxonomies ([#2550](https://github.com/openfoodfacts/open-prices-frontend/issues/2550)) ([f7c77f3](https://github.com/openfoodfacts/open-prices-frontend/commit/f7c77f3db5fb22eee77aa91a73fa46c77c342127))
+* **GitHub:** add a PR template (includes LLM usage disclosure) ([#2535](https://github.com/openfoodfacts/open-prices-frontend/issues/2535)) ([a75e7dc](https://github.com/openfoodfacts/open-prices-frontend/commit/a75e7dc5fbc62118859e57d48ee4ec03eac50514))
+* **GitHub:** also run the merge conflict labeler on PR updates ([#2553](https://github.com/openfoodfacts/open-prices-frontend/issues/2553)) ([a9e5592](https://github.com/openfoodfacts/open-prices-frontend/commit/a9e5592896ad27b3eafc8c8c7fd3a180ce400e9b))
+* **Settings:** get the currency list from the countries taxonomy ([#2537](https://github.com/openfoodfacts/open-prices-frontend/issues/2537)) ([2d9616f](https://github.com/openfoodfacts/open-prices-frontend/commit/2d9616ff80a7a7522969a55ed69595e68d1953b9))
+
 ## [1.178.1](https://github.com/openfoodfacts/open-prices-frontend/compare/v1.178.0...v1.178.1) (2026-11-09)
 
 

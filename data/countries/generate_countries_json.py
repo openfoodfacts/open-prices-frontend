@@ -18,7 +18,7 @@ OUTPUT_PATH = repo_path / "src/data/countries.json"
 
 
 def read_csv(filepath, delimiter=","):
-    with open(filepath, newline="") as csvfile:
+    with open(filepath, newline="", encoding="utf-8") as csvfile:
         reader = csv.DictReader(csvfile, delimiter=delimiter)
         return list(reader)
 
@@ -40,6 +40,24 @@ def get_country_osm_name(osm_countries, country_code_2):
         if osm_country["ISO3166-1"] == country_code_2:
             return osm_country["name"]
     return None
+
+
+def get_country_language_codes(node):
+    """
+    Taxonomy property "language_codes" (comma-separated, main one first)
+    e.g. "nl,fr,de" -> ["nl", "fr", "de"]
+    """
+    language_codes = node.properties.get("language_codes", {}).get("en", "")
+    return [code.strip() for code in language_codes.split(",") if code.strip()]
+
+
+def get_country_currency_codes(node):
+    """
+    Taxonomy property "currency_codes" (ISO 4217, comma-separated, main one first)
+    e.g. "BTN,INR" -> ["BTN", "INR"]
+    """
+    currency_codes = node.properties.get("currency_codes", {}).get("en", "")
+    return [code.strip() for code in currency_codes.split(",") if code.strip()]
 
 
 if __name__ == "__main__":
@@ -65,6 +83,8 @@ if __name__ == "__main__":
             "name": node.get_localized_name("en"),
             "country_code_2": country_code,
             "osm_name": get_country_osm_name(OPENSTREETMAP_COUNTRIES, country_code),
+            "language_codes": get_country_language_codes(node),
+            "currency_codes": get_country_currency_codes(node),
         }
         countries.append(country_node)
     print("Total number of countries:", len(countries))
@@ -73,6 +93,6 @@ if __name__ == "__main__":
     countries = sorted(countries, key=lambda x: x["country_code_2"])
 
     # Step 4: write countries to file
-    with open(OUTPUT_PATH, "w") as f:
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         json.dump(countries, f, ensure_ascii=False, indent=4)
     print(f"Done! Wrote to {OUTPUT_PATH}")

@@ -13,10 +13,14 @@
         :currentFilterList="currentFilterList"
         @update:currentFilterList="updateFilterList($event)"
       />
+      <CountryFilter
+        :currentCountry="countryFilter"
+        @update:currentCountry="updateCountryFilter($event)"
+      />
     </v-col>
   </v-row>
 
-  <v-row class="mt-0">
+  <v-row class="mt-0" :dense="$vuetify.display.xs">
     <v-col
       v-for="(productPriceForm, index) in productPriceForms"
       :key="index"
@@ -47,6 +51,13 @@
   <v-snackbar v-model="priceSuccessMessage" color="success" :timeout="1000">
     {{ $t("AddPriceMultiple.ProductPriceDetails.PriceUploaded") }}
   </v-snackbar>
+  <v-snackbar
+    v-model="priceTagAlreadyHandledMessage"
+    color="info"
+    :timeout="2000"
+  >
+    {{ $t("Common.PriceTagAlreadyHandled") }}
+  </v-snackbar>
 </template>
 
 <script>
@@ -56,6 +67,7 @@ import constants from "../constants.js";
 import openPricesApi, { OpenPricesApiError } from "../services/openPricesApi";
 import { useAppStore } from "../store.js";
 import date_utils from "../utils/date.js";
+import geo_utils from "../utils/geo.js";
 import proof_utils from "../utils/proof.js";
 import utils from "../utils.js";
 
@@ -63,6 +75,9 @@ export default {
   components: {
     FilterMenu: defineAsyncComponent(
       () => import("../components/FilterMenu.vue"),
+    ),
+    CountryFilter: defineAsyncComponent(
+      () => import("../components/CountryFilter.vue"),
     ),
     ContributionAssistantPriceFormCard: defineAsyncComponent(
       () => import("../components/ContributionAssistantPriceFormCard.vue"),
@@ -77,21 +92,24 @@ export default {
       priceTagPage: 0, // issue with pagination once the user starts removing/validating price tags...
       loading: false,
       productPriceForms: [],
-      // filter & order
-      currentFilterList: [],
+      // order
       currentOrder: "-proof_id", // order by most recent proof
       // feedback
       priceRemovedMessage: false,
       priceSuccessMessage: false,
+      priceTagAlreadyHandledMessage: false,
     };
   },
   computed: {
     ...mapStores(useAppStore),
+    currentFilterList() {
+      return utils.toArray(this.$route.query[constants.FILTER_PARAM]);
+    },
+    countryFilter() {
+      return geo_utils.getCountryFilter(this.$route.query);
+    },
     username() {
       return this.appStore.user.username;
-    },
-    userCountry() {
-      return this.appStore.user.country;
     },
     getApiSize() {
       // reduce size to speed up the loading
@@ -112,9 +130,9 @@ export default {
       if (this.currentFilterList.includes("proof__owner")) {
         defaultParams["proof__owner"] = this.username;
       }
-      if (this.currentFilterList.includes("proof_user_country")) {
+      if (this.countryFilter) {
         defaultParams["proof__location__osm_address_country_code"] =
-          this.userCountry;
+          this.countryFilter;
       }
       if (this.currentFilterList.includes("tag_prediction_product_exists")) {
         defaultParams["tags__contains"] = "prediction-product-exists";
@@ -137,9 +155,6 @@ export default {
     },
   },
   mounted() {
-    this.currentFilterList =
-      utils.toArray(this.$route.query[constants.FILTER_PARAM]) ||
-      this.currentFilterList;
     this.initPriceTags();
     // load more
     this.handleDebouncedScroll = utils.debounce(this.handleScroll, 100);
@@ -177,21 +192,46 @@ export default {
     },
     validatePriceTag(index) {
       /**
-       * - create the price (API)
-       * - update the price_tag (API)
+       * - create the price & link it to the price_tag (API)
        * - remove the price_tag (UI)
        */
-      this.productPriceForms[index].loading = true;
-      this.createPrice(this.productPriceForms[index]).then((price) => {
-        this.updatePriceTag(this.productPriceForms[index].id, 1, price.id);
-        this.productPriceForms.splice(index, 1);
-        this.priceTagList.splice(index, 1);
-        this.priceTagTotal -= 1;
-        this.priceSuccessMessage = true;
-        if (this.priceTagList.length === 1) {
-          this.getPriceTags();
-        }
-      });
+      const productPriceForm = this.productPriceForms[index];
+      productPriceForm.loading = true;
+      this.createPrice(productPriceForm)
+        .then(() => {
+          this.priceSuccessMessage = true;
+          this.removePriceTag(productPriceForm);
+        })
+        .catch((error) => {
+          if (error instanceof OpenPricesApiError && error.status === 409) {
+            // already handled (by another user, or by a previous attempt)
+            this.priceTagAlreadyHandledMessage = true;
+            this.removePriceTag(productPriceForm);
+          } else {
+            alert(
+              error instanceof OpenPricesApiError
+                ? `Error: ${error.message}`
+                : this.$t("Common.ServerError"),
+            );
+            console.log(error);
+          }
+        })
+        .finally(() => {
+          productPriceForm.loading = false;
+        });
+    },
+    removePriceTag(productPriceForm) {
+      const index = this.productPriceForms.indexOf(productPriceForm);
+      // the list may have been reset meanwhile (e.g. filters changed)
+      if (index === -1) return;
+      this.productPriceForms.splice(index, 1);
+      this.priceTagList = this.priceTagList.filter(
+        (priceTag) => priceTag.id !== productPriceForm.id,
+      );
+      this.priceTagTotal -= 1;
+      if (this.priceTagList.length === 1) {
+        this.getPriceTags();
+      }
     },
     getPriceTags() {
       if (
@@ -247,29 +287,27 @@ export default {
         location_osm_type: productPriceData.proof.location_osm_type,
         proof_id: productPriceData.proof.id,
       };
-      return openPricesApi
-        .createPrice(Object.assign({}, priceData), this.$route.path)
-        .then((data) => {
-          productPriceData.loading = false;
-          return data;
-        })
-        .catch((error) => {
-          alert(
-            error instanceof OpenPricesApiError
-              ? `Error: ${error.message}`
-              : this.$t("Common.ServerError"),
-          );
-          console.log(error);
-          productPriceData.loading = false;
-        });
+      return openPricesApi.createPriceTagPrice(
+        productPriceData.id,
+        Object.assign({}, priceData),
+        this.$route.path,
+      );
     },
     updateFilterList(newFilterList) {
-      this.currentFilterList = newFilterList;
       this.$router.push({
         query: {
           ...this.$route.query,
-          [constants.FILTER_PARAM]: this.currentFilterList,
+          [constants.FILTER_PARAM]: newFilterList,
         },
+      });
+      // this.initPriceTags() will be called in watch $route
+    },
+    updateCountryFilter(countryCode) {
+      this.$router.push({
+        query: geo_utils.buildCountryFilterQuery(
+          this.$route.query,
+          countryCode,
+        ),
       });
       // this.initPriceTags() will be called in watch $route
     },

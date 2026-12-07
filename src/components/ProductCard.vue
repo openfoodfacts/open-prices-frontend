@@ -33,8 +33,13 @@
         <v-col style="max-width: 80%">
           <v-row>
             <v-col :cols="!showActionButton ? '12' : '10'">
+              <!-- before the title: the icon floats right on its line -->
+              <InfoTooltipIcon v-if="showProductNameFallback">
+                {{ $t("ProductCard.ProductNameFromPrice") }}
+              </InfoTooltipIcon>
               <h3
                 id="product-title"
+                :class="{ 'font-italic': showProductNameFallback }"
                 role="link"
                 tabindex="0"
                 @click="clickProduct()"
@@ -101,6 +106,9 @@ export default {
     PriceFooterRow: defineAsyncComponent(
       () => import("../components/PriceFooterRow.vue"),
     ),
+    InfoTooltipIcon: defineAsyncComponent(
+      () => import("../components/InfoTooltipIcon.vue"),
+    ),
   },
   props: {
     product: {
@@ -122,6 +130,10 @@ export default {
     hideProductBarcode: {
       type: Boolean,
       default: true,
+    },
+    productNameFallback: {
+      type: String,
+      default: null,
     },
     hideActionMenuButton: {
       type: Boolean,
@@ -153,10 +165,17 @@ export default {
     showActionButton() {
       return this.isSelected;
     },
+    showProductNameFallback() {
+      return !this.product.product_name && !!this.productNameFallback;
+    },
   },
   methods: {
     getProductTitle() {
-      return this.product.product_name || this.product.code;
+      return (
+        this.product.product_name ||
+        this.productNameFallback ||
+        this.product.code
+      );
     },
     clickProduct() {
       if (this.isSelected) {

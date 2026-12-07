@@ -1,7 +1,14 @@
 .fake-link {
   cursor: pointer;
+  color: inherit; /* fallback if -webkit-link is not supported (as with the former <a> without href) */
   color: -webkit-link;
   text-decoration: underline;
+  /* used on <button>: reset the default button styles */
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  text-align: inherit;
 }
 .fake-link:hover {
   color: -webkit-link;

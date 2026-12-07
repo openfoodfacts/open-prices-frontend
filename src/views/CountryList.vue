@@ -21,7 +21,7 @@
     </v-col>
   </v-row>
 
-  <v-row class="mt-0">
+  <v-row class="mt-0" :dense="$vuetify.display.xs">
     <v-col
       v-for="country in countryList"
       :key="country"
@@ -51,6 +51,7 @@
 import { defineAsyncComponent } from "vue";
 import openPricesApi from "../services/openPricesApi";
 import constants from "../constants";
+import order_utils from "../utils/order.js";
 import utils from "../utils.js";
 
 export default {
@@ -77,10 +78,18 @@ export default {
       countryList: [],
       countryTotal: null,
       loading: false,
-      // filter & order
-      currentFilterList: [],
-      currentOrder: constants.LOCATION_COUNTRY_ORDER_LIST[1].key, // price_count
     };
+  },
+  computed: {
+    currentOrder() {
+      return (
+        this.$route.query[constants.ORDER_PARAM] ||
+        constants.LOCATION_COUNTRY_ORDER_LIST[1].key // price_count
+      );
+    },
+    currentFilterList() {
+      return utils.toArray(this.$route.query[constants.FILTER_PARAM]);
+    },
   },
   watch: {
     $route(newRoute, oldRoute) {
@@ -94,11 +103,6 @@ export default {
     },
   },
   mounted() {
-    this.currentFilterList =
-      utils.toArray(this.$route.query[constants.FILTER_PARAM]) ||
-      this.currentFilterList;
-    this.currentOrder =
-      this.$route.query[constants.ORDER_PARAM] || this.currentOrder;
     this.initCountryList();
   },
   methods: {
@@ -119,13 +123,15 @@ export default {
           if (this.currentFilterList.includes("location_count_gte_1")) {
             data = data.filter((country) => country.location_count > 0);
           }
-          // we order client-side
-          if (this.currentOrder === "name") {
-            data.sort((a, b) => a.name.localeCompare(b.name));
-          } else if (this.currentOrder === "-price_count") {
-            data.sort((a, b) => b.price_count - a.price_count);
-          } else if (this.currentOrder === "-location_count") {
-            data.sort((a, b) => b.location_count - a.location_count);
+          // we order client-side (name, price_count or location_count, in both directions)
+          const orderField = order_utils.getOrderField(this.currentOrder);
+          data.sort((a, b) =>
+            orderField === "name"
+              ? a.name.localeCompare(b.name)
+              : a[orderField] - b[orderField],
+          );
+          if (order_utils.isOrderDesc(this.currentOrder)) {
+            data.reverse();
           }
           this.countryList = data;
         })
@@ -140,22 +146,20 @@ export default {
       });
     },
     updateFilterList(newFilterList) {
-      this.currentFilterList = newFilterList;
       this.$router.push({
         query: {
           ...this.$route.query,
-          [constants.FILTER_PARAM]: this.currentFilterList,
+          [constants.FILTER_PARAM]: newFilterList,
         },
       });
       // this.initCountryList() will be called in watch $route
     },
     updateOrder(orderKey) {
       if (this.currentOrder !== orderKey) {
-        this.currentOrder = orderKey;
         this.$router.push({
           query: {
             ...this.$route.query,
-            [constants.ORDER_PARAM]: this.currentOrder,
+            [constants.ORDER_PARAM]: orderKey,
           },
         });
         // this.initCountryList() will be called in watch $route

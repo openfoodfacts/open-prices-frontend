@@ -17,7 +17,6 @@ from openfoodfacts.taxonomy import get_taxonomy
 
 OFF_TAXONOMY_NAME = "label"
 OP_LANGUAGES_FILE = "src/i18n/data/languages.json"
-OLD_LABELS_FILE = "src/data/labels-tags.json"
 
 KEEP_ONLY = [
     "en:organic"
@@ -49,40 +48,15 @@ def write_labels_to_files(labels, languages: list[dict[str, Any]]):
     for language in languages:
         language_code = language['code']
         language_labels = list()
-        # for each label, get translation (or default to en)
+        # for each label, get translation (or its base language, or default to en)
         for label in labels:
-            language_label_name = label['name'][language_code] if (language_code in label['name']) else label['name']['en']
+            language_label_name = utils.get_name_in_language(label['name'], language_code)
             language_labels.append({"id": label['id'], "name": language_label_name})
         # order by name
         language_labels = sorted(language_labels, key=lambda x: x['name'])
         # write to file
-        with open(f"src/data/labels/{language['code']}.json", "w") as f:
+        with open(f"src/data/labels/{language['code']}.json", "w", encoding="utf-8") as f:
             json.dump(language_labels, f, ensure_ascii=False)
-
-
-def compare_new_labels_with_old_labels():
-    old_labels = utils.read_json("src/data/labels-tags.json")
-    print("old_labels", len(old_labels))
-
-    new_labels = utils.read_json("src/data/labels/en.json")
-    print("new_labels", len(new_labels))
-
-    # check missing in new
-    label_missing_in_new_list = list()
-    for label in old_labels:
-        found = next((c for c in new_labels if c['id'] == label['id']), None)
-        if not found:
-            label_missing_in_new_list.append(label)
-    print("missing in new", len(label_missing_in_new_list))
-    print(label_missing_in_new_list)
-
-    # check missing in old
-    label_missing_in_old_list = list()
-    for label in old_labels:
-        found = next((c for c in old_labels if c['id'] == label['id']), None)
-        if not found:
-            label_missing_in_old_list.append(label)
-    print("missing in old", len(label_missing_in_old_list))
 
 
 if __name__ == "__main__":
@@ -111,6 +85,3 @@ if __name__ == "__main__":
         section_header=README_SECTION,
         stats_lines=stats_lines
     )
-
-    print("Bonus: compare old & new")
-    compare_new_labels_with_old_labels()

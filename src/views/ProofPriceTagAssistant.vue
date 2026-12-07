@@ -110,7 +110,7 @@
                 $t("ContributionAssistant.LabelsExtractionSteps.CheckLabels")
               }}
             </h3>
-            <v-row>
+            <v-row :dense="$vuetify.display.xs">
               <v-col
                 v-for="(label, index) in extractedLabels"
                 :key="index"
@@ -150,7 +150,7 @@
   <template v-if="step === 3">
     <v-row>
       <v-col cols="12">
-        <v-row>
+        <v-row :dense="$vuetify.display.xs">
           <v-col
             v-for="productPriceForm in productPriceFormsWithoutPriceIdAndWithProductOrCategoryAndNoError"
             :key="productPriceForm.id"
@@ -183,6 +183,7 @@
         </h3>
         <v-row
           v-if="productPriceFormsWithoutProductOrCategoryAndNoError.length"
+          :dense="$vuetify.display.xs"
         >
           <v-col
             v-for="productPriceForm in productPriceFormsWithoutProductOrCategoryAndNoError"
@@ -211,7 +212,10 @@
         <h3 v-if="productPriceFormsMarkedAsError.length" class="mt-4 mb-4">
           {{ $t("ContributionAssistant.PricesMarkedAsError") }}
         </h3>
-        <v-row v-if="productPriceFormsMarkedAsError.length">
+        <v-row
+          v-if="productPriceFormsMarkedAsError.length"
+          :dense="$vuetify.display.xs"
+        >
           <v-col
             v-for="productPriceForm in productPriceFormsMarkedAsError"
             :key="productPriceForm.id"
@@ -239,7 +243,10 @@
         <h3 v-if="productPriceFormsWithPriceId.length" class="mt-4 mb-4">
           {{ $t("ContributionAssistant.PricesAlreadyAdded") }}
         </h3>
-        <v-row v-if="productPriceFormsWithPriceId.length">
+        <v-row
+          v-if="productPriceFormsWithPriceId.length"
+          :dense="$vuetify.display.xs"
+        >
           <v-col
             v-for="(productPriceForm, index) in productPriceFormsWithPriceId"
             :key="index"
@@ -381,7 +388,7 @@
         <h3 class="mb-4">
           {{ $t("ContributionAssistant.ChooseNextProof") }}
         </h3>
-        <v-row v-if="nextProofSuggestions.length">
+        <v-row v-if="nextProofSuggestions.length" :dense="$vuetify.display.xs">
           <v-col
             v-for="proof in nextProofSuggestions"
             :key="proof"
@@ -416,10 +423,11 @@
 import { mapStores } from "pinia";
 import { defineAsyncComponent } from "vue";
 import constants from "../constants.js";
-import openPricesApi from "../services/openPricesApi";
+import openPricesApi, { OpenPricesApiError } from "../services/openPricesApi";
 import { useAppStore } from "../store.js";
 import geo_utils from "../utils/geo.js";
 import proof_utils from "../utils/proof.js";
+import utils from "../utils.js";
 
 export default {
   components: {
@@ -644,41 +652,32 @@ export default {
       callback,
     ) {
       // Call price tag API until we have at least minNumberOfPriceTagWithPredictions
-      let maxTries = 10;
-      let tries = 0;
-      const load = () => {
-        // Old proof? only try once
-        const oneDayInMs = 24 * 60 * 60 * 1000;
-        const proofCreatedDate = new Date(this.proofObject.created);
-        if (proofCreatedDate.getTime() < Date.now() - oneDayInMs) {
-          // forceLoad is true when coming from processLabels (to fetch any new user-created priceTags)
-          maxTries = forceLoad ? maxTries : 1;
-        }
-        openPricesApi.getPriceTags(this.getPriceTagsParams).then((data) => {
-          const priceTagsWithPredictions = data.items.filter(
-            proof_utils.priceTagHasValidPredictions,
-          );
-          const expectedNumberOfPriceTagsWithPredictions = Math.max(
-            minNumberOfPriceTagWithPredictions,
-            data.items.length,
-          );
-          if (
-            priceTagsWithPredictions.length >=
-            expectedNumberOfPriceTagsWithPredictions
-          ) {
-            callback(priceTagsWithPredictions);
+      let maxTries = 10; // maximum wait time: maxTries * 5s (50s)
+      // Old proof? only try once
+      const oneDayInMs = 24 * 60 * 60 * 1000;
+      const proofCreatedDate = new Date(this.proofObject.created);
+      if (proofCreatedDate.getTime() < Date.now() - oneDayInMs) {
+        // forceLoad is true when coming from processLabels (to fetch any new user-created priceTags)
+        maxTries = forceLoad ? maxTries : 1;
+      }
+      const getPriceTagsWithPredictions = (data) =>
+        data.items.filter(proof_utils.priceTagHasValidPredictions);
+      utils
+        .pollUntil({
+          fetch: () => openPricesApi.getPriceTags(this.getPriceTagsParams),
+          isDone: (data) =>
+            getPriceTagsWithPredictions(data).length >=
+            Math.max(minNumberOfPriceTagWithPredictions, data.items.length),
+          maxTries,
+        })
+        .then(({ data, done }) => {
+          if (done) {
+            callback(getPriceTagsWithPredictions(data));
           } else {
-            tries += 1;
-            if (tries >= maxTries) {
-              // Give up, return whatever we have and let users deal with incomplete price tags
-              callback(data.items);
-              return;
-            }
-            setTimeout(load, 5000); //   // maximum wait time: maxTries * 5s (50s)
+            // Give up, return whatever we have and let users deal with incomplete price tags
+            callback(data?.items || []);
           }
         });
-      };
-      load();
     },
     onExtractedLabels(extractedLabels) {
       // Called every time a label is drawn on the canvas
@@ -809,11 +808,20 @@ export default {
           location_osm_type: this.proofObject.location_osm_type,
           proof_id: this.proofObject.id,
         };
-        openPricesApi.createPrice(priceData, this.$route.path).then((price) => {
-          // TODO: error handling
-          this.numberOfPricesAdded += 1;
-          this.updatePriceTag(productPriceForm.id, 1, price.id);
-        });
+        openPricesApi
+          .createPriceTagPrice(productPriceForm.id, priceData, this.$route.path)
+          .then(() => {
+            this.numberOfPricesAdded += 1;
+          })
+          .catch((error) => {
+            if (error instanceof OpenPricesApiError && error.status === 409) {
+              // already handled (by another user)
+              this.numberOfPricesAdded += 1;
+            } else {
+              // TODO: error handling
+              console.log(error);
+            }
+          });
       }
       this.loading = false;
       this.getNextProofSuggestions();

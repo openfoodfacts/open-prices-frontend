@@ -10,9 +10,13 @@
         <FilterMenu
           kind="proof"
           :currentFilterList="currentFilterList"
-          :currentType="currentType"
+          :currentType="typeFilter"
           @update:currentFilterList="updateFilterList($event)"
           @update:currentType="toggleProofType($event)"
+        />
+        <CountryFilter
+          :currentCountry="countryFilter"
+          @update:currentCountry="updateCountryFilter($event)"
         />
         <OrderMenu
           kind="proof"
@@ -23,7 +27,7 @@
     </v-col>
   </v-row>
 
-  <v-row>
+  <v-row :dense="$vuetify.display.xs">
     <v-col
       v-for="proof in proofList"
       :key="proof"
@@ -52,6 +56,7 @@
 import { defineAsyncComponent } from "vue";
 import openPricesApi from "../services/openPricesApi";
 import constants from "../constants";
+import geo_utils from "../utils/geo.js";
 import utils from "../utils.js";
 
 export default {
@@ -64,6 +69,9 @@ export default {
     ),
     FilterMenu: defineAsyncComponent(
       () => import("../components/FilterMenu.vue"),
+    ),
+    CountryFilter: defineAsyncComponent(
+      () => import("../components/CountryFilter.vue"),
     ),
     OrderMenu: defineAsyncComponent(
       () => import("../components/OrderMenu.vue"),
@@ -80,13 +88,24 @@ export default {
       proofTotal: null,
       proofPage: 0,
       loading: false,
-      // filter & order
-      currentFilterList: [],
-      currentType: "",
-      currentOrder: constants.PROOF_ORDER_LIST[2].key,
     };
   },
   computed: {
+    currentOrder() {
+      return (
+        this.$route.query[constants.ORDER_PARAM] ||
+        constants.PROOF_ORDER_LIST[2].key
+      );
+    },
+    currentFilterList() {
+      return utils.toArray(this.$route.query[constants.FILTER_PARAM]);
+    },
+    typeFilter() {
+      return this.$route.query[constants.TYPE_PARAM] || "";
+    },
+    countryFilter() {
+      return geo_utils.getCountryFilter(this.$route.query);
+    },
     getProofsParams() {
       let defaultParams = {
         tags__contains: `challenge-${this.challengeId}`,
@@ -96,8 +115,12 @@ export default {
       if (this.currentFilterList.includes("hide_price_count_gte_1")) {
         defaultParams["price_count"] = 0;
       }
-      if (this.currentType) {
-        defaultParams[constants.TYPE_PARAM] = this.currentType;
+      if (this.typeFilter) {
+        defaultParams[constants.TYPE_PARAM] = this.typeFilter;
+      }
+      if (this.countryFilter) {
+        defaultParams["location__osm_address_country_code"] =
+          this.countryFilter;
       }
       return defaultParams;
     },
@@ -114,13 +137,6 @@ export default {
     },
   },
   mounted() {
-    this.currentFilterList =
-      utils.toArray(this.$route.query[constants.FILTER_PARAM]) ||
-      this.currentFilterList;
-    this.currentType =
-      this.$route.query[constants.TYPE_PARAM] || this.currentType;
-    this.currentOrder =
-      this.$route.query[constants.ORDER_PARAM] || this.currentOrder;
     this.initProofList();
     // load more
     this.handleDebouncedScroll = utils.debounce(this.handleScroll, 100);
@@ -153,32 +169,39 @@ export default {
         });
     },
     updateFilterList(newFilterList) {
-      this.currentFilterList = newFilterList;
       this.$router.push({
         query: {
           ...this.$route.query,
-          [constants.FILTER_PARAM]: this.currentFilterList,
+          [constants.FILTER_PARAM]: newFilterList,
         },
       });
       // this.initProofList() will be called in watch $route
     },
+    updateCountryFilter(countryCode) {
+      this.$router.push({
+        query: geo_utils.buildCountryFilterQuery(
+          this.$route.query,
+          countryCode,
+        ),
+      });
+      // this.initProofList() will be called in watch $route
+    },
     toggleProofType(sourceKey) {
-      this.currentType = this.currentType !== sourceKey ? sourceKey : "";
       this.$router.push({
         query: {
           ...this.$route.query,
-          [constants.TYPE_PARAM]: this.currentType,
+          [constants.TYPE_PARAM]:
+            this.typeFilter !== sourceKey ? sourceKey : "",
         },
       });
       // this.initProofList() will be called in watch $route
     },
     updateOrder(orderKey) {
       if (this.currentOrder !== orderKey) {
-        this.currentOrder = orderKey;
         this.$router.push({
           query: {
             ...this.$route.query,
-            [constants.ORDER_PARAM]: this.currentOrder,
+            [constants.ORDER_PARAM]: orderKey,
           },
         });
         // this.initProofList() will be called in watch $route
