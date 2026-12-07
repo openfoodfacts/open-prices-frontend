@@ -100,6 +100,7 @@
                 elevation="1"
                 height="100%"
                 readonly
+                hidePriceAddLink
                 @click="missingProductClicked(missingProduct.product)"
               />
             </v-col>
@@ -405,7 +406,7 @@
           />
           <v-row v-if="!loading">
             <v-col cols="12" sm="6" lg="4">
-              <ProductCard :product="product" />
+              <ProductCard :product="product" hidePriceAddLink />
             </v-col>
           </v-row>
         </v-card-text>

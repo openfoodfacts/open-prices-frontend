@@ -35,7 +35,6 @@
   <v-list-item
     v-else-if="display === 'list-item'"
     :slim="true"
-    base-color="teal"
     prepend-icon="mdi-share-variant"
     :disabled="disabled"
     @click="shareViaWebShare"

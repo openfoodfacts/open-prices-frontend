@@ -69,6 +69,7 @@
             :hideProductBarcode="hideProductBarcode"
             :hideBarcodeErrors="false"
             :hideActionMenuButton="hideActionMenuButton"
+            :hidePriceAddLink="hidePriceAddLink"
             :readonly="readonly"
           />
         </v-col>
@@ -136,6 +137,10 @@ export default {
       default: null,
     },
     hideActionMenuButton: {
+      type: Boolean,
+      default: false,
+    },
+    hidePriceAddLink: {
       type: Boolean,
       default: false,
     },
