@@ -75,8 +75,9 @@
 import { defineAsyncComponent } from "vue";
 import { mapStores } from "pinia";
 import { useAppStore } from "../store";
-import openPricesApi, { OpenPricesApiError } from "../services/openPricesApi";
+import openPricesApi from "../services/openPricesApi";
 import date_utils from "../utils/date.js";
+import error_utils from "../utils/error.js";
 
 export default {
   components: {
@@ -159,12 +160,7 @@ export default {
           this.goToUserDashboard();
         })
         .catch((error) => {
-          alert(
-            error instanceof OpenPricesApiError
-              ? `Error: ${error.message}`
-              : this.$t("Common.ServerError"),
-          );
-          console.log(error);
+          error_utils.alertApiError(error);
         })
         .finally(() => {
           this.loading = false;

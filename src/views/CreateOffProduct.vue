@@ -428,12 +428,13 @@
 import { defineAsyncComponent } from "vue";
 import { mapStores } from "pinia";
 import { useAppStore } from "../store";
-import openPricesApi, { OpenPricesApiError } from "../services/openPricesApi";
+import openPricesApi from "../services/openPricesApi";
 import constants from "../constants";
 import proof_utils from "../utils/proof.js";
 import price_utils from "../utils/price.js";
 import utils from "../utils";
 import data_utils from "../utils/data.js";
+import error_utils from "../utils/error.js";
 import geo_utils from "../utils/geo.js";
 import "vue-zoomable/dist/style.css";
 
@@ -794,7 +795,7 @@ export default {
               this.step = 3;
               return this.getProduct();
             }),
-          (error) => this.alertError(error),
+          (error) => error_utils.alertApiError(error),
         )
         .finally(() => {
           this.loading = false;
@@ -811,16 +812,8 @@ export default {
         .updateOffProductImage(this.productForm.product_code, inputData)
         .catch((error) => {
           // the product is already updated: still go to the last step
-          this.alertError(error);
+          error_utils.alertApiError(error);
         });
-    },
-    alertError(error) {
-      alert(
-        error instanceof OpenPricesApiError
-          ? `Error: ${error.message}`
-          : this.$t("Common.ServerError"),
-      );
-      console.log(error);
     },
     loadPriceTags(priceId) {
       openPricesApi.getPriceTags({ price_id: priceId }).then((data) => {
