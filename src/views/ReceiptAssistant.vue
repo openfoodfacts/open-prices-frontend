@@ -80,28 +80,14 @@
         <v-row>
           <v-col>
             <v-btn
-              v-if="validNewReceiptItems.length !== validReceiptItems.length"
-              class="float-right mt-4 ml-4"
-              color="primary"
-              :block="!$vuetify.display.smAndUp"
-              @click="addPrices(validNewReceiptItems)"
-            >
-              {{
-                $t("ReceiptAssistant.UploadOnlyNewPrices", {
-                  nbPrices: validNewReceiptItems.length,
-                })
-              }}
-            </v-btn>
-            <v-btn
               class="float-right mt-4"
               color="primary"
               :block="!$vuetify.display.smAndUp"
-              @click="addPrices(validReceiptItems)"
+              :disabled="!validNewReceiptItems.length"
+              @click="addPrices(validNewReceiptItems)"
             >
               {{
-                $t("ReceiptAssistant.UploadOrUpdateAllValidPrices", {
-                  nbPrices: validReceiptItems.length,
-                })
+                $t("Common.UploadMultiplePrices", validNewReceiptItems.length)
               }}
             </v-btn>
           </v-col>
@@ -364,21 +350,10 @@ export default {
             receiptItems[i].product_name ||
             receiptItems[i]?.predicted_data?.product_name,
         };
-        if (receiptItems[i].price_id) {
-          openPricesApi
-            .updatePrice(receiptItems[i].price_id, priceData)
-            .then((price) => {
-              this.numberOfPricesAdded += 1;
-              this.updateOrAddReceiptItem(receiptItems[i].id, price.id);
-            });
-        } else {
-          openPricesApi
-            .createPrice(priceData, this.$route.path)
-            .then((price) => {
-              this.numberOfPricesAdded += 1;
-              this.updateOrAddReceiptItem(receiptItems[i].id, price.id);
-            });
-        }
+        openPricesApi.createPrice(priceData, this.$route.path).then((price) => {
+          this.numberOfPricesAdded += 1;
+          this.updateOrAddReceiptItem(receiptItems[i].id, price.id);
+        });
       }
     },
     reloadPage() {
