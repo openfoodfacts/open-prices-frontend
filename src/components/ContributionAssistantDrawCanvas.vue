@@ -288,6 +288,9 @@ export default {
 
         originalCanvas.width = width;
         originalCanvas.height = height;
+        // opaque background: transparent pixels would turn black in the JPEG
+        ctx.fillStyle = "white";
+        ctx.fillRect(0, 0, width, height);
         ctx.drawImage(
           this.image,
           Math.min(startX, endX),
