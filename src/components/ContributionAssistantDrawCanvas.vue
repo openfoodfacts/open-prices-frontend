@@ -288,6 +288,9 @@ export default {
 
         originalCanvas.width = width;
         originalCanvas.height = height;
+        // opaque background: transparent pixels would turn black in the JPEG
+        ctx.fillStyle = "white";
+        ctx.fillRect(0, 0, width, height);
         ctx.drawImage(
           this.image,
           Math.min(startX, endX),
@@ -306,7 +309,8 @@ export default {
         const x_max = Math.max(startX, endX) / this.image.width;
 
         extractedLabels[i] = {
-          imageSrc: originalCanvas.toDataURL(),
+          // JPEG: much smaller than the default PNG (also sent to OFF as base64)
+          imageSrc: originalCanvas.toDataURL("image/jpeg", 0.9),
           blob: await new Promise((resolve) =>
             originalCanvas.toBlob(resolve, "image/webp"),
           ),
