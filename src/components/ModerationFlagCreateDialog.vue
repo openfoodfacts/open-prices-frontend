@@ -101,6 +101,7 @@ import { defineAsyncComponent } from "vue";
 import { mapStores } from "pinia";
 import { useAppStore } from "../store";
 import openPricesApi from "../services/openPricesApi";
+import error_utils from "../utils/error.js";
 import constants from "../constants";
 
 export default {
@@ -186,6 +187,9 @@ export default {
         .then((response) => {
           this.$emit("flag");
           this.close();
+        })
+        .catch((error) => {
+          error_utils.alertApiError(error);
         })
         .finally(() => {
           this.loading = false;
