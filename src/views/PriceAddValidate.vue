@@ -67,6 +67,7 @@ import constants from "../constants.js";
 import openPricesApi, { OpenPricesApiError } from "../services/openPricesApi";
 import { useAppStore } from "../store.js";
 import date_utils from "../utils/date.js";
+import error_utils from "../utils/error.js";
 import geo_utils from "../utils/geo.js";
 import proof_utils from "../utils/proof.js";
 import utils from "../utils.js";
@@ -208,12 +209,7 @@ export default {
             this.priceTagAlreadyHandledMessage = true;
             this.removePriceTag(productPriceForm);
           } else {
-            alert(
-              error instanceof OpenPricesApiError
-                ? `Error: ${error.message}`
-                : this.$t("Common.ServerError"),
-            );
-            console.log(error);
+            error_utils.alertApiError(error);
           }
         })
         .finally(() => {
