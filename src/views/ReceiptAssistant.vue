@@ -286,7 +286,7 @@ export default {
       this.loadProofWithReceiptItems((receiptItems) => {
         this.receiptItems = receiptItems;
         openPricesApi
-          .getPrices({ proof_id: this.proofObject.id })
+          .getPrices({ proof_id: this.proofObject.id, size: 100 })
           .then((data) => {
             this.proofPriceExistingList = data.items;
           })
