@@ -8,6 +8,28 @@ In Crowdin, after selecting the target language, add `open-prices-frontend` as a
 
 ## Help with developing
 
+### Before you open a pull request
+
+Open Prices is maintained by a small team, and every review takes time. To avoid wasted work on both sides:
+
+1. **Start from an approved issue.** Pick an issue labeled [🏄‍♀️ good first issue](https://github.com/openfoodfacts/open-prices-frontend/issues?q=is%3Aissue+is%3Aopen+label%3A%22%F0%9F%8F%84%E2%80%8D%E2%99%80%EF%B8%8F+good+first+issue%22) or [help wanted](https://github.com/openfoodfacts/open-prices-frontend/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22), or comment on / open an issue first and wait for a maintainer to confirm the change is wanted and how to approach it.
+2. **Pull requests not linked to an approved issue may be closed without review.** Exceptions: typo and documentation fixes.
+3. **One issue at a time.** Finish (or drop) your current one before picking another.
+4. **Use the app first.** Add a few prices and proofs on [prices.openfoodfacts.org](https://prices.openfoodfacts.org): knowing how contributors use Open Prices is the best way to make useful changes.
+
+Not sure where to start? Ask in [#220](https://github.com/openfoodfacts/open-prices-frontend/issues/220).
+
+### AI usage
+
+AI tools are welcome, with a human in the loop:
+
+- Disclose the tool and how you used it in the pull request template.
+- You must understand, and be able to explain, every line you submit. Reviewers will ask.
+- Stay within the scope of the issue: no unrequested refactors or extra features.
+- Write issue and PR comments yourself, or at least read and edit them before posting.
+
+Pull requests that look like unreviewed AI output will be closed.
+
 ### Installation
 
 If you don't already have Node.js installed, we recommend using [`nvm`](https://github.com/nvm-sh/nvm) to manage different node versions.
