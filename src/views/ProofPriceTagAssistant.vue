@@ -608,7 +608,7 @@ export default {
       }
     },
     getExistingProofPrices(proofId) {
-      openPricesApi.getPrices({ proof_id: proofId }).then((data) => {
+      openPricesApi.getPrices({ proof_id: proofId, size: 100 }).then((data) => {
         this.proofPriceExistingList = data.items;
       });
     },
