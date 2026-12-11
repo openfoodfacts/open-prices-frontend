@@ -289,6 +289,7 @@ import { mapStores } from "pinia";
 import { useAppStore } from "../store";
 import openStreetMapApi from "../services/openStreetMapApi";
 import openPricesApi from "../services/openPricesApi";
+import error_utils from "../utils/error.js";
 import constants from "../constants";
 import utils from "../utils.js";
 import geo_utils from "../utils/geo.js";
@@ -458,6 +459,9 @@ export default {
         .createLocationOnline({ website_url: website_url_cleaned })
         .then((location) => {
           this.selectLocation(location);
+        })
+        .catch((error) => {
+          error_utils.alertApiError(error);
         })
         .finally(() => {
           this.loading = false;

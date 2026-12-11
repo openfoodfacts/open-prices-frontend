@@ -298,6 +298,7 @@
                   color="primary"
                   variant="flat"
                   type="submit"
+                  :loading="loading"
                   :disabled="
                     !productForm.flavor ||
                     (!productExists && !productForm.product_language)
@@ -433,6 +434,7 @@ import proof_utils from "../utils/proof.js";
 import price_utils from "../utils/price.js";
 import utils from "../utils";
 import data_utils from "../utils/data.js";
+import error_utils from "../utils/error.js";
 import geo_utils from "../utils/geo.js";
 import "vue-zoomable/dist/style.css";
 
@@ -774,7 +776,7 @@ export default {
         });
     },
     createProduct() {
-      this.step = 3;
+      // stay on the form (step 2) until the product is updated
       this.loading = true;
       // create product
       let inputData = {
@@ -821,7 +823,30 @@ export default {
         })
         .catch((error) => {
           console.log(error);
+        .then(
+          () =>
+            this.uploadProductImage().then(() => {
+              this.step = 3;
+              return this.getProduct();
+            }),
+          (error) => error_utils.alertApiError(error),
+        )
+        .finally(() => {
           this.loading = false;
+        });
+    },
+    uploadProductImage() {
+      if (!this.drawnImageSrc) return Promise.resolve();
+      const inputData = {
+        image_data_base64: this.drawnImageSrc.split(";base64,")[1],
+        flavor: this.productForm.flavor,
+        product_language_code: this.productForm.product_language,
+      };
+      return openPricesApi
+        .updateOffProductImage(this.productForm.product_code, inputData)
+        .catch((error) => {
+          // the product is already updated: still go to the last step
+          error_utils.alertApiError(error);
         });
     },
     loadPriceTags(priceId) {
