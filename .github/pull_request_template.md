@@ -16,6 +16,7 @@ Please provide a description of your changes below.
 <!-- Please use a linking keyword like `Fixes:` or `Closes:` followed by the issue number - doc: https://docs.github.com/en/issues/tracking-your-work-with-issues/linking-a-pull-request-to-an-issue#linking-a-pull-request-to-an-issue-using-a-keyword -->
 
 - Fixes: <!-- #1 -->
+- [ ] This issue has been discussed with a maintainer and approved for implementation (see [Before you open a pull request](https://github.com/openfoodfacts/open-prices-frontend/blob/main/CONTRIBUTING.md#before-you-open-a-pull-request)). Pull requests without an approved issue may be closed without review.
 
 ---
 
@@ -27,7 +28,6 @@ Please provide a description of your changes below.
 - [ ] I understand the changes I'm proposing and why they are needed.
 - [ ] My changes generate no new warnings or errors (linting, console).
 - [ ] I have made corresponding changes to the documentation (if applicable).
-- [ ] This issue has been discussed with a maintainer and approved for implementation.
 
 ## Large Language Models usage disclosure
 
