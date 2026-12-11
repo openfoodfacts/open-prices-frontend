@@ -155,7 +155,7 @@
           />
         </template>
         <template #[`item.actions`]="{ item }">
-          <v-row v-if="!item.existingPrice" class="float-right">
+          <v-row v-if="!item.price_id" class="float-right">
             <v-btn
               size="x-small"
               icon="mdi-pencil"
