@@ -11,6 +11,25 @@ Please provide a description of your changes below.
 
 <!-- Insert a screenshot or a video to provide visual record of your changes (if visible) -->
 
+<!--
+Tip: a Before / After table makes UI changes easy to review. Copy it out of this comment:
+
+| Before | After |
+|---|---|
+| ![Before](./before.png) | ![After](./after.png) |
+
+Taking the screenshots:
+- Manually: run the app on `main` (before) and on your branch (after), and take the same screenshot in both.
+- Or automate it, e.g. with a throwaway Cypress spec (not committed) that mocks the API with `cy.intercept`,
+  then run it on both branches and save the element with `cy.get(...).screenshot("before")` / `("after")`.
+
+Adding them to the description:
+- On github.com: drag & drop each image into its table cell when editing the description.
+- With GitHub CLI (v2.99+, push access needed): keep the `./before.png` / `./after.png` links in your body file, then run
+  gh pr edit <number> --body-file body.md --attach ./before.png --attach ./after.png
+  gh uploads the files and rewrites the links (paths are relative to the body file).
+-->
+
 ### Related issue(s) and discussion
 
 <!-- Please use a linking keyword like `Fixes:` or `Closes:` followed by the issue number - doc: https://docs.github.com/en/issues/tracking-your-work-with-issues/linking-a-pull-request-to-an-issue#linking-a-pull-request-to-an-issue-using-a-keyword -->
