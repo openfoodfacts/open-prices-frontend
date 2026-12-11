@@ -45,6 +45,33 @@
                   $t('BarcodeScanner.CameraError', { error: scannerError })
                 "
               />
+              <div
+                v-if="cameraList.length > 1"
+                class="d-flex align-center mt-2 mb-2"
+              >
+                <v-select
+                  :model-value="selectedCameraId"
+                  :items="cameraList"
+                  item-title="label"
+                  item-value="id"
+                  :label="$t('BarcodeScanner.Camera')"
+                  density="compact"
+                  hide-details
+                  :disabled="isSwitchingCamera"
+                  prepend-inner-icon="mdi-camera-outline"
+                  @update:modelValue="onCameraChange"
+                />
+                <v-btn
+                  class="ml-2"
+                  icon="mdi-camera-flip-outline"
+                  variant="text"
+                  :loading="isSwitchingCamera"
+                  :disabled="isSwitchingCamera"
+                  :title="$t('BarcodeScanner.SwitchCamera')"
+                  :aria-label="$t('BarcodeScanner.SwitchCamera')"
+                  @click="switchCameraNext"
+                />
+              </div>
               <div id="reader" width="500px" />
             </template>
             <barcode-scanner
@@ -215,6 +242,11 @@ export default {
       scannerStartTimeout: null,
       scannerError: null,
       isUnmounted: false,
+      cameraList: [],
+      selectedCameraId: null,
+      camerasPromise: null,
+      scannerSessionId: 0,
+      isSwitchingCamera: false,
       barcodeManualForm: {
         barcode: "",
       },
@@ -277,6 +309,7 @@ export default {
     },
     qrcodeScannerActive(active) {
       if (active) {
+        this.initCameras();
         // wait for the #reader element to be rendered
         this.scannerStartTimeout = window.setTimeout(
           () => this.createQrcodeScanner(),
@@ -319,23 +352,205 @@ export default {
     this.stopQrcodeScanner();
   },
   methods: {
-    createQrcodeScanner() {
+    initCameras() {
+      if (this.camerasPromise && this.cameraList.length > 0) {
+        return this.camerasPromise;
+      }
+      this.camerasPromise = barcode_scanner_utils
+        .getCameras()
+        .then((cameras) => {
+          if (this.isUnmounted) return cameras;
+          if (cameras && cameras.length > 0) {
+            this.cameraList = cameras;
+            const preferredCameraId =
+              barcode_scanner_utils.getPreferredCameraId(
+                cameras,
+                this.appStore.user.barcode_scanner_camera_id,
+              );
+            if (preferredCameraId && !this.selectedCameraId) {
+              this.selectedCameraId = preferredCameraId;
+            }
+          }
+          return cameras;
+        })
+        .catch(() => []);
+      return this.camerasPromise;
+    },
+    createQrcodeScanner(cameraId = null, isRetry = false) {
       this.scannerStartTimeout = null;
       this.scannerError = null;
-      this.scanner = barcode_scanner_utils.startHtml5QrcodeScanner(
-        "reader",
-        this.barcodeSend,
+      this.scannerSessionId = (this.scannerSessionId || 0) + 1;
+      const currentSessionId = this.scannerSessionId;
+
+      return this.resolveTargetCamera(cameraId, isRetry).then(
+        (targetCameraId) => {
+          if (
+            this.isUnmounted ||
+            !this.qrcodeScannerActive ||
+            this.scannerSessionId !== currentSessionId
+          ) {
+            return;
+          }
+          const cameraConfig = targetCameraId || { facingMode: "environment" };
+          this.scanner = barcode_scanner_utils.startHtml5QrcodeScanner(
+            "reader",
+            this.barcodeSend,
+            cameraConfig,
+          );
+          return this.scanner.started
+            .then((scannerInstance) => {
+              if (
+                this.isUnmounted ||
+                !scannerInstance ||
+                this.scannerSessionId !== currentSessionId
+              ) {
+                return;
+              }
+              this.loadCameras(scannerInstance);
+            })
+            .catch((error) => {
+              if (this.scannerSessionId !== currentSessionId) return;
+              if (!isRetry && targetCameraId) {
+                console.warn(
+                  `Failed to start scanner with camera ${targetCameraId}, retrying with fallback`,
+                  error,
+                );
+                const stopPromise = this.stopQrcodeScanner();
+                const retrySessionId = this.scannerSessionId;
+                return stopPromise.then(() => {
+                  if (
+                    this.isUnmounted ||
+                    !this.qrcodeScannerActive ||
+                    this.scannerSessionId !== retrySessionId
+                  ) {
+                    return;
+                  }
+                  return this.createQrcodeScanner(null, true);
+                });
+              }
+              this.scannerError = error?.message || String(error);
+              console.error(error);
+            });
+        },
       );
-      this.scanner.started.catch((error) => {
-        this.scannerError = error?.message || String(error);
-        console.error(error);
+    },
+    resolveTargetCamera(cameraId, isRetry) {
+      if (isRetry) {
+        return Promise.resolve(null);
+      }
+      if (cameraId) {
+        return Promise.resolve(cameraId);
+      }
+      const savedCameraId = this.appStore.user.barcode_scanner_camera_id;
+      if (this.cameraList && this.cameraList.length > 0) {
+        if (
+          this.selectedCameraId &&
+          this.cameraList.some((c) => c.id === this.selectedCameraId)
+        ) {
+          return Promise.resolve(this.selectedCameraId);
+        }
+        if (
+          savedCameraId &&
+          this.cameraList.some((c) => c.id === savedCameraId)
+        ) {
+          return Promise.resolve(savedCameraId);
+        }
+        const preferredCameraId = barcode_scanner_utils.getPreferredCameraId(
+          this.cameraList,
+          savedCameraId,
+        );
+        return Promise.resolve(preferredCameraId);
+      }
+      if (this.camerasPromise) {
+        return this.camerasPromise.then((cameras) => {
+          if (this.isUnmounted) return null;
+          if (cameras && cameras.length > 0) {
+            return barcode_scanner_utils.getPreferredCameraId(
+              cameras,
+              savedCameraId,
+            );
+          }
+          return null;
+        });
+      }
+      return Promise.resolve(null);
+    },
+    loadCameras(scannerInstance) {
+      barcode_scanner_utils.getCameras().then((cameras) => {
+        if (this.isUnmounted) return;
+        if (!cameras || cameras.length === 0) return;
+        this.cameraList = cameras;
+
+        let activeDeviceId = null;
+        try {
+          const settings = scannerInstance?.getRunningTrackSettings?.();
+          activeDeviceId = settings?.deviceId;
+        } catch (e) {
+          console.warn(e);
+        }
+
+        if (activeDeviceId && cameras.some((c) => c.id === activeDeviceId)) {
+          this.selectedCameraId = activeDeviceId;
+        } else if (!this.selectedCameraId) {
+          const preferredCameraId = barcode_scanner_utils.getPreferredCameraId(
+            cameras,
+            this.appStore.user.barcode_scanner_camera_id,
+          );
+          this.selectedCameraId = preferredCameraId || cameras[0].id;
+        }
       });
     },
+    onCameraChange(newCameraId) {
+      if (!newCameraId) return;
+      if (newCameraId === this.selectedCameraId && !this.scannerError) return;
+      this.selectedCameraId = newCameraId;
+      this.appStore.setBarcodeScannerCameraId(newCameraId);
+      this.isSwitchingCamera = true;
+      const stopPromise = this.stopQrcodeScanner();
+      const switchSessionId = this.scannerSessionId;
+      stopPromise
+        .then(() => {
+          if (
+            this.isUnmounted ||
+            !this.qrcodeScannerActive ||
+            this.scannerSessionId !== switchSessionId
+          ) {
+            return;
+          }
+          return this.createQrcodeScanner(newCameraId);
+        })
+        .finally(() => {
+          this.isSwitchingCamera = false;
+        });
+    },
+    switchCameraNext() {
+      if (
+        !this.cameraList ||
+        this.cameraList.length <= 1 ||
+        this.isSwitchingCamera
+      ) {
+        return;
+      }
+      const currentIndex = this.cameraList.findIndex(
+        (camera) => camera.id === this.selectedCameraId,
+      );
+      const nextIndex =
+        currentIndex >= 0 ? (currentIndex + 1) % this.cameraList.length : 0;
+      const nextCamera = this.cameraList[nextIndex];
+      if (nextCamera) {
+        this.onCameraChange(nextCamera.id);
+      }
+    },
     stopQrcodeScanner() {
+      this.scannerSessionId = (this.scannerSessionId || 0) + 1;
       window.clearTimeout(this.scannerStartTimeout);
       this.scannerStartTimeout = null;
-      this.scanner?.stop();
-      this.scanner = null;
+      let stopPromise = Promise.resolve();
+      if (this.scanner) {
+        stopPromise = this.scanner.stop();
+        this.scanner = null;
+      }
+      return stopPromise;
     },
     onScanStateChanged(state) {
       if (state.detail.state === "detected") {
