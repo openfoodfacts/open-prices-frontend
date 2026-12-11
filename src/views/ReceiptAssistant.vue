@@ -111,7 +111,14 @@
           height="25"
           :striped="totalNumberOfPricesToAdd !== numberOfPricesAdded"
           rounded
-        />
+        >
+          <strong>{{
+            $t("Common.PriceAddProgress", {
+              numberOfPricesAdded: numberOfPricesAdded,
+              totalNumberOfPrices: totalNumberOfPricesToAdd,
+            })
+          }}</strong>
+        </v-progress-linear>
       </v-col>
     </v-row>
     <v-row v-else>
