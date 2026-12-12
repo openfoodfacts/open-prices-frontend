@@ -863,8 +863,6 @@
 		"PriceReadyToBeAdded": "Ціна готова до додавання",
 		"ReceiptItems": "Товари з чека",
 		"ReceiptItemsCheck": "Отримані товари, перевірка та виправлення",
-		"UploadOnlyNewPrices": "Завантажити лише нові ціни ({nbPrices})",
-		"UploadOrUpdateAllValidPrices": "Завантажте або оновіть усі дійсні ціни ({nbPrices})",
 		"WaitForExtraction": "Автоматичне вилучення елементів з чека, зачекайте..."
 	},
 	"ReceiptCrop": {
