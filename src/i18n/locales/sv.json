@@ -863,8 +863,6 @@
 		"PriceReadyToBeAdded": "Priset är klart att läggas till",
 		"ReceiptItems": "Kvittoposter",
 		"ReceiptItemsCheck": "Kvittoposter – kontrollera och korrigera",
-		"UploadOnlyNewPrices": "Ladda upp endast nya priser ({nbPrices})",
-		"UploadOrUpdateAllValidPrices": "Ladda upp eller uppdatera alla giltiga priser ({nbPrices})",
 		"WaitForExtraction": "Kvittoposterna extraheras automatiskt. Vänta ..."
 	},
 	"ReceiptCrop": {
