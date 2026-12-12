@@ -863,8 +863,6 @@
 		"PriceReadyToBeAdded": "Price ready to be added",
 		"ReceiptItems": "रसिद वस्तुहरू",
 		"ReceiptItemsCheck": "Receipt items, check and fix",
-		"UploadOnlyNewPrices": "Upload only new prices ({nbPrices})",
-		"UploadOrUpdateAllValidPrices": "Upload or update all valid prices ({nbPrices})",
 		"WaitForExtraction": "Automatically extracting items from the receipt, please wait..."
 	},
 	"ReceiptCrop": {
