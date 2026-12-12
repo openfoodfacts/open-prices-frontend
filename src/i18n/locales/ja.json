@@ -863,8 +863,6 @@
 		"PriceReadyToBeAdded": "価格を追加する準備ができました",
 		"ReceiptItems": "領収書項目",
 		"ReceiptItemsCheck": "領収書の項目、確認と修正",
-		"UploadOnlyNewPrices": "新しい価格のみをアップロードする（{nbPrices}）",
-		"UploadOrUpdateAllValidPrices": "有効な価格をすべてアップロードまたは更新します（{nbPrices}）",
 		"WaitForExtraction": "領収書から項目を自動的に抽出しています。お待ちください..."
 	},
 	"ReceiptCrop": {
