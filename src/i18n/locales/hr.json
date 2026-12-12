@@ -863,8 +863,6 @@
 		"PriceReadyToBeAdded": "Cijena spremna za dodavanje",
 		"ReceiptItems": "Stavke računa",
 		"ReceiptItemsCheck": "Prijemke, provjerite i popravite",
-		"UploadOnlyNewPrices": "Učitaj samo nove cijene ({nbPrices})",
-		"UploadOrUpdateAllValidPrices": "Učitaj ili ažurir sve važeće cijene ({nbPrices})",
 		"WaitForExtraction": "Automatsko izdvajanje stavki s računa, molimo pričekajte..."
 	},
 	"ReceiptCrop": {
