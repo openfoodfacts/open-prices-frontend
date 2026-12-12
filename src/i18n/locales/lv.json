@@ -863,8 +863,6 @@
 		"PriceReadyToBeAdded": "Cena ir gatava pievienošanai",
 		"ReceiptItems": "Kvīts preces",
 		"ReceiptItemsCheck": "Kvīts vienumi, pārbaude un labošana",
-		"UploadOnlyNewPrices": "Augšupielādēt tikai jaunas cenas ({nbPrices})",
-		"UploadOrUpdateAllValidPrices": "Augšupielādējiet vai atjauniniet visas derīgās cenas ({nbPrices})",
 		"WaitForExtraction": "Automātiska preču izvilkšana no čeka, lūdzu, uzgaidiet..."
 	},
 	"ReceiptCrop": {
