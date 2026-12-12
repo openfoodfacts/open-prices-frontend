@@ -863,8 +863,6 @@
 		"PriceReadyToBeAdded": "Cena připravena k přidání",
 		"ReceiptItems": "Položky účtenky",
 		"ReceiptItemsCheck": "Položky účtenky, zkontrolujte a opravte",
-		"UploadOnlyNewPrices": "Nahrát pouze nové ceny ({nbPrices})",
-		"UploadOrUpdateAllValidPrices": "Nahrajte nebo aktualizujte všechny platné ceny ({nbPrices})",
 		"WaitForExtraction": "Automatické extrahování položek z účtenky, čekejte prosím..."
 	},
 	"ReceiptCrop": {
