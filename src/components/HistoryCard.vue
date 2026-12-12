@@ -9,17 +9,16 @@
               getRelativeDateTimeFormatted(history.history_date)
             }})</span
           >
-          <span> - </span>
-          <router-link :to="getUserDetailUrl">{{
-            history.history_user_id
-          }}</router-link>
+          <template v-if="history.history_user_id">
+            <span> - </span>
+            <router-link :to="getUserDetailRoute(history.history_user_id)">{{
+              history.history_user_id
+            }}</router-link>
+          </template>
           <span v-if="history.history_change_reason">
             <span> - </span>
             <span>{{ history.history_change_reason }}</span>
           </span>
-          <router-link :to="getUserDetailUrl">{{
-            history.history_user_id
-          }}</router-link>
           <ul v-if="history.changes" class="ml-4">
             <li v-for="change in history.changes" :key="change.field">
               <span>{{ change.field }}: </span>
@@ -36,8 +35,12 @@
               getRelativeDateTimeFormatted(object.created)
             }})</span
           >
-          <span> - </span>
-          <router-link :to="getUserDetailUrl">{{ object.owner }}</router-link>
+          <template v-if="object.owner">
+            <span> - </span>
+            <router-link :to="getUserDetailRoute(object.owner)">{{
+              object.owner
+            }}</router-link>
+          </template>
           <span> ({{ object.source }})</span>
           <span v-if="object.owner_comment">
             <span> - </span>
@@ -80,14 +83,14 @@ export default {
         return this.$t("Common.History");
       }
     },
-    getUserDetailUrl() {
-      return `/users/${this.object.owner}`;
-    },
   },
   mounted() {
     this.getObjectHistory();
   },
   methods: {
+    getUserDetailRoute(username) {
+      return { name: "user-detail", params: { username } };
+    },
     getObjectHistory() {
       // only fetch history if the object has actually been updated
       if (this.object.created == this.object.updated) return;
