@@ -863,8 +863,6 @@
 		"PriceReadyToBeAdded": "Pris klar til at blive tilføjet",
 		"ReceiptItems": "Kvitteringsartikler",
 		"ReceiptItemsCheck": "Kvittering for varer, tjek og reparer",
-		"UploadOnlyNewPrices": "Upload kun nye priser ({nbPrices})",
-		"UploadOrUpdateAllValidPrices": "Upload eller opdater alle gyldige priser ({nbPrices})",
 		"WaitForExtraction": "Udtrækker automatisk varer fra kvitteringen, vent venligst..."
 	},
 	"ReceiptCrop": {
