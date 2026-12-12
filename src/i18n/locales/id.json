@@ -863,8 +863,6 @@
 		"PriceReadyToBeAdded": "Harga siap ditambahkan",
 		"ReceiptItems": "Barang tanda terima",
 		"ReceiptItemsCheck": "Item-item pada bukti pembayaran, periksa dan perbaiki",
-		"UploadOnlyNewPrices": "Unggah hanya harga baru ({nbPrices})",
-		"UploadOrUpdateAllValidPrices": "Unggah atau perbarui semua harga yang valid ({nbPrices})",
 		"WaitForExtraction": "Mengekstrak item secara otomatis dari struk, mohon tunggu..."
 	},
 	"ReceiptCrop": {
