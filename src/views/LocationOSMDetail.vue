@@ -1,11 +1,5 @@
 <template>
-  <v-row>
-    <v-col cols="12" sm="6">
-      <LocationCard v-if="location" :location="location" readonly />
-    </v-col>
-  </v-row>
-
-  <v-row v-if="!loading && locationNotFound" class="mt-0">
+  <v-row v-if="locationNotFound" class="mt-0">
     <v-col cols="12">
       <v-alert
         data-name="location-not-found-alert"
@@ -26,28 +20,17 @@
 </template>
 
 <script>
-import { defineAsyncComponent } from "vue";
 import openPricesApi from "../services/openPricesApi";
+import errorUtils from "../utils/error";
 
 export default {
-  components: {
-    LocationCard: defineAsyncComponent(
-      () => import("../components/LocationCard.vue"),
-    ),
-  },
   data() {
     return {
       locationOsmType: this.$route.params.osmType,
       locationOsmId: this.$route.params.osmId,
-      // data
-      location: null,
-      loading: false,
+      locationNotFound: false,
+      loading: true,
     };
-  },
-  computed: {
-    locationNotFound() {
-      return this.location === null || (this.location && !this.location.id);
-    },
   },
   mounted() {
     this.getLocation();
@@ -57,18 +40,20 @@ export default {
       return openPricesApi
         .getLocationByOsmTypeAndId(this.locationOsmType, this.locationOsmId)
         .then((data) => {
-          this.$router.replace({
+          return this.$router.replace({
             name: "location-detail",
             params: { id: data.id },
           });
         })
         .catch((error) => {
-          if (error.status !== 404) throw error;
-          // location not in Open Prices (yet): display it from its OSM type & id
-          this.location = {
-            osm_type: this.locationOsmType,
-            osm_id: this.locationOsmId,
-          };
+          if (error.status === 404) {
+            this.locationNotFound = true;
+          } else {
+            errorUtils.alertApiError(error);
+          }
+        })
+        .finally(() => {
+          this.loading = false;
         });
     },
   },
