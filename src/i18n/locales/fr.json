@@ -863,8 +863,6 @@
 		"PriceReadyToBeAdded": "Prix prêt à être ajouté",
 		"ReceiptItems": "Articles ticket de caisse",
 		"ReceiptItemsCheck": "Éléments de réception, vérifier et corriger",
-		"UploadOnlyNewPrices": "Téléverser uniquement les nouveaux prix ({nbPrices})",
-		"UploadOrUpdateAllValidPrices": "Téléverser ou mettre à jour tous les prix valides ({nbPrices})",
 		"WaitForExtraction": "Extraction automatique des éléments du ticket de caisse, veuillez patienter..."
 	},
 	"ReceiptCrop": {
