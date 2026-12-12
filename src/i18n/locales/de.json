@@ -863,8 +863,6 @@
 		"PriceReadyToBeAdded": "Preis kann hinzugefügt werden",
 		"ReceiptItems": "Belegpositionen",
 		"ReceiptItemsCheck": "Belegpositionen prüfen und korrigieren",
-		"UploadOnlyNewPrices": "Nur neue Preise ({nbPrices}) hochladen",
-		"UploadOrUpdateAllValidPrices": "Alle gültigen Preise ({nbPrices}) hochladen oder aktualisieren",
 		"WaitForExtraction": "Artikel werden automatisch aus dem Kassenzettel extrahiert, bitte warten ..."
 	},
 	"ReceiptCrop": {
