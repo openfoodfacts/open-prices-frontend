@@ -863,8 +863,6 @@
 		"PriceReadyToBeAdded": "המחיר מוכן להוספה",
 		"ReceiptItems": "פריטי קבלה",
 		"ReceiptItemsCheck": "פריטים בקבלה, בדיקה ותיקון",
-		"UploadOnlyNewPrices": "להעלות מחירים חדשים בלבד ({nbPrices})",
-		"UploadOrUpdateAllValidPrices": "להעלות או לעדכן את כל המחירים התקפים ({nbPrices})",
 		"WaitForExtraction": "הפריטים מחולצים אוטומטית מהקבלה, נא להמתין…"
 	},
 	"ReceiptCrop": {
