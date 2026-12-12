@@ -863,8 +863,6 @@
 		"PriceReadyToBeAdded": "Τιμή έτοιμη για προσθήκη",
 		"ReceiptItems": "Στοιχεία απόδειξης",
 		"ReceiptItemsCheck": "Στοιχεία παραλαβής, έλεγχος και διόρθωση",
-		"UploadOnlyNewPrices": "Μεταφόρτωση μόνο νέων τιμών ({nbPrices})",
-		"UploadOrUpdateAllValidPrices": "Μεταφόρτωση ή ενημέρωση όλων των έγκυρων τιμών ({nbPrices})",
 		"WaitForExtraction": "Αυτόματη εξαγωγή στοιχείων από την απόδειξη, παρακαλώ περιμένετε..."
 	},
 	"ReceiptCrop": {
