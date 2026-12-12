@@ -863,8 +863,6 @@
 		"PriceReadyToBeAdded": "Fiyat eklenmeye hazır",
 		"ReceiptItems": "Makbuz kalemleri",
 		"ReceiptItemsCheck": "Makbuz öğelerini kontrol edin ve düzeltin",
-		"UploadOnlyNewPrices": "Yalnızca yeni fiyatları yükleyin ({nbPrices})",
-		"UploadOrUpdateAllValidPrices": "Tüm geçerli fiyatları yükleyin veya güncelleyin ({nbPrices})",
 		"WaitForExtraction": "Fişten otomatik olarak ürün çıkarılıyor, lütfen bekleyin..."
 	},
 	"ReceiptCrop": {
