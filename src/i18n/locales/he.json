@@ -510,7 +510,9 @@
 		"Start": "התחלה",
 		"Stats": "סטטיסטיקה",
 		"Status": "מצב",
-		"SuggestedBarcode": "ברקוד מומלץ:",
+		"SuggestedBarcodeWithColon": "Suggested barcode:",
+		"SuggestedLocationsWithColon": "Suggested locations:",
+		"SuggestedWithColon": "Suggested:",
 		"Summary": "תקציר",
 		"TaglineOriginal": "מסד נתונים פתוח למחירי מוצרי מזון במיקור המונים",
 		"TaglineAlt1": "מסד הנתונים הפתוח למחירים במיקור המונים",
@@ -784,6 +786,7 @@
 		"InvalidBarcodeLength": "אורך ברקוד שגוי",
 		"ProductBrandMissing": "מותג המוצר חסר",
 		"ProductCategoriesMissing": "חסרות קטגוריות מוצר",
+		"ProductNameFromPrice": "Name taken from a contributed price: this product is not in Open Food Facts yet",
 		"ProductQuantityGram": "{0} גרם",
 		"ProductQuantityKilogram": "{0} ק״ג",
 		"ProductQuantityLitre": "{0} ליטר",
@@ -860,8 +863,6 @@
 		"PriceReadyToBeAdded": "המחיר מוכן להוספה",
 		"ReceiptItems": "פריטי קבלה",
 		"ReceiptItemsCheck": "פריטים בקבלה, בדיקה ותיקון",
-		"UploadOnlyNewPrices": "להעלות מחירים חדשים בלבד ({nbPrices})",
-		"UploadOrUpdateAllValidPrices": "להעלות או לעדכן את כל המחירים התקפים ({nbPrices})",
 		"WaitForExtraction": "הפריטים מחולצים אוטומטית מהקבלה, נא להמתין…"
 	},
 	"ReceiptCrop": {

@@ -510,7 +510,9 @@
 		"Start": "Empezar",
 		"Stats": "Estadísticas",
 		"Status": "Estado",
-		"SuggestedBarcode": "Código de barras sugerido:",
+		"SuggestedBarcodeWithColon": "Suggested barcode:",
+		"SuggestedLocationsWithColon": "Suggested locations:",
+		"SuggestedWithColon": "Suggested:",
 		"Summary": "Resumen",
 		"TaglineOriginal": "Una base de datos abierta y colaborativa de precios de alimentos",
 		"TaglineAlt1": "La base de datos abierta de precios de colaboración colectiva",
@@ -784,6 +786,7 @@
 		"InvalidBarcodeLength": "Longitud de código de barras no válida",
 		"ProductBrandMissing": "Falta la marca del producto",
 		"ProductCategoriesMissing": "Faltan las categorías del producto",
+		"ProductNameFromPrice": "Name taken from a contributed price: this product is not in Open Food Facts yet",
 		"ProductQuantityGram": "{0} g",
 		"ProductQuantityKilogram": "{0} kilogramos",
 		"ProductQuantityLitre": "{0} L",
@@ -860,8 +863,6 @@
 		"PriceReadyToBeAdded": "Precio listo para ser añadido",
 		"ReceiptItems": "Artículos de recibo",
 		"ReceiptItemsCheck": "Artículos de recepción, verificación y corrección",
-		"UploadOnlyNewPrices": "Subir sólo precios nuevos ({nbPrices})",
-		"UploadOrUpdateAllValidPrices": "Subir o actualizar todos los precios válidos ({nbPrices})",
 		"WaitForExtraction": "Extrayendo automáticamente los artículos del recibo, por favor espere..."
 	},
 	"ReceiptCrop": {

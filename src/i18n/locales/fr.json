@@ -510,7 +510,9 @@
 		"Start": "Commencer",
 		"Stats": "Statistiques",
 		"Status": "État ",
-		"SuggestedBarcode": "Code-barres suggéré :",
+		"SuggestedBarcodeWithColon": "Suggested barcode:",
+		"SuggestedLocationsWithColon": "Suggested locations:",
+		"SuggestedWithColon": "Suggested:",
 		"Summary": "Résumé",
 		"TaglineOriginal": "La base de données ouverte et collaborative de prix alimentaires",
 		"TaglineAlt1": "La base de données ouverte et collaborative de prix",
@@ -784,6 +786,7 @@
 		"InvalidBarcodeLength": "Longueur du code barre incorrecte",
 		"ProductBrandMissing": "Marque du produit manquante",
 		"ProductCategoriesMissing": "Catégories du produit manquantes",
+		"ProductNameFromPrice": "Name taken from a contributed price: this product is not in Open Food Facts yet",
 		"ProductQuantityGram": "{0} g",
 		"ProductQuantityKilogram": "{0} kg",
 		"ProductQuantityLitre": "{0} L",
@@ -860,8 +863,6 @@
 		"PriceReadyToBeAdded": "Prix prêt à être ajouté",
 		"ReceiptItems": "Articles ticket de caisse",
 		"ReceiptItemsCheck": "Éléments de réception, vérifier et corriger",
-		"UploadOnlyNewPrices": "Téléverser uniquement les nouveaux prix ({nbPrices})",
-		"UploadOrUpdateAllValidPrices": "Téléverser ou mettre à jour tous les prix valides ({nbPrices})",
 		"WaitForExtraction": "Extraction automatique des éléments du ticket de caisse, veuillez patienter..."
 	},
 	"ReceiptCrop": {

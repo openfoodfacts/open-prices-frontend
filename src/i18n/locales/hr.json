@@ -510,7 +510,9 @@
 		"Start": "Počni",
 		"Stats": "Statistika",
 		"Status": "Status",
-		"SuggestedBarcode": "Predloženi barkod:",
+		"SuggestedBarcodeWithColon": "Suggested barcode:",
+		"SuggestedLocationsWithColon": "Suggested locations:",
+		"SuggestedWithColon": "Suggested:",
 		"Summary": "Sažetak",
 		"TaglineOriginal": "Otvorena crowdsourcing baza podataka o cijenama hrane",
 		"TaglineAlt1": "Otvorena crowdsourcing baza podataka o cijenama",
@@ -784,6 +786,7 @@
 		"InvalidBarcodeLength": "Neispravna duljina barkoda",
 		"ProductBrandMissing": "Nedostaje marka proizvoda",
 		"ProductCategoriesMissing": "Fale kategorije proizvoda",
+		"ProductNameFromPrice": "Name taken from a contributed price: this product is not in Open Food Facts yet",
 		"ProductQuantityGram": "{0} g",
 		"ProductQuantityKilogram": "{0} kg",
 		"ProductQuantityLitre": "{0} L",
@@ -860,8 +863,6 @@
 		"PriceReadyToBeAdded": "Cijena spremna za dodavanje",
 		"ReceiptItems": "Stavke računa",
 		"ReceiptItemsCheck": "Prijemke, provjerite i popravite",
-		"UploadOnlyNewPrices": "Učitaj samo nove cijene ({nbPrices})",
-		"UploadOrUpdateAllValidPrices": "Učitaj ili ažurir sve važeće cijene ({nbPrices})",
 		"WaitForExtraction": "Automatsko izdvajanje stavki s računa, molimo pričekajte..."
 	},
 	"ReceiptCrop": {

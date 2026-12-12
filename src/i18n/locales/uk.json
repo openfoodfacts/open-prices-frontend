@@ -510,7 +510,9 @@
 		"Start": "Старт",
 		"Stats": "Статистика",
 		"Status": "Стан",
-		"SuggestedBarcode": "Рекомендований штрих-код:",
+		"SuggestedBarcodeWithColon": "Suggested barcode:",
+		"SuggestedLocationsWithColon": "Suggested locations:",
+		"SuggestedWithColon": "Suggested:",
 		"Summary": "Загальна інформація",
 		"TaglineOriginal": "Відкрита краудсорсингова база даних цін на продукти харчування",
 		"TaglineAlt1": "Відкрита краудсорсингова база даних цін",
@@ -784,6 +786,7 @@
 		"InvalidBarcodeLength": "Недійсна довжина штрих-коду",
 		"ProductBrandMissing": "Бренд продукту відсутній",
 		"ProductCategoriesMissing": "Категорії товарів відсутні",
+		"ProductNameFromPrice": "Name taken from a contributed price: this product is not in Open Food Facts yet",
 		"ProductQuantityGram": "{0} г",
 		"ProductQuantityKilogram": "{0} кг",
 		"ProductQuantityLitre": "{0} Л",
@@ -860,8 +863,6 @@
 		"PriceReadyToBeAdded": "Ціна готова до додавання",
 		"ReceiptItems": "Товари з чека",
 		"ReceiptItemsCheck": "Отримані товари, перевірка та виправлення",
-		"UploadOnlyNewPrices": "Завантажити лише нові ціни ({nbPrices})",
-		"UploadOrUpdateAllValidPrices": "Завантажте або оновіть усі дійсні ціни ({nbPrices})",
 		"WaitForExtraction": "Автоматичне вилучення елементів з чека, зачекайте..."
 	},
 	"ReceiptCrop": {

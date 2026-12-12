@@ -510,7 +510,9 @@
 		"Start": "Mulai",
 		"Stats": "Statistik",
 		"Status": "Status",
-		"SuggestedBarcode": "Kode batang yang disarankan:",
+		"SuggestedBarcodeWithColon": "Suggested barcode:",
+		"SuggestedLocationsWithColon": "Suggested locations:",
+		"SuggestedWithColon": "Suggested:",
 		"Summary": "Ringkasan",
 		"TaglineOriginal": "Basis data harga makanan yang terbuka dan bersumber dari banyak orang",
 		"TaglineAlt1": "Basis data harga yang terbuka dan bersumber dari banyak orang",
@@ -784,6 +786,7 @@
 		"InvalidBarcodeLength": "Panjang kode batang tidak valid",
 		"ProductBrandMissing": "Merek produk tidak ada",
 		"ProductCategoriesMissing": "Kategori produk tidak ada",
+		"ProductNameFromPrice": "Name taken from a contributed price: this product is not in Open Food Facts yet",
 		"ProductQuantityGram": "{0} g",
 		"ProductQuantityKilogram": "{0} kg",
 		"ProductQuantityLitre": "{0} L",
@@ -860,8 +863,6 @@
 		"PriceReadyToBeAdded": "Harga siap ditambahkan",
 		"ReceiptItems": "Barang tanda terima",
 		"ReceiptItemsCheck": "Item-item pada bukti pembayaran, periksa dan perbaiki",
-		"UploadOnlyNewPrices": "Unggah hanya harga baru ({nbPrices})",
-		"UploadOrUpdateAllValidPrices": "Unggah atau perbarui semua harga yang valid ({nbPrices})",
 		"WaitForExtraction": "Mengekstrak item secara otomatis dari struk, mohon tunggu..."
 	},
 	"ReceiptCrop": {

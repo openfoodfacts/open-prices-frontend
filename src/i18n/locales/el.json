@@ -510,7 +510,9 @@
 		"Start": "Έναρξη",
 		"Stats": "Στατιστικά",
 		"Status": "Κατάσταση",
-		"SuggestedBarcode": "Προτεινόμενος γραμμωτός κώδικας:",
+		"SuggestedBarcodeWithColon": "Suggested barcode:",
+		"SuggestedLocationsWithColon": "Suggested locations:",
+		"SuggestedWithColon": "Suggested:",
 		"Summary": "Σύνοψη",
 		"TaglineOriginal": "Μια ανοιχτή βάση δεδομένων με πληροφορίες για τις τιμές των τροφίμων, μέσω crowdsourcing",
 		"TaglineAlt1": "Η ανοιχτή βάση δεδομένων τιμών μέσω crowdsourcing",
@@ -784,6 +786,7 @@
 		"InvalidBarcodeLength": "Μη έγκυρο μήκος γραμμωτού κώδικα (barcode)",
 		"ProductBrandMissing": "Λείπει η επωνυμία προϊόντος",
 		"ProductCategoriesMissing": "Λείπουν κατηγορίες προϊόντων",
+		"ProductNameFromPrice": "Name taken from a contributed price: this product is not in Open Food Facts yet",
 		"ProductQuantityGram": "{0} γρ.",
 		"ProductQuantityKilogram": "{0} κιλά",
 		"ProductQuantityLitre": "{0} Λ",
@@ -860,8 +863,6 @@
 		"PriceReadyToBeAdded": "Τιμή έτοιμη για προσθήκη",
 		"ReceiptItems": "Στοιχεία απόδειξης",
 		"ReceiptItemsCheck": "Στοιχεία παραλαβής, έλεγχος και διόρθωση",
-		"UploadOnlyNewPrices": "Μεταφόρτωση μόνο νέων τιμών ({nbPrices})",
-		"UploadOrUpdateAllValidPrices": "Μεταφόρτωση ή ενημέρωση όλων των έγκυρων τιμών ({nbPrices})",
 		"WaitForExtraction": "Αυτόματη εξαγωγή στοιχείων από την απόδειξη, παρακαλώ περιμένετε..."
 	},
 	"ReceiptCrop": {

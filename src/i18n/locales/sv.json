@@ -510,7 +510,9 @@
 		"Start": "Start",
 		"Stats": "Statistik",
 		"Status": "Status",
-		"SuggestedBarcode": "Föreslagen streckkod:",
+		"SuggestedBarcodeWithColon": "Suggested barcode:",
+		"SuggestedLocationsWithColon": "Suggested locations:",
+		"SuggestedWithColon": "Suggested:",
 		"Summary": "Sammanfattning",
 		"TaglineOriginal": "En öppen databas med livsmedelspriser som byggts upp gemensamt",
 		"TaglineAlt1": "Den öppna prisdatabasen som byggts upp gemensamt",
@@ -784,6 +786,7 @@
 		"InvalidBarcodeLength": "Ogiltig streckkodslängd",
 		"ProductBrandMissing": "Varumärke saknas för produkten",
 		"ProductCategoriesMissing": "Produktkategorier saknas",
+		"ProductNameFromPrice": "Name taken from a contributed price: this product is not in Open Food Facts yet",
 		"ProductQuantityGram": "{0} g",
 		"ProductQuantityKilogram": "{0} kg",
 		"ProductQuantityLitre": "{0} L",
@@ -860,8 +863,6 @@
 		"PriceReadyToBeAdded": "Priset är klart att läggas till",
 		"ReceiptItems": "Kvittoposter",
 		"ReceiptItemsCheck": "Kvittoposter – kontrollera och korrigera",
-		"UploadOnlyNewPrices": "Ladda upp endast nya priser ({nbPrices})",
-		"UploadOrUpdateAllValidPrices": "Ladda upp eller uppdatera alla giltiga priser ({nbPrices})",
 		"WaitForExtraction": "Kvittoposterna extraheras automatiskt. Vänta ..."
 	},
 	"ReceiptCrop": {

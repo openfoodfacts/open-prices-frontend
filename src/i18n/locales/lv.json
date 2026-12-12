@@ -510,7 +510,9 @@
 		"Start": "Sākt",
 		"Stats": "Statistika",
 		"Status": "Statuss",
-		"SuggestedBarcode": "Ieteicamais svītrkods:",
+		"SuggestedBarcodeWithColon": "Suggested barcode:",
+		"SuggestedLocationsWithColon": "Suggested locations:",
+		"SuggestedWithColon": "Suggested:",
 		"Summary": "Kopsavilkums",
 		"TaglineOriginal": "Atvērta, kolektīvi ģenerēta pārtikas cenu datubāze",
 		"TaglineAlt1": "Atvērtā, kolektīvi ģenerētā cenu datubāze",
@@ -784,6 +786,7 @@
 		"InvalidBarcodeLength": "Nederīgs svītrkoda garums",
 		"ProductBrandMissing": "Trūkst produkta zīmola",
 		"ProductCategoriesMissing": "Trūkst produktu kategoriju",
+		"ProductNameFromPrice": "Name taken from a contributed price: this product is not in Open Food Facts yet",
 		"ProductQuantityGram": "{0} g",
 		"ProductQuantityKilogram": "{0} kg",
 		"ProductQuantityLitre": "{0} L",
@@ -860,8 +863,6 @@
 		"PriceReadyToBeAdded": "Cena ir gatava pievienošanai",
 		"ReceiptItems": "Kvīts preces",
 		"ReceiptItemsCheck": "Kvīts vienumi, pārbaude un labošana",
-		"UploadOnlyNewPrices": "Augšupielādēt tikai jaunas cenas ({nbPrices})",
-		"UploadOrUpdateAllValidPrices": "Augšupielādējiet vai atjauniniet visas derīgās cenas ({nbPrices})",
 		"WaitForExtraction": "Automātiska preču izvilkšana no čeka, lūdzu, uzgaidiet..."
 	},
 	"ReceiptCrop": {

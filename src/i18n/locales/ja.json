@@ -510,7 +510,9 @@
 		"Start": "開始",
 		"Stats": "統計",
 		"Status": "状態",
-		"SuggestedBarcode": "推奨バーコード:",
+		"SuggestedBarcodeWithColon": "Suggested barcode:",
+		"SuggestedLocationsWithColon": "Suggested locations:",
+		"SuggestedWithColon": "Suggested:",
 		"Summary": "サマリー",
 		"TaglineOriginal": "食品価格のオープンクラウドソースデータベース",
 		"TaglineAlt1": "オープンクラウドソーシング価格データベース",
@@ -784,6 +786,7 @@
 		"InvalidBarcodeLength": "バーコードの長さが無効です",
 		"ProductBrandMissing": "製品ブランドがありません",
 		"ProductCategoriesMissing": "製品カテゴリがありません",
+		"ProductNameFromPrice": "Name taken from a contributed price: this product is not in Open Food Facts yet",
 		"ProductQuantityGram": "{0} グラム",
 		"ProductQuantityKilogram": "{0}kg",
 		"ProductQuantityLitre": "{0} / L",
@@ -860,8 +863,6 @@
 		"PriceReadyToBeAdded": "価格を追加する準備ができました",
 		"ReceiptItems": "領収書項目",
 		"ReceiptItemsCheck": "領収書の項目、確認と修正",
-		"UploadOnlyNewPrices": "新しい価格のみをアップロードする（{nbPrices}）",
-		"UploadOrUpdateAllValidPrices": "有効な価格をすべてアップロードまたは更新します（{nbPrices}）",
 		"WaitForExtraction": "領収書から項目を自動的に抽出しています。お待ちください..."
 	},
 	"ReceiptCrop": {

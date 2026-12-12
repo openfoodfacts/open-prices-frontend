@@ -510,7 +510,9 @@
 		"Start": "بدء",
 		"Stats": "الإحصائيات",
 		"Status": "الحالة",
-		"SuggestedBarcode": "الرمز الشريطي المقترح:",
+		"SuggestedBarcodeWithColon": "Suggested barcode:",
+		"SuggestedLocationsWithColon": "Suggested locations:",
+		"SuggestedWithColon": "Suggested:",
 		"Summary": "الملخص",
 		"TaglineOriginal": "قاعدة بيانات مفتوحة المصدر لأسعار المواد الغذائية، يتم جمعها من مصادر متعددة.",
 		"TaglineAlt1": "قاعدة بيانات الأسعار المفتوحة التي يتم جمعها من مصادر متعددة",
@@ -784,6 +786,7 @@
 		"InvalidBarcodeLength": "طول الباركود غير صالح",
 		"ProductBrandMissing": "العلامة التجارية للمنتج غير متوفرة",
 		"ProductCategoriesMissing": "فئات المنتجات مفقودة",
+		"ProductNameFromPrice": "Name taken from a contributed price: this product is not in Open Food Facts yet",
 		"ProductQuantityGram": "{0} g",
 		"ProductQuantityKilogram": "{0} كجم",
 		"ProductQuantityLitre": "{0} L",
@@ -860,8 +863,6 @@
 		"PriceReadyToBeAdded": "السعر جاهز للإضافة",
 		"ReceiptItems": "عناصر الإيصال",
 		"ReceiptItemsCheck": "عناصر الإيصال، التحقق منها وتصحيحها",
-		"UploadOnlyNewPrices": "قم بتحميل الأسعار الجديدة فقط ({nbPrices})",
-		"UploadOrUpdateAllValidPrices": "قم بتحميل أو تحديث جميع الأسعار الصالحة ({nbPrices})",
 		"WaitForExtraction": "جارٍ استخراج العناصر من الإيصال تلقائياً، يرجى الانتظار..."
 	},
 	"ReceiptCrop": {
