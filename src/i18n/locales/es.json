@@ -863,8 +863,6 @@
 		"PriceReadyToBeAdded": "Precio listo para ser añadido",
 		"ReceiptItems": "Artículos de recibo",
 		"ReceiptItemsCheck": "Artículos de recepción, verificación y corrección",
-		"UploadOnlyNewPrices": "Subir sólo precios nuevos ({nbPrices})",
-		"UploadOrUpdateAllValidPrices": "Subir o actualizar todos los precios válidos ({nbPrices})",
 		"WaitForExtraction": "Extrayendo automáticamente los artículos del recibo, por favor espere..."
 	},
 	"ReceiptCrop": {
