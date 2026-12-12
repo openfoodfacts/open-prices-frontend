@@ -863,8 +863,6 @@
 		"PriceReadyToBeAdded": "السعر جاهز للإضافة",
 		"ReceiptItems": "عناصر الإيصال",
 		"ReceiptItemsCheck": "عناصر الإيصال، التحقق منها وتصحيحها",
-		"UploadOnlyNewPrices": "قم بتحميل الأسعار الجديدة فقط ({nbPrices})",
-		"UploadOrUpdateAllValidPrices": "قم بتحميل أو تحديث جميع الأسعار الصالحة ({nbPrices})",
 		"WaitForExtraction": "جارٍ استخراج العناصر من الإيصال تلقائياً، يرجى الانتظار..."
 	},
 	"ReceiptCrop": {
