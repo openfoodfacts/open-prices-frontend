@@ -437,6 +437,7 @@
 		"PriceCount": "{count} الأسعار | {count} السعر | {count} الأسعار",
 		"PriceAddedCount": "تمت إضافة الأسعار {count} | تمت إضافة السعر {count} | تمت إضافة الأسعار {count}",
 		"PriceAddProgress": "تمت إضافة الأسعار {numberOfPricesAdded} / {totalNumberOfPrices}",
+		"PriceNotAddedCount": "{count} prices could not be added | {count} price could not be added | {count} prices could not be added",
 		"PriceToValidateCount": "{count} أسعار للتحقق | {count} سعر للتحقق | {count} أسعار للتحقق",
 		"PriceCreated": "تم إنشاء السعر!",
 		"PriceMissing": "السعر مفقود",
@@ -619,7 +620,8 @@
 			"PriceTagOther": "سعر العلامة التجارية مميز كآخر",
 			"NewPriceTag": "سعر جديد"
 		},
-		"OpenWithTheAssistant": "ابدأ بالمساعد"
+		"OpenWithTheAssistant": "ابدأ بالمساعد",
+		"ProofNotPriceTag": "This proof is not a price tag."
 	},
 	"Community": {
 		"JoinUs": "انضم إلينا!",
@@ -861,6 +863,8 @@
 		"PriceAlreadyCreated": "تم تحديد السعر مسبقاً",
 		"PriceAlreadyCreatedForItem": "تم تحديد سعر المنتج مسبقاً",
 		"PriceReadyToBeAdded": "السعر جاهز للإضافة",
+		"ProofNotOwned": "This receipt belongs to another user: only its owner can add prices.",
+		"ProofNotReceipt": "This proof is not a receipt.",
 		"ReceiptItems": "عناصر الإيصال",
 		"ReceiptItemsCheck": "عناصر الإيصال، التحقق منها وتصحيحها",
 		"WaitForExtraction": "جارٍ استخراج العناصر من الإيصال تلقائياً، يرجى الانتظار..."
