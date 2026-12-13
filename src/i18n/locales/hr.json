@@ -437,6 +437,7 @@
 		"PriceCount": "{count} prices | {count} price | {count} prices",
 		"PriceAddedCount": "{count} cijene dodane | {count} cijena dodana | {count} cijene dodane",
 		"PriceAddProgress": "{numberOfPricesAdded} / {totalNumberOfPrices} dodane cijene",
+		"PriceNotAddedCount": "{count} prices could not be added | {count} price could not be added | {count} prices could not be added",
 		"PriceToValidateCount": "{count} cijene za provjeru | {count} cijena za provjeru | {count} cijene za provjeru",
 		"PriceCreated": "Price created!",
 		"PriceMissing": "Cijena nedostaje",
@@ -619,7 +620,8 @@
 			"PriceTagOther": "Cijena označena kao ostalo",
 			"NewPriceTag": "Nova cijena"
 		},
-		"OpenWithTheAssistant": "Otvori s pomoćnikom"
+		"OpenWithTheAssistant": "Otvori s pomoćnikom",
+		"ProofNotPriceTag": "This proof is not a price tag."
 	},
 	"Community": {
 		"JoinUs": "Pridružite nam se!",
@@ -861,6 +863,8 @@
 		"PriceAlreadyCreated": "Cijena je već stvorena",
 		"PriceAlreadyCreatedForItem": "Cijena je već kreirana za artikl",
 		"PriceReadyToBeAdded": "Cijena spremna za dodavanje",
+		"ProofNotOwned": "This receipt belongs to another user: only its owner can add prices.",
+		"ProofNotReceipt": "This proof is not a receipt.",
 		"ReceiptItems": "Stavke računa",
 		"ReceiptItemsCheck": "Prijemke, provjerite i popravite",
 		"WaitForExtraction": "Automatsko izdvajanje stavki s računa, molimo pričekajte..."
