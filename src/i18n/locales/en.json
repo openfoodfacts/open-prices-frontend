@@ -620,7 +620,7 @@
 			"NewPriceTag": "New price tag"
 		},
 		"OpenWithTheAssistant": "Open with the assistant",
-		"ProofNotPriceTag": "This proof is not a price tag: the Price Tag Assistant only works with price tags."
+		"ProofNotPriceTag": "This proof is not a price tag."
 	},
 	"Community": {
 		"JoinUs": "Join us!",
