@@ -437,6 +437,7 @@
 		"PriceCount": "{count} ціни | {count} ціна | {count} ціни",
 		"PriceAddedCount": "{count} додано ціни | {count} ціна додана | {count} ціни додано",
 		"PriceAddProgress": "Додано ціни {numberOfPricesAdded} / {totalNumberOfPrices}",
+		"PriceNotAddedCount": "{count} prices could not be added | {count} price could not be added | {count} prices could not be added",
 		"PriceToValidateCount": "{count} ціни для перевірки | {count} ціна для перевірки | {count} ціни для перевірки",
 		"PriceCreated": "Ціна створена!",
 		"PriceMissing": "Ціна відсутня",
@@ -619,7 +620,8 @@
 			"PriceTagOther": "Цінник позначено як інше",
 			"NewPriceTag": "Новий тег ціни"
 		},
-		"OpenWithTheAssistant": "Відкрити за допомогою помічника"
+		"OpenWithTheAssistant": "Відкрити за допомогою помічника",
+		"ProofNotPriceTag": "This proof is not a price tag."
 	},
 	"Community": {
 		"JoinUs": "Приєднайся до нас!",
@@ -861,6 +863,8 @@
 		"PriceAlreadyCreated": "Ціна вже створена",
 		"PriceAlreadyCreatedForItem": "Ціна вже створена для товару",
 		"PriceReadyToBeAdded": "Ціна готова до додавання",
+		"ProofNotOwned": "This receipt belongs to another user: only its owner can add prices.",
+		"ProofNotReceipt": "This proof is not a receipt.",
 		"ReceiptItems": "Товари з чека",
 		"ReceiptItemsCheck": "Отримані товари, перевірка та виправлення",
 		"WaitForExtraction": "Автоматичне вилучення елементів з чека, зачекайте..."
