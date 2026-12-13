@@ -619,7 +619,8 @@
 			"PriceTagOther": "Price tag marked as other",
 			"NewPriceTag": "New price tag"
 		},
-		"OpenWithTheAssistant": "Open with the assistant"
+		"OpenWithTheAssistant": "Open with the assistant",
+		"ProofNotPriceTag": "This proof is not a price tag: the Price Tag Assistant only works with price tags."
 	},
 	"Community": {
 		"JoinUs": "Join us!",
