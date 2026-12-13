@@ -437,6 +437,7 @@
 		"PriceCount": "{count} prices | {count} price | {count} prices",
 		"PriceAddedCount": "{count} prices added | {count} price added | {count} prices added",
 		"PriceAddProgress": "{numberOfPricesAdded} / {totalNumberOfPrices} prices added",
+		"PriceNotAddedCount": "{count} prices could not be added | {count} price could not be added | {count} prices could not be added",
 		"PriceToValidateCount": "{count} prices to validate | {count} price to validate | {count} prices to validate",
 		"PriceCreated": "Price created!",
 		"PriceMissing": "Hind puudub",
@@ -510,7 +511,9 @@
 		"Start": "Start",
 		"Stats": "Stats",
 		"Status": "Status",
-		"SuggestedBarcode": "Soovituslik vöötkood:",
+		"SuggestedBarcodeWithColon": "Suggested barcode:",
+		"SuggestedLocationsWithColon": "Suggested locations:",
+		"SuggestedWithColon": "Suggested:",
 		"Summary": "Ülevaade",
 		"TaglineOriginal": "An open crowdsourced database of food prices",
 		"TaglineAlt1": "The open crowdsourced database of prices",
@@ -617,7 +620,8 @@
 			"PriceTagOther": "Hinnasilt märgitud muuks",
 			"NewPriceTag": "New price tag"
 		},
-		"OpenWithTheAssistant": "Open with the assistant"
+		"OpenWithTheAssistant": "Open with the assistant",
+		"ProofNotPriceTag": "This proof is not a price tag."
 	},
 	"Community": {
 		"JoinUs": "Liitu meiega!",
@@ -784,6 +788,7 @@
 		"InvalidBarcodeLength": "Invalid barcode length",
 		"ProductBrandMissing": "Product brand missing",
 		"ProductCategoriesMissing": "Product categories missing",
+		"ProductNameFromPrice": "Name taken from a contributed price: this product is not in Open Food Facts yet",
 		"ProductQuantityGram": "{0} g",
 		"ProductQuantityKilogram": "{0} kg",
 		"ProductQuantityLitre": "{0} L",
@@ -858,10 +863,10 @@
 		"PriceAlreadyCreated": "Price already created",
 		"PriceAlreadyCreatedForItem": "Price already created for item",
 		"PriceReadyToBeAdded": "Price ready to be added",
+		"ProofNotOwned": "This receipt belongs to another user: only its owner can add prices.",
+		"ProofNotReceipt": "This proof is not a receipt.",
 		"ReceiptItems": "Kviitungiüksused",
 		"ReceiptItemsCheck": "Receipt items, check and fix",
-		"UploadOnlyNewPrices": "Upload only new prices ({nbPrices})",
-		"UploadOrUpdateAllValidPrices": "Upload or update all valid prices ({nbPrices})",
 		"WaitForExtraction": "Automatically extracting items from the receipt, please wait..."
 	},
 	"ReceiptCrop": {

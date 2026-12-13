@@ -437,6 +437,7 @@
 		"PriceCount": "{count} prix | {count} prix | {count} prix",
 		"PriceAddedCount": "{count} prix ajoutés | {count} prix ajouté | {count} prix ajoutés",
 		"PriceAddProgress": "{numberOfPricesAdded} / {totalNumberOfPrices} prix ajoutés",
+		"PriceNotAddedCount": "{count} prices could not be added | {count} price could not be added | {count} prices could not be added",
 		"PriceToValidateCount": "{count} prix à valider | {count} prix à valider | {count} prix à valider",
 		"PriceCreated": "Prix créé !",
 		"PriceMissing": "Prix manquant",
@@ -510,7 +511,9 @@
 		"Start": "Commencer",
 		"Stats": "Statistiques",
 		"Status": "État ",
-		"SuggestedBarcode": "Code-barres suggéré :",
+		"SuggestedBarcodeWithColon": "Suggested barcode:",
+		"SuggestedLocationsWithColon": "Suggested locations:",
+		"SuggestedWithColon": "Suggested:",
 		"Summary": "Résumé",
 		"TaglineOriginal": "La base de données ouverte et collaborative de prix alimentaires",
 		"TaglineAlt1": "La base de données ouverte et collaborative de prix",
@@ -617,7 +620,8 @@
 			"PriceTagOther": "Étiquette de prix marquée comme autre",
 			"NewPriceTag": "Nouvelle étiquette de prix"
 		},
-		"OpenWithTheAssistant": "Ouvrir avec l'assistant"
+		"OpenWithTheAssistant": "Ouvrir avec l'assistant",
+		"ProofNotPriceTag": "This proof is not a price tag."
 	},
 	"Community": {
 		"JoinUs": "Rejoignez-nous !",
@@ -784,6 +788,7 @@
 		"InvalidBarcodeLength": "Longueur du code barre incorrecte",
 		"ProductBrandMissing": "Marque du produit manquante",
 		"ProductCategoriesMissing": "Catégories du produit manquantes",
+		"ProductNameFromPrice": "Name taken from a contributed price: this product is not in Open Food Facts yet",
 		"ProductQuantityGram": "{0} g",
 		"ProductQuantityKilogram": "{0} kg",
 		"ProductQuantityLitre": "{0} L",
@@ -858,10 +863,10 @@
 		"PriceAlreadyCreated": "Prix déjà créé",
 		"PriceAlreadyCreatedForItem": "Prix déjà créé pour l'article",
 		"PriceReadyToBeAdded": "Prix prêt à être ajouté",
+		"ProofNotOwned": "This receipt belongs to another user: only its owner can add prices.",
+		"ProofNotReceipt": "This proof is not a receipt.",
 		"ReceiptItems": "Articles ticket de caisse",
 		"ReceiptItemsCheck": "Éléments de réception, vérifier et corriger",
-		"UploadOnlyNewPrices": "Téléverser uniquement les nouveaux prix ({nbPrices})",
-		"UploadOrUpdateAllValidPrices": "Téléverser ou mettre à jour tous les prix valides ({nbPrices})",
 		"WaitForExtraction": "Extraction automatique des éléments du ticket de caisse, veuillez patienter..."
 	},
 	"ReceiptCrop": {

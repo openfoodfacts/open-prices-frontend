@@ -510,7 +510,9 @@
 		"Start": "Pradėti",
 		"Stats": "Statistika",
 		"Status": "Būsena",
-		"SuggestedBarcode": "Siūlomas brūkšninis kodas:",
+		"SuggestedBarcodeWithColon": "Suggested barcode:",
+		"SuggestedLocationsWithColon": "Suggested locations:",
+		"SuggestedWithColon": "Suggested:",
 		"Summary": "Suvestinė",
 		"TaglineOriginal": "Atviroji sutelktinių išteklių gautų maisto produktų kainų duomenų bazė",
 		"TaglineAlt1": "Atviroji sutelktinių išteklių gautų kainų duomenų bazė",
@@ -784,6 +786,7 @@
 		"InvalidBarcodeLength": "Neteisingas brūkšninio kodo ilgis",
 		"ProductBrandMissing": "Trûksta produkto prekių ženklo",
 		"ProductCategoriesMissing": "Trūksta produktų kategorijų",
+		"ProductNameFromPrice": "Name taken from a contributed price: this product is not in Open Food Facts yet",
 		"ProductQuantityGram": "{0} g",
 		"ProductQuantityKilogram": "{0} kg",
 		"ProductQuantityLitre": "{0} L",
@@ -860,8 +863,6 @@
 		"PriceReadyToBeAdded": "Price ready to be added",
 		"ReceiptItems": "Kvito elementai",
 		"ReceiptItemsCheck": "Receipt items, check and fix",
-		"UploadOnlyNewPrices": "Upload only new prices ({nbPrices})",
-		"UploadOrUpdateAllValidPrices": "Upload or update all valid prices ({nbPrices})",
 		"WaitForExtraction": "Automatically extracting items from the receipt, please wait..."
 	},
 	"ReceiptCrop": {

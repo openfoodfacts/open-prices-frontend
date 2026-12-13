@@ -510,7 +510,9 @@
 		"Start": "Başla",
 		"Stats": "İstatistikler",
 		"Status": "Durum",
-		"SuggestedBarcode": "Önerilen barkod:",
+		"SuggestedBarcodeWithColon": "Suggested barcode:",
+		"SuggestedLocationsWithColon": "Suggested locations:",
+		"SuggestedWithColon": "Suggested:",
 		"Summary": "Özet",
 		"TaglineOriginal": "Gıda fiyatlarına ilişkin açık kaynaklı bir kitlesel veritabanı",
 		"TaglineAlt1": "Fiyatların açık kitle kaynaklı veritabanı",
@@ -784,6 +786,7 @@
 		"InvalidBarcodeLength": "Geçersiz barkod uzunluğu",
 		"ProductBrandMissing": "Ürün markası eksik",
 		"ProductCategoriesMissing": "Ürün kategorileri eksik",
+		"ProductNameFromPrice": "Name taken from a contributed price: this product is not in Open Food Facts yet",
 		"ProductQuantityGram": "{0} gr",
 		"ProductQuantityKilogram": "{0} kg",
 		"ProductQuantityLitre": "{0} L",
@@ -860,8 +863,6 @@
 		"PriceReadyToBeAdded": "Fiyat eklenmeye hazır",
 		"ReceiptItems": "Makbuz kalemleri",
 		"ReceiptItemsCheck": "Makbuz öğelerini kontrol edin ve düzeltin",
-		"UploadOnlyNewPrices": "Yalnızca yeni fiyatları yükleyin ({nbPrices})",
-		"UploadOrUpdateAllValidPrices": "Tüm geçerli fiyatları yükleyin veya güncelleyin ({nbPrices})",
 		"WaitForExtraction": "Fişten otomatik olarak ürün çıkarılıyor, lütfen bekleyin..."
 	},
 	"ReceiptCrop": {

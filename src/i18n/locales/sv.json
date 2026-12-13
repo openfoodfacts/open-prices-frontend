@@ -437,6 +437,7 @@
 		"PriceCount": "{count} priser | {count} pris | {count} priser",
 		"PriceAddedCount": "{count} tillagda priser | {count} tillagt pris | {count} tillagda priser",
 		"PriceAddProgress": "{numberOfPricesAdded} / {totalNumberOfPrices} priser har lagts till",
+		"PriceNotAddedCount": "{count} prices could not be added | {count} price could not be added | {count} prices could not be added",
 		"PriceToValidateCount": "{count} priser att validera | {count} pris att validera | {count} priser att validera",
 		"PriceCreated": "Pris skapat!",
 		"PriceMissing": "Pris saknas",
@@ -510,7 +511,9 @@
 		"Start": "Start",
 		"Stats": "Statistik",
 		"Status": "Status",
-		"SuggestedBarcode": "Föreslagen streckkod:",
+		"SuggestedBarcodeWithColon": "Suggested barcode:",
+		"SuggestedLocationsWithColon": "Suggested locations:",
+		"SuggestedWithColon": "Suggested:",
 		"Summary": "Sammanfattning",
 		"TaglineOriginal": "En öppen databas med livsmedelspriser som byggts upp gemensamt",
 		"TaglineAlt1": "Den öppna prisdatabasen som byggts upp gemensamt",
@@ -617,7 +620,8 @@
 			"PriceTagOther": "Prislapp markerad som annat",
 			"NewPriceTag": "Ny prislapp"
 		},
-		"OpenWithTheAssistant": "Öppna med assistenten"
+		"OpenWithTheAssistant": "Öppna med assistenten",
+		"ProofNotPriceTag": "This proof is not a price tag."
 	},
 	"Community": {
 		"JoinUs": "Var med!",
@@ -784,6 +788,7 @@
 		"InvalidBarcodeLength": "Ogiltig streckkodslängd",
 		"ProductBrandMissing": "Varumärke saknas för produkten",
 		"ProductCategoriesMissing": "Produktkategorier saknas",
+		"ProductNameFromPrice": "Name taken from a contributed price: this product is not in Open Food Facts yet",
 		"ProductQuantityGram": "{0} g",
 		"ProductQuantityKilogram": "{0} kg",
 		"ProductQuantityLitre": "{0} L",
@@ -858,10 +863,10 @@
 		"PriceAlreadyCreated": "Priset har redan skapats",
 		"PriceAlreadyCreatedForItem": "Det har redan skapats ett pris för produkten",
 		"PriceReadyToBeAdded": "Priset är klart att läggas till",
+		"ProofNotOwned": "This receipt belongs to another user: only its owner can add prices.",
+		"ProofNotReceipt": "This proof is not a receipt.",
 		"ReceiptItems": "Kvittoposter",
 		"ReceiptItemsCheck": "Kvittoposter – kontrollera och korrigera",
-		"UploadOnlyNewPrices": "Ladda upp endast nya priser ({nbPrices})",
-		"UploadOrUpdateAllValidPrices": "Ladda upp eller uppdatera alla giltiga priser ({nbPrices})",
 		"WaitForExtraction": "Kvittoposterna extraheras automatiskt. Vänta ..."
 	},
 	"ReceiptCrop": {

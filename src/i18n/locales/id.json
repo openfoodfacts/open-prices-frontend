@@ -437,6 +437,7 @@
 		"PriceCount": "{count} harga | {count} harga | {count} harga",
 		"PriceAddedCount": "{count} harga ditambahkan | {count} harga ditambahkan | {count} harga ditambahkan",
 		"PriceAddProgress": "{numberOfPricesAdded} / {totalNumberOfPrices} harga ditambahkan",
+		"PriceNotAddedCount": "{count} prices could not be added | {count} price could not be added | {count} prices could not be added",
 		"PriceToValidateCount": "{count} harga untuk divalidasi | {count} harga untuk divalidasi | {count} harga untuk divalidasi",
 		"PriceCreated": "Harga dibuat!",
 		"PriceMissing": "Harga hilang",
@@ -510,7 +511,9 @@
 		"Start": "Mulai",
 		"Stats": "Statistik",
 		"Status": "Status",
-		"SuggestedBarcode": "Kode batang yang disarankan:",
+		"SuggestedBarcodeWithColon": "Suggested barcode:",
+		"SuggestedLocationsWithColon": "Suggested locations:",
+		"SuggestedWithColon": "Suggested:",
 		"Summary": "Ringkasan",
 		"TaglineOriginal": "Basis data harga makanan yang terbuka dan bersumber dari banyak orang",
 		"TaglineAlt1": "Basis data harga yang terbuka dan bersumber dari banyak orang",
@@ -617,7 +620,8 @@
 			"PriceTagOther": "Label harga ditandai sebagai lainnya",
 			"NewPriceTag": "Label harga baru"
 		},
-		"OpenWithTheAssistant": "Buka dengan Asisten"
+		"OpenWithTheAssistant": "Buka dengan Asisten",
+		"ProofNotPriceTag": "This proof is not a price tag."
 	},
 	"Community": {
 		"JoinUs": "Bergabunglah bersama kami!",
@@ -784,6 +788,7 @@
 		"InvalidBarcodeLength": "Panjang kode batang tidak valid",
 		"ProductBrandMissing": "Merek produk tidak ada",
 		"ProductCategoriesMissing": "Kategori produk tidak ada",
+		"ProductNameFromPrice": "Name taken from a contributed price: this product is not in Open Food Facts yet",
 		"ProductQuantityGram": "{0} g",
 		"ProductQuantityKilogram": "{0} kg",
 		"ProductQuantityLitre": "{0} L",
@@ -858,10 +863,10 @@
 		"PriceAlreadyCreated": "Price already created",
 		"PriceAlreadyCreatedForItem": "Harga sudah ditetapkan untuk item tersebut",
 		"PriceReadyToBeAdded": "Harga siap ditambahkan",
+		"ProofNotOwned": "This receipt belongs to another user: only its owner can add prices.",
+		"ProofNotReceipt": "This proof is not a receipt.",
 		"ReceiptItems": "Barang tanda terima",
 		"ReceiptItemsCheck": "Item-item pada bukti pembayaran, periksa dan perbaiki",
-		"UploadOnlyNewPrices": "Unggah hanya harga baru ({nbPrices})",
-		"UploadOrUpdateAllValidPrices": "Unggah atau perbarui semua harga yang valid ({nbPrices})",
 		"WaitForExtraction": "Mengekstrak item secara otomatis dari struk, mohon tunggu..."
 	},
 	"ReceiptCrop": {

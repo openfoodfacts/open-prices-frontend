@@ -437,6 +437,7 @@
 		"PriceCount": "{count} מחירים | מחיר | {count} מחירים",
 		"PriceAddedCount": "נוספו {count} מחירים | נוסף מחיר | נוספו {count} מחירים",
 		"PriceAddProgress": "{numberOfPricesAdded} / {totalNumberOfPrices} מחירים נוספו",
+		"PriceNotAddedCount": "{count} prices could not be added | {count} price could not be added | {count} prices could not be added",
 		"PriceToValidateCount": "{count} מחירים לאימות | מחיר לאימות | {count} מחירים לאימות",
 		"PriceCreated": "המחיר נוצר!",
 		"PriceMissing": "מחיר חסר",
@@ -510,7 +511,9 @@
 		"Start": "התחלה",
 		"Stats": "סטטיסטיקה",
 		"Status": "מצב",
-		"SuggestedBarcode": "ברקוד מומלץ:",
+		"SuggestedBarcodeWithColon": "Suggested barcode:",
+		"SuggestedLocationsWithColon": "Suggested locations:",
+		"SuggestedWithColon": "Suggested:",
 		"Summary": "תקציר",
 		"TaglineOriginal": "מסד נתונים פתוח למחירי מוצרי מזון במיקור המונים",
 		"TaglineAlt1": "מסד הנתונים הפתוח למחירים במיקור המונים",
@@ -617,7 +620,8 @@
 			"PriceTagOther": "תג מחיר מסומן כאחר",
 			"NewPriceTag": "תגית מחיר חדשה"
 		},
-		"OpenWithTheAssistant": "פתיחה עם המסייע"
+		"OpenWithTheAssistant": "פתיחה עם המסייע",
+		"ProofNotPriceTag": "This proof is not a price tag."
 	},
 	"Community": {
 		"JoinUs": "מזמינים אותך להצטרף אלינו!",
@@ -784,6 +788,7 @@
 		"InvalidBarcodeLength": "אורך ברקוד שגוי",
 		"ProductBrandMissing": "מותג המוצר חסר",
 		"ProductCategoriesMissing": "חסרות קטגוריות מוצר",
+		"ProductNameFromPrice": "Name taken from a contributed price: this product is not in Open Food Facts yet",
 		"ProductQuantityGram": "{0} גרם",
 		"ProductQuantityKilogram": "{0} ק״ג",
 		"ProductQuantityLitre": "{0} ליטר",
@@ -858,10 +863,10 @@
 		"PriceAlreadyCreated": "Price already created",
 		"PriceAlreadyCreatedForItem": "כבר נוצר מחיר לפריט",
 		"PriceReadyToBeAdded": "המחיר מוכן להוספה",
+		"ProofNotOwned": "This receipt belongs to another user: only its owner can add prices.",
+		"ProofNotReceipt": "This proof is not a receipt.",
 		"ReceiptItems": "פריטי קבלה",
 		"ReceiptItemsCheck": "פריטים בקבלה, בדיקה ותיקון",
-		"UploadOnlyNewPrices": "להעלות מחירים חדשים בלבד ({nbPrices})",
-		"UploadOrUpdateAllValidPrices": "להעלות או לעדכן את כל המחירים התקפים ({nbPrices})",
 		"WaitForExtraction": "הפריטים מחולצים אוטומטית מהקבלה, נא להמתין…"
 	},
 	"ReceiptCrop": {

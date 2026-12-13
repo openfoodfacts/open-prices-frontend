@@ -510,7 +510,9 @@
 		"Start": "開始",
 		"Stats": "統計數據",
 		"Status": "狀態",
-		"SuggestedBarcode": "建議條碼：",
+		"SuggestedBarcodeWithColon": "Suggested barcode:",
+		"SuggestedLocationsWithColon": "Suggested locations:",
+		"SuggestedWithColon": "Suggested:",
 		"Summary": "總覽",
 		"TaglineOriginal": "開放的群眾外包食品價格資料庫",
 		"TaglineAlt1": "開放的群眾外包價格資料庫",
@@ -784,6 +786,7 @@
 		"InvalidBarcodeLength": "Invalid barcode length",
 		"ProductBrandMissing": "缺少產品品牌",
 		"ProductCategoriesMissing": "缺少產品類別",
+		"ProductNameFromPrice": "Name taken from a contributed price: this product is not in Open Food Facts yet",
 		"ProductQuantityGram": "{0} 公克",
 		"ProductQuantityKilogram": "{0} 公斤",
 		"ProductQuantityLitre": "{0} 公升",
@@ -860,8 +863,6 @@
 		"PriceReadyToBeAdded": "Price ready to be added",
 		"ReceiptItems": "收據項目",
 		"ReceiptItemsCheck": "Receipt items, check and fix",
-		"UploadOnlyNewPrices": "Upload only new prices ({nbPrices})",
-		"UploadOrUpdateAllValidPrices": "Upload or update all valid prices ({nbPrices})",
 		"WaitForExtraction": "Automatically extracting items from the receipt, please wait..."
 	},
 	"ReceiptCrop": {

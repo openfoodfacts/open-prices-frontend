@@ -437,6 +437,7 @@
 		"PriceCount": "{count} 価格 | {count} 価格 | {count} 価格",
 		"PriceAddedCount": "{count} 価格を追加しました | {count} 価格を追加しました | {count} 価格を追加しました",
 		"PriceAddProgress": "{numberOfPricesAdded} / {totalNumberOfPrices} 件の価格が追加されました",
+		"PriceNotAddedCount": "{count} prices could not be added | {count} price could not be added | {count} prices could not be added",
 		"PriceToValidateCount": "{count} 検証する価格 | {count} 検証する価格 | {count} 検証する価格",
 		"PriceCreated": "価格を作成しました！",
 		"PriceMissing": "価格がありません",
@@ -510,7 +511,9 @@
 		"Start": "開始",
 		"Stats": "統計",
 		"Status": "状態",
-		"SuggestedBarcode": "推奨バーコード:",
+		"SuggestedBarcodeWithColon": "Suggested barcode:",
+		"SuggestedLocationsWithColon": "Suggested locations:",
+		"SuggestedWithColon": "Suggested:",
 		"Summary": "サマリー",
 		"TaglineOriginal": "食品価格のオープンクラウドソースデータベース",
 		"TaglineAlt1": "オープンクラウドソーシング価格データベース",
@@ -617,7 +620,8 @@
 			"PriceTagOther": "その他と表示されている値札",
 			"NewPriceTag": "新しい値札"
 		},
-		"OpenWithTheAssistant": "アシスタントで開く"
+		"OpenWithTheAssistant": "アシスタントで開く",
+		"ProofNotPriceTag": "This proof is not a price tag."
 	},
 	"Community": {
 		"JoinUs": "参加しませんか！",
@@ -784,6 +788,7 @@
 		"InvalidBarcodeLength": "バーコードの長さが無効です",
 		"ProductBrandMissing": "製品ブランドがありません",
 		"ProductCategoriesMissing": "製品カテゴリがありません",
+		"ProductNameFromPrice": "Name taken from a contributed price: this product is not in Open Food Facts yet",
 		"ProductQuantityGram": "{0} グラム",
 		"ProductQuantityKilogram": "{0}kg",
 		"ProductQuantityLitre": "{0} / L",
@@ -858,10 +863,10 @@
 		"PriceAlreadyCreated": "価格はすでに作成されています",
 		"PriceAlreadyCreatedForItem": "商品の価格はすでに作成されています",
 		"PriceReadyToBeAdded": "価格を追加する準備ができました",
+		"ProofNotOwned": "This receipt belongs to another user: only its owner can add prices.",
+		"ProofNotReceipt": "This proof is not a receipt.",
 		"ReceiptItems": "領収書項目",
 		"ReceiptItemsCheck": "領収書の項目、確認と修正",
-		"UploadOnlyNewPrices": "新しい価格のみをアップロードする（{nbPrices}）",
-		"UploadOrUpdateAllValidPrices": "有効な価格をすべてアップロードまたは更新します（{nbPrices}）",
 		"WaitForExtraction": "領収書から項目を自動的に抽出しています。お待ちください..."
 	},
 	"ReceiptCrop": {

@@ -180,7 +180,7 @@
 	"Common": {
 		"About": "Informazioni",
 		"Action": "Azione",
-		"Actions": "Actions",
+		"Actions": "Azioni",
 		"AddComment": "Add a comment",
 		"AddPrice": "Aggiungi un prezzo",
 		"AddPrices": "Add prices",
@@ -510,7 +510,9 @@
 		"Start": "Avvia",
 		"Stats": "Statistiche",
 		"Status": "Stato",
-		"SuggestedBarcode": "Codice a barre suggerito:",
+		"SuggestedBarcodeWithColon": "Suggested barcode:",
+		"SuggestedLocationsWithColon": "Suggested locations:",
+		"SuggestedWithColon": "Suggested:",
 		"Summary": "Sommario",
 		"TaglineOriginal": "Un database aperto in crowdsourcing dei prezzi",
 		"TaglineAlt1": "Il database aperto in crowdsourcing dei prezzi",
@@ -784,6 +786,7 @@
 		"InvalidBarcodeLength": "Invalid barcode length",
 		"ProductBrandMissing": "Marca del prodotto mancante",
 		"ProductCategoriesMissing": "Categorie del prodotto mancanti",
+		"ProductNameFromPrice": "Name taken from a contributed price: this product is not in Open Food Facts yet",
 		"ProductQuantityGram": "{0} g",
 		"ProductQuantityKilogram": "{0} kg",
 		"ProductQuantityLitre": "{0} L",
@@ -860,8 +863,6 @@
 		"PriceReadyToBeAdded": "Price ready to be added",
 		"ReceiptItems": "Articoli di ricevuta",
 		"ReceiptItemsCheck": "Receipt items, check and fix",
-		"UploadOnlyNewPrices": "Upload only new prices ({nbPrices})",
-		"UploadOrUpdateAllValidPrices": "Upload or update all valid prices ({nbPrices})",
 		"WaitForExtraction": "Automatically extracting items from the receipt, please wait..."
 	},
 	"ReceiptCrop": {

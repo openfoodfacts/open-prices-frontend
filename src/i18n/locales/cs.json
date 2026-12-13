@@ -437,6 +437,7 @@
 		"PriceCount": "{count} prices | {count} price | {count} prices",
 		"PriceAddedCount": "{count} prices added | {count} price added | {count} prices added",
 		"PriceAddProgress": "{numberOfPricesAdded} / {totalNumberOfPrices} prices added",
+		"PriceNotAddedCount": "{count} prices could not be added | {count} price could not be added | {count} prices could not be added",
 		"PriceToValidateCount": "{count} prices to validate | {count} price to validate | {count} prices to validate",
 		"PriceCreated": "Cena vytvořena!",
 		"PriceMissing": "Chybí cena",
@@ -510,7 +511,9 @@
 		"Start": "Start",
 		"Stats": "Statistiky",
 		"Status": "Stav",
-		"SuggestedBarcode": "Doporučený čárový kód:",
+		"SuggestedBarcodeWithColon": "Suggested barcode:",
+		"SuggestedLocationsWithColon": "Suggested locations:",
+		"SuggestedWithColon": "Suggested:",
 		"Summary": "Přehled",
 		"TaglineOriginal": "Otevřená crowdsourcovaná databáze cen potravin",
 		"TaglineAlt1": "Otevřená crowdsourcovaná databáze cen",
@@ -617,7 +620,8 @@
 			"PriceTagOther": "Cenovka označená jako jiné",
 			"NewPriceTag": "Nová cenovka"
 		},
-		"OpenWithTheAssistant": "Otevřete s asistentem"
+		"OpenWithTheAssistant": "Otevřete s asistentem",
+		"ProofNotPriceTag": "This proof is not a price tag."
 	},
 	"Community": {
 		"JoinUs": "Připojte se k nám!",
@@ -784,6 +788,7 @@
 		"InvalidBarcodeLength": "Neplatná délka čárového kódu",
 		"ProductBrandMissing": "Chybí značka produktu",
 		"ProductCategoriesMissing": "Chybí kategorie produktu",
+		"ProductNameFromPrice": "Name taken from a contributed price: this product is not in Open Food Facts yet",
 		"ProductQuantityGram": "{0} g",
 		"ProductQuantityKilogram": "{0} kg",
 		"ProductQuantityLitre": "{0} l",
@@ -858,10 +863,10 @@
 		"PriceAlreadyCreated": "Cena již byla vytvořena",
 		"PriceAlreadyCreatedForItem": "Cena pro položku již byla vytvořena",
 		"PriceReadyToBeAdded": "Cena připravena k přidání",
+		"ProofNotOwned": "This receipt belongs to another user: only its owner can add prices.",
+		"ProofNotReceipt": "This proof is not a receipt.",
 		"ReceiptItems": "Položky účtenky",
 		"ReceiptItemsCheck": "Položky účtenky, zkontrolujte a opravte",
-		"UploadOnlyNewPrices": "Nahrát pouze nové ceny ({nbPrices})",
-		"UploadOrUpdateAllValidPrices": "Nahrajte nebo aktualizujte všechny platné ceny ({nbPrices})",
 		"WaitForExtraction": "Automatické extrahování položek z účtenky, čekejte prosím..."
 	},
 	"ReceiptCrop": {
