@@ -9,10 +9,12 @@
               getRelativeDateTimeFormatted(history.history_date)
             }})</span
           >
-          <span> - </span>
-          <router-link :to="getUserDetailUrl(history.history_user_id)">{{
-            history.history_user_id
-          }}</router-link>
+          <span v-if="history.history_user_id">
+            <span> - </span>
+            <router-link :to="getUserDetailUrl(history.history_user_id)">{{
+              history.history_user_id
+            }}</router-link>
+          </span>
           <span v-if="history.history_change_reason">
             <span> - </span>
             <span>{{ history.history_change_reason }}</span>
