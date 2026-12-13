@@ -798,36 +798,11 @@ export default {
       }
       openPricesApi
         .updateOffProduct(this.productForm.product_code, inputData)
-        .then(() => {
-          if (this.drawnImageSrc) {
-            const drawnImageBase64 = this.drawnImageSrc.split(";base64,")[1];
-            inputData = {
-              image_data_base64: drawnImageBase64,
-              flavor: this.productForm.flavor,
-              product_language_code: this.productForm.product_language,
-            };
-            openPricesApi
-              .updateOffProductImage(this.productForm.product_code, inputData)
-              .then(() => {
-                this.loading = false;
-                this.getCreatedProduct();
-              })
-              .catch((error) => {
-                console.log(error);
-                this.loading = false;
-              });
-          } else {
-            this.loading = false;
-            this.getCreatedProduct();
-          }
-        })
-        .catch((error) => {
-          console.log(error);
         .then(
           () =>
             this.uploadProductImage().then(() => {
               this.step = 3;
-              return this.getProduct();
+              return this.getCreatedProduct();
             }),
           (error) => error_utils.alertApiError(error),
         )
