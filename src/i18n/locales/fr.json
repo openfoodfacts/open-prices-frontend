@@ -437,6 +437,7 @@
 		"PriceCount": "{count} prix | {count} prix | {count} prix",
 		"PriceAddedCount": "{count} prix ajoutés | {count} prix ajouté | {count} prix ajoutés",
 		"PriceAddProgress": "{numberOfPricesAdded} / {totalNumberOfPrices} prix ajoutés",
+		"PriceNotAddedCount": "{count} prices could not be added | {count} price could not be added | {count} prices could not be added",
 		"PriceToValidateCount": "{count} prix à valider | {count} prix à valider | {count} prix à valider",
 		"PriceCreated": "Prix créé !",
 		"PriceMissing": "Prix manquant",
@@ -619,7 +620,8 @@
 			"PriceTagOther": "Étiquette de prix marquée comme autre",
 			"NewPriceTag": "Nouvelle étiquette de prix"
 		},
-		"OpenWithTheAssistant": "Ouvrir avec l'assistant"
+		"OpenWithTheAssistant": "Ouvrir avec l'assistant",
+		"ProofNotPriceTag": "This proof is not a price tag."
 	},
 	"Community": {
 		"JoinUs": "Rejoignez-nous !",
@@ -861,6 +863,8 @@
 		"PriceAlreadyCreated": "Prix déjà créé",
 		"PriceAlreadyCreatedForItem": "Prix déjà créé pour l'article",
 		"PriceReadyToBeAdded": "Prix prêt à être ajouté",
+		"ProofNotOwned": "This receipt belongs to another user: only its owner can add prices.",
+		"ProofNotReceipt": "This proof is not a receipt.",
 		"ReceiptItems": "Articles ticket de caisse",
 		"ReceiptItemsCheck": "Éléments de réception, vérifier et corriger",
 		"WaitForExtraction": "Extraction automatique des éléments du ticket de caisse, veuillez patienter..."
