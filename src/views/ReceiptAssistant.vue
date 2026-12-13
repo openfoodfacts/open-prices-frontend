@@ -161,11 +161,28 @@
     <v-row v-else>
       <v-col cols="12">
         <v-alert
+          v-if="numberOfPricesAdded > 0"
           type="success"
           variant="outlined"
           density="compact"
           :text="$t('Common.PriceAddedCount', { count: numberOfPricesAdded })"
         />
+        <v-alert
+          v-if="numberOfPricesNotAdded > 0"
+          class="mt-4"
+          type="error"
+          variant="outlined"
+          density="compact"
+          :title="
+            $t('Common.PriceNotAddedCount', { count: numberOfPricesNotAdded })
+          "
+        >
+          <ul class="ml-4">
+            <li v-for="message in priceAddErrorMessages" :key="message">
+              {{ message }}
+            </li>
+          </ul>
+        </v-alert>
         <v-alert
           v-if="
             numberOfPricesAdded > 0 && proofObject?.location?.price_count === 0
@@ -214,6 +231,7 @@ import { useAppStore } from "../store";
 import openPricesApi from "../services/openPricesApi";
 import constants from "../constants";
 import utils from "../utils.js";
+import error_utils from "../utils/error.js";
 
 export default {
   components: {
@@ -233,6 +251,8 @@ export default {
       // stepItemList: [],  // see computed
       proofObject: null,
       numberOfPricesAdded: 0,
+      numberOfPricesNotAdded: 0,
+      priceAddErrorMessages: [],
       proofPriceExistingList: [],
       receiptItems: [],
       totalNumberOfPricesToAdd: 0,
@@ -296,7 +316,10 @@ export default {
       return this.receiptItems && this.receiptItems.length > 0;
     },
     finishedUploading() {
-      return this.totalNumberOfPricesToAdd === this.numberOfPricesAdded;
+      return (
+        this.totalNumberOfPricesToAdd ===
+        this.numberOfPricesAdded + this.numberOfPricesNotAdded
+      );
     },
     getUserDashboardUrl() {
       const dashboardTab =
@@ -393,6 +416,8 @@ export default {
       this.step = 3;
       this.totalNumberOfPricesToAdd = receiptItems.length;
       this.numberOfPricesAdded = 0;
+      this.numberOfPricesNotAdded = 0;
+      this.priceAddErrorMessages = [];
       for (let i = 0; i < receiptItems.length; i++) {
         const priceData = {
           ...receiptItems[i],
@@ -408,11 +433,25 @@ export default {
             receiptItems[i].product_name ||
             receiptItems[i]?.predicted_data?.product_name,
         };
-        openPricesApi.createPrice(priceData, this.$route.path).then((price) => {
-          this.numberOfPricesAdded += 1;
-          this.updateOrAddReceiptItem(receiptItems[i].id, price.id);
-        });
+        openPricesApi
+          .createPrice(priceData, this.$route.path)
+          .then((price) => {
+            this.numberOfPricesAdded += 1;
+            this.updateOrAddReceiptItem(receiptItems[i].id, price.id);
+          })
+          .catch((error) => {
+            this.onPriceAddError(error);
+          });
       }
+    },
+    onPriceAddError(error) {
+      // count the failed price, and keep each distinct error message
+      this.numberOfPricesNotAdded += 1;
+      const message = error_utils.getApiErrorMessage(error);
+      if (!this.priceAddErrorMessages.includes(message)) {
+        this.priceAddErrorMessages.push(message);
+      }
+      console.log(error);
     },
     reloadPage() {
       window.location = window.location.pathname;
