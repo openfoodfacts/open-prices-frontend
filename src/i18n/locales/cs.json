@@ -437,6 +437,7 @@
 		"PriceCount": "{count} prices | {count} price | {count} prices",
 		"PriceAddedCount": "{count} prices added | {count} price added | {count} prices added",
 		"PriceAddProgress": "{numberOfPricesAdded} / {totalNumberOfPrices} prices added",
+		"PriceNotAddedCount": "{count} prices could not be added | {count} price could not be added | {count} prices could not be added",
 		"PriceToValidateCount": "{count} prices to validate | {count} price to validate | {count} prices to validate",
 		"PriceCreated": "Cena vytvořena!",
 		"PriceMissing": "Chybí cena",
@@ -619,7 +620,8 @@
 			"PriceTagOther": "Cenovka označená jako jiné",
 			"NewPriceTag": "Nová cenovka"
 		},
-		"OpenWithTheAssistant": "Otevřete s asistentem"
+		"OpenWithTheAssistant": "Otevřete s asistentem",
+		"ProofNotPriceTag": "This proof is not a price tag."
 	},
 	"Community": {
 		"JoinUs": "Připojte se k nám!",
@@ -861,6 +863,8 @@
 		"PriceAlreadyCreated": "Cena již byla vytvořena",
 		"PriceAlreadyCreatedForItem": "Cena pro položku již byla vytvořena",
 		"PriceReadyToBeAdded": "Cena připravena k přidání",
+		"ProofNotOwned": "This receipt belongs to another user: only its owner can add prices.",
+		"ProofNotReceipt": "This proof is not a receipt.",
 		"ReceiptItems": "Položky účtenky",
 		"ReceiptItemsCheck": "Položky účtenky, zkontrolujte a opravte",
 		"WaitForExtraction": "Automatické extrahování položek z účtenky, čekejte prosím..."
