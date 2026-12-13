@@ -75,10 +75,18 @@
         />
         <v-card
           v-if="proofObject.type === PROOF_TYPE_RECEIPT"
+          class="mb-4"
           :title="$t('Router.ReceiptAssistant.Title')"
           prepend-icon="mdi-draw"
           append-icon="mdi-arrow-right"
           :to="'/experiments/receipt-assistant?proof_ids=' + proofObject.id"
+        />
+        <v-card
+          v-if="proofIdsFromQueryParam && proofIdsFromQueryParam.length > 1"
+          :title="$t('Common.NextProof')"
+          prepend-icon="mdi-image"
+          append-icon="mdi-arrow-right"
+          @click="nextProof"
         />
       </v-col>
     </v-row>
