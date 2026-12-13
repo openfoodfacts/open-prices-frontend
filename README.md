@@ -6,7 +6,7 @@ Works with an Open Prices server, see https://github.com/openfoodfacts/open-pric
 
 ## Project documentation
 
-see https://github.com/openfoodfacts/open-prices#project-documentation
+see https://openfoodfacts.github.io/open-prices
 
 ### Looking for the Open Prices API?
 
@@ -40,5 +40,5 @@ see https://github.com/openfoodfacts/open-prices#project-documentation
 See [CONTRIBUTING.md](https://github.com/openfoodfacts/open-prices-frontend/blob/main/CONTRIBUTING.md)
 
 <details><summary><h2>Weekly meetings</h2></summary>
-* see https://github.com/openfoodfacts/open-prices#weekly-meetings
+* see https://openfoodfacts.github.io/open-prices/community/weekly-meetings/
 </details>
