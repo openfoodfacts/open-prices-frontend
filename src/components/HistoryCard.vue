@@ -17,9 +17,6 @@
             <span> - </span>
             <span>{{ history.history_change_reason }}</span>
           </span>
-          <router-link :to="getUserDetailUrl">{{
-            history.history_user_id
-          }}</router-link>
           <ul v-if="history.changes" class="ml-4">
             <li v-for="change in history.changes" :key="change.field">
               <span>{{ change.field }}: </span>
@@ -38,7 +35,7 @@
           >
           <span> - </span>
           <router-link :to="getUserDetailUrl">{{ object.owner }}</router-link>
-          <span> ({{ object.source }})</span>
+          <span v-if="object.source"> ({{ object.source }})</span>
           <span v-if="object.owner_comment">
             <span> - </span>
             <span>{{ object.owner_comment }}</span>
