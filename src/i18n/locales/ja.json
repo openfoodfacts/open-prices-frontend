@@ -437,6 +437,7 @@
 		"PriceCount": "{count} 価格 | {count} 価格 | {count} 価格",
 		"PriceAddedCount": "{count} 価格を追加しました | {count} 価格を追加しました | {count} 価格を追加しました",
 		"PriceAddProgress": "{numberOfPricesAdded} / {totalNumberOfPrices} 件の価格が追加されました",
+		"PriceNotAddedCount": "{count} prices could not be added | {count} price could not be added | {count} prices could not be added",
 		"PriceToValidateCount": "{count} 検証する価格 | {count} 検証する価格 | {count} 検証する価格",
 		"PriceCreated": "価格を作成しました！",
 		"PriceMissing": "価格がありません",
@@ -619,7 +620,8 @@
 			"PriceTagOther": "その他と表示されている値札",
 			"NewPriceTag": "新しい値札"
 		},
-		"OpenWithTheAssistant": "アシスタントで開く"
+		"OpenWithTheAssistant": "アシスタントで開く",
+		"ProofNotPriceTag": "This proof is not a price tag."
 	},
 	"Community": {
 		"JoinUs": "参加しませんか！",
@@ -861,6 +863,8 @@
 		"PriceAlreadyCreated": "価格はすでに作成されています",
 		"PriceAlreadyCreatedForItem": "商品の価格はすでに作成されています",
 		"PriceReadyToBeAdded": "価格を追加する準備ができました",
+		"ProofNotOwned": "This receipt belongs to another user: only its owner can add prices.",
+		"ProofNotReceipt": "This proof is not a receipt.",
 		"ReceiptItems": "領収書項目",
 		"ReceiptItemsCheck": "領収書の項目、確認と修正",
 		"WaitForExtraction": "領収書から項目を自動的に抽出しています。お待ちください..."
