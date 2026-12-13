@@ -764,10 +764,8 @@ export default {
         // Send new price tags to server and load them after ml processing
         this.processLabelsLoading = true;
         this.labelProcessingErrorMessage = false;
-        const expectedNumberOfPriceTagsWithPredictions =
-          this.priceTags.length + newLabelsAddedWithCanvas.length;
         let newPriceTagIds = [];
-        newLabelsAddedWithCanvas.forEach((label) => {
+        const createPriceTagPromises = newLabelsAddedWithCanvas.map((label) =>
           openPricesApi
             .createPriceTag({
               bounding_box: label.boundingBox,
@@ -775,31 +773,22 @@ export default {
             })
             .then((priceTag) => {
               newPriceTagIds.push(priceTag.id);
-            });
-        });
-        this.loadPriceTagsWithPredictions(
-          expectedNumberOfPriceTagsWithPredictions,
-          true,
-          (priceTags) => {
-            this.processLabelsLoading = false;
-            if (!priceTags.length) {
-              this.labelProcessingErrorMessage = true;
-            } else {
-              // Only keep price tags that were selected by the user
-              // Note: should we also update ignored price tags to a status of error ?
-              this.priceTags = priceTags.filter(
-                (priceTag) =>
-                  this.extractedLabels.find(
-                    (label) => label.id === priceTag.id,
-                  ) || newPriceTagIds.includes(priceTag.id),
-              );
-              this.priceTags.forEach((priceTag) => {
-                this.handlePriceTag(priceTag);
-              });
-            }
-            this.step = 3;
-          },
+            }),
         );
+        // wait for all the creations, and only expect the created price tags
+        Promise.allSettled(createPriceTagPromises).then((results) => {
+          const failedResult = results.find(
+            (result) => result.status === "rejected",
+          );
+          if (failedResult) {
+            // a single alert, even if several price tags failed
+            error_utils.alertApiError(failedResult.reason);
+          }
+          this.loadPriceTagsAfterCreation(
+            this.priceTags.length + newPriceTagIds.length,
+            newPriceTagIds,
+          );
+        });
       } else {
         // No new labels were drawn, we already have all the price tags data loaded
 
@@ -813,6 +802,34 @@ export default {
         });
         this.step = 3;
       }
+    },
+    loadPriceTagsAfterCreation(
+      expectedNumberOfPriceTagsWithPredictions,
+      newPriceTagIds,
+    ) {
+      this.loadPriceTagsWithPredictions(
+        expectedNumberOfPriceTagsWithPredictions,
+        true,
+        (priceTags) => {
+          this.processLabelsLoading = false;
+          if (!priceTags.length) {
+            this.labelProcessingErrorMessage = true;
+          } else {
+            // Only keep price tags that were selected by the user
+            // Note: should we also update ignored price tags to a status of error ?
+            this.priceTags = priceTags.filter(
+              (priceTag) =>
+                this.extractedLabels.find(
+                  (label) => label.id === priceTag.id,
+                ) || newPriceTagIds.includes(priceTag.id),
+            );
+            this.priceTags.forEach((priceTag) => {
+              this.handlePriceTag(priceTag);
+            });
+          }
+          this.step = 3;
+        },
+      );
     },
     handlePriceTag(priceTag) {
       let productPriceForm = proof_utils.handlePriceTag(priceTag);
@@ -832,21 +849,23 @@ export default {
     updatePriceTagStatus(status, productPriceForm) {
       // Called when the user deletes a price during the cleanup step
       this.lastUpdatedPriceTagId = productPriceForm.id;
-      this.productPriceForms[
-        this.productPriceForms.indexOf(productPriceForm)
-      ].status = status;
-      this.updatePriceTag(productPriceForm.id, status);
+      const form =
+        this.productPriceForms[
+          this.productPriceForms.indexOf(productPriceForm)
+        ];
+      const previousStatus = form.status;
+      form.status = status;
+      this.updatePriceTag(productPriceForm.id, status).catch((error) => {
+        // the status was not saved: restore it, and tell the user
+        form.status = previousStatus;
+        error_utils.alertApiError(error);
+      });
     },
     updatePriceTag(priceTagId, status, priceId) {
-      return openPricesApi
-        .updatePriceTag(priceTagId, { status: status, price_id: priceId })
-        .then((response) => {
-          // if response.status == 204
-          return response;
-        })
-        .catch((error) => {
-          console.log(error);
-        });
+      return openPricesApi.updatePriceTag(priceTagId, {
+        status: status,
+        price_id: priceId,
+      });
     },
     addPrices() {
       // Last step, create prices and match them to the corresponding price tags
