@@ -22,6 +22,7 @@ Taking the screenshots:
 - Manually: run the app on `main` (before) and on your branch (after), and take the same screenshot in both.
 - Or automate it, e.g. with a throwaway Cypress spec (not committed) that mocks the API with `cy.intercept`,
   then run it on both branches and save the element with `cy.get(...).screenshot("before")` / `("after")`.
+  Run it with `--config trashAssetsBeforeRuns=false`, otherwise the second run deletes the first screenshot.
 
 Adding them to the description:
 - On github.com: drag & drop each image into its table cell when editing the description.
