@@ -379,12 +379,28 @@
           }}</strong>
         </v-progress-linear>
         <v-alert
-          v-if="finishedUploading"
+          v-if="finishedUploading && numberOfPricesAdded > 0"
           type="success"
           variant="outlined"
           density="compact"
           :text="$t('Common.PriceAddedCount', { count: numberOfPricesAdded })"
         />
+        <v-alert
+          v-if="finishedUploading && numberOfPricesNotAdded > 0"
+          class="mt-4"
+          type="error"
+          variant="outlined"
+          density="compact"
+          :title="
+            $t('Common.PriceNotAddedCount', { count: numberOfPricesNotAdded })
+          "
+        >
+          <ul class="ml-4">
+            <li v-for="message in priceAddErrorMessages" :key="message">
+              {{ message }}
+            </li>
+          </ul>
+        </v-alert>
       </v-col>
     </v-row>
     <v-row v-if="finishedUploading">
@@ -468,6 +484,7 @@ import { defineAsyncComponent } from "vue";
 import constants from "../constants.js";
 import openPricesApi, { OpenPricesApiError } from "../services/openPricesApi";
 import { useAppStore } from "../store.js";
+import error_utils from "../utils/error.js";
 import geo_utils from "../utils/geo.js";
 import proof_utils from "../utils/proof.js";
 import utils from "../utils.js";
@@ -510,6 +527,8 @@ export default {
       processLabelsLoading: false,
       loading: false,
       numberOfPricesAdded: 0,
+      numberOfPricesNotAdded: 0,
+      priceAddErrorMessages: [],
       labelProcessingErrorMessage: false,
       nextProofSuggestions: [],
       lastUpdatedPriceTagId: null,
@@ -584,7 +603,8 @@ export default {
     finishedUploading() {
       return (
         this.productPriceFormsWithoutPriceIdAndWithProductOrCategoryAndNoError
-          .length === this.numberOfPricesAdded
+          .length ===
+        this.numberOfPricesAdded + this.numberOfPricesNotAdded
       );
     },
     allDone() {
@@ -832,6 +852,8 @@ export default {
       // Last step, create prices and match them to the corresponding price tags
       this.loading = true;
       this.numberOfPricesAdded = 0;
+      this.numberOfPricesNotAdded = 0;
+      this.priceAddErrorMessages = [];
       this.step = 4;
 
       for (
@@ -865,13 +887,21 @@ export default {
               // already handled (by another user)
               this.numberOfPricesAdded += 1;
             } else {
-              // TODO: error handling
-              console.log(error);
+              this.onPriceAddError(error);
             }
           });
       }
       this.loading = false;
       this.getNextProofSuggestions();
+    },
+    onPriceAddError(error) {
+      // count the failed price, and keep each distinct error message
+      this.numberOfPricesNotAdded += 1;
+      const message = error_utils.getApiErrorMessage(error);
+      if (!this.priceAddErrorMessages.includes(message)) {
+        this.priceAddErrorMessages.push(message);
+      }
+      console.log(error);
     },
     reloadPage() {
       window.location = window.location.pathname;
