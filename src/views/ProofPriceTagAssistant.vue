@@ -47,7 +47,50 @@
   </template>
 
   <template v-if="step === 2">
-    <v-row>
+    <v-row v-if="proofNotAllowedMessage">
+      <v-col cols="12">
+        <v-alert
+          class="mb-2"
+          type="warning"
+          variant="outlined"
+          density="compact"
+          :text="proofNotAllowedMessage"
+        />
+      </v-col>
+      <v-col cols="12" lg="4">
+        <ProofCard
+          mode="Uploaded"
+          :proof="proofObject"
+          :hideActionMenuButton="true"
+          :readonly="true"
+        />
+      </v-col>
+      <v-col cols="12" lg="4">
+        <v-card
+          class="mb-4"
+          :title="$t('Common.GoToProof')"
+          prepend-icon="mdi-image"
+          append-icon="mdi-arrow-right"
+          :to="'/proofs/' + proofObject.id"
+        />
+        <v-card
+          v-if="proofObject.type === PROOF_TYPE_RECEIPT"
+          class="mb-4"
+          :title="$t('Router.ReceiptAssistant.Title')"
+          prepend-icon="mdi-draw"
+          append-icon="mdi-arrow-right"
+          :to="'/experiments/receipt-assistant?proof_ids=' + proofObject.id"
+        />
+        <v-card
+          v-if="proofIdsFromQueryParam && proofIdsFromQueryParam.length > 1"
+          :title="$t('Common.NextProof')"
+          prepend-icon="mdi-image"
+          append-icon="mdi-arrow-right"
+          @click="nextProof"
+        />
+      </v-col>
+    </v-row>
+    <v-row v-else>
       <v-col cols="12">
         <v-alert
           v-if="
@@ -471,10 +514,19 @@ export default {
       nextProofSuggestions: [],
       lastUpdatedPriceTagId: null,
       proofPriceExistingList: [],
+      PROOF_TYPE_RECEIPT: constants.PROOF_TYPE_RECEIPT,
     };
   },
   computed: {
     ...mapStores(useAppStore),
+    proofNotAllowedMessage() {
+      // the proof can be loaded from the proof_ids query param
+      if (!this.proofObject) return null;
+      if (this.proofObject.type !== constants.PROOF_TYPE_PRICE_TAG) {
+        return this.$t("ContributionAssistant.ProofNotPriceTag");
+      }
+      return null;
+    },
     stepItemList() {
       return [
         {
@@ -621,29 +673,24 @@ export default {
       this.extractedLabels = [];
       this.productPriceForms = [];
       this.boundingBoxesFromServer = [];
+      // stop here if the proof can't be used (see proofNotAllowedMessage)
+      if (this.proofNotAllowedMessage) return;
       // proof image
       this.imageSrc = proof_utils.getImageFullUrl(proof.file_path);
-
-      if (proof.type === constants.PROOF_TYPE_RECEIPT) {
-        // No need to check for price tags on receipts
-        this.priceTags = [];
-        this.boundingBoxesFromServer = [];
-      } else {
-        this.proofWithBoundingBoxesLoading = true;
-        // Try to load any automatically detected price tags on proof upload
-        this.loadPriceTagsWithPredictions(1, false, (priceTags) => {
-          this.priceTags = priceTags;
-          this.boundingBoxesFromServer = this.priceTags.map((priceTag) => {
-            return {
-              boundingBox: priceTag.bounding_box,
-              id: priceTag.id,
-              status: priceTag.status,
-              created_by: priceTag.created_by,
-            };
-          });
-          this.proofWithBoundingBoxesLoading = false;
+      this.proofWithBoundingBoxesLoading = true;
+      // Try to load any automatically detected price tags on proof upload
+      this.loadPriceTagsWithPredictions(1, false, (priceTags) => {
+        this.priceTags = priceTags;
+        this.boundingBoxesFromServer = this.priceTags.map((priceTag) => {
+          return {
+            boundingBox: priceTag.bounding_box,
+            id: priceTag.id,
+            status: priceTag.status,
+            created_by: priceTag.created_by,
+          };
         });
-      }
+        this.proofWithBoundingBoxesLoading = false;
+      });
       this.getExistingProofPrices(this.proofObject.id);
     },
     loadPriceTagsWithPredictions(
