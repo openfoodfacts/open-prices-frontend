@@ -39,7 +39,44 @@
   </template>
 
   <template v-if="step === 2">
-    <v-row>
+    <v-row v-if="proofNotAllowedMessage">
+      <v-col cols="12">
+        <v-alert
+          class="mb-2"
+          type="warning"
+          variant="outlined"
+          density="compact"
+          :text="proofNotAllowedMessage"
+        />
+      </v-col>
+      <v-col cols="12" lg="4">
+        <ProofCard
+          mode="Uploaded"
+          :proof="proofObject"
+          :hideActionMenuButton="true"
+          :readonly="true"
+        />
+      </v-col>
+      <v-col cols="12" lg="4">
+        <v-card
+          class="mb-4"
+          :title="$t('Common.GoToProof')"
+          prepend-icon="mdi-image"
+          append-icon="mdi-arrow-right"
+          :to="'/proofs/' + proofObject.id"
+        />
+        <v-card
+          v-if="proofObject.type === PROOF_TYPE_PRICE_TAG"
+          :title="$t('Router.ProofPriceTagAssistant.Title')"
+          prepend-icon="mdi-draw"
+          append-icon="mdi-arrow-right"
+          :to="
+            '/experiments/proof-price-tag-assistant?proof_ids=' + proofObject.id
+          "
+        />
+      </v-col>
+    </v-row>
+    <v-row v-else>
       <v-col v-if="loadingPredictions" cols="12">
         <v-alert
           class="mb-2"
@@ -200,6 +237,7 @@ export default {
       receiptItems: [],
       totalNumberOfPricesToAdd: 0,
       loadingPredictions: false,
+      PROOF_TYPE_PRICE_TAG: constants.PROOF_TYPE_PRICE_TAG,
     };
   },
   computed: {
@@ -243,6 +281,17 @@ export default {
     validNewReceiptItems() {
       return this.validReceiptItems.filter((item) => !item.price_id);
     },
+    proofNotAllowedMessage() {
+      // the proof can be loaded from the proof_ids query param
+      if (!this.proofObject) return null;
+      if (this.proofObject.type !== constants.PROOF_TYPE_RECEIPT) {
+        return this.$t("ReceiptAssistant.ProofNotReceipt");
+      }
+      if (this.proofObject.owner !== this.appStore.user.username) {
+        return this.$t("ReceiptAssistant.ProofNotOwned");
+      }
+      return null;
+    },
     proofHasReceiptPredictionItems() {
       return this.receiptItems && this.receiptItems.length > 0;
     },
@@ -281,6 +330,8 @@ export default {
       this.step = 2;
       // store the proof
       this.proofObject = proof;
+      // stop here if the proof can't be used (see proofNotAllowedMessage)
+      if (this.proofNotAllowedMessage) return;
       // load the receipt items
       this.loadingPredictions = true;
       this.loadProofWithReceiptItems((receiptItems) => {
