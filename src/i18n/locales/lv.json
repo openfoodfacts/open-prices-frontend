@@ -437,6 +437,7 @@
 		"PriceCount": "{count} cenas | {count} cena | {count} cenas",
 		"PriceAddedCount": "{count} pievienotās cenas | {count} pievienotā cena | {count} pievienotās cenas",
 		"PriceAddProgress": "{numberOfPricesAdded} / {totalNumberOfPrices} pievienotas cenas",
+		"PriceNotAddedCount": "{count} prices could not be added | {count} price could not be added | {count} prices could not be added",
 		"PriceToValidateCount": "{count} validējamās cenas | {count} validējamā cena | {count} validējamās cenas",
 		"PriceCreated": "Cena izveidota!",
 		"PriceMissing": "Trūkst cenas",
@@ -619,7 +620,8 @@
 			"PriceTagOther": "Cena atzīmēta kā cita",
 			"NewPriceTag": "Jauna cenu zīme"
 		},
-		"OpenWithTheAssistant": "Atvērt ar palīgu"
+		"OpenWithTheAssistant": "Atvērt ar palīgu",
+		"ProofNotPriceTag": "This proof is not a price tag."
 	},
 	"Community": {
 		"JoinUs": "Pievienojies mums!",
@@ -861,6 +863,8 @@
 		"PriceAlreadyCreated": "Cena jau izveidota",
 		"PriceAlreadyCreatedForItem": "Cena precei jau ir izveidota",
 		"PriceReadyToBeAdded": "Cena ir gatava pievienošanai",
+		"ProofNotOwned": "This receipt belongs to another user: only its owner can add prices.",
+		"ProofNotReceipt": "This proof is not a receipt.",
 		"ReceiptItems": "Kvīts preces",
 		"ReceiptItemsCheck": "Kvīts vienumi, pārbaude un labošana",
 		"WaitForExtraction": "Automātiska preču izvilkšana no čeka, lūdzu, uzgaidiet..."
