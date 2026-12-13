@@ -861,8 +861,8 @@
 		"PriceAlreadyCreated": "Price already created",
 		"PriceAlreadyCreatedForItem": "Price already created for item",
 		"PriceReadyToBeAdded": "Price ready to be added",
-		"ProofNotOwned": "This receipt belongs to another user: only its owner can add prices with the Receipt Assistant.",
-		"ProofNotReceipt": "This proof is not a receipt: the Receipt Assistant only works with receipts.",
+		"ProofNotOwned": "This receipt belongs to another user: only its owner can add prices.",
+		"ProofNotReceipt": "This proof is not a receipt.",
 		"ReceiptItems": "Receipt items",
 		"ReceiptItemsCheck": "Receipt items, check and fix",
 		"WaitForExtraction": "Automatically extracting items from the receipt, please wait..."
