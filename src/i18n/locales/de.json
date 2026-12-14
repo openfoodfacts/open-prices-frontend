@@ -437,6 +437,7 @@
 		"PriceCount": "{count} Preise | {count} Preis | {count} Preise",
 		"PriceAddedCount": "{count} Preise hinzugefügt | {count} Preis hinzugefügt | {count} Preise hinzugefügt",
 		"PriceAddProgress": "{numberOfPricesAdded} / {totalNumberOfPrices} Preise hinzugefügt",
+		"PriceNotAddedCount": "{count} prices could not be added | {count} price could not be added | {count} prices could not be added",
 		"PriceToValidateCount": "{count} zu bestätigende Preise | {count} zu bestätigender Preis | {count} zu bestätigende Preise",
 		"PriceCreated": "Preis erstellt!",
 		"PriceMissing": "Preis fehlt",
@@ -619,7 +620,8 @@
 			"PriceTagOther": "Preisschild als „Sonstiges“ gekennzeichnet",
 			"NewPriceTag": "Neues Preisschild"
 		},
-		"OpenWithTheAssistant": "Mit Assistent öffnen"
+		"OpenWithTheAssistant": "Mit Assistent öffnen",
+		"ProofNotPriceTag": "This proof is not a price tag."
 	},
 	"Community": {
 		"JoinUs": "Machen Sie mit!",
@@ -861,6 +863,8 @@
 		"PriceAlreadyCreated": "Preis bereits erstellt",
 		"PriceAlreadyCreatedForItem": "Preis bereits für Artikel erstellt",
 		"PriceReadyToBeAdded": "Preis kann hinzugefügt werden",
+		"ProofNotOwned": "This receipt belongs to another user: only its owner can add prices.",
+		"ProofNotReceipt": "This proof is not a receipt.",
 		"ReceiptItems": "Belegpositionen",
 		"ReceiptItemsCheck": "Belegpositionen prüfen und korrigieren",
 		"WaitForExtraction": "Artikel werden automatisch aus dem Kassenzettel extrahiert, bitte warten ..."
