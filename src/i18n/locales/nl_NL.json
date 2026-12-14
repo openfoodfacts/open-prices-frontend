@@ -437,6 +437,7 @@
 		"PriceCount": "{count} prijzen | {count} prijs | {count} prijzen",
 		"PriceAddedCount": "{count} prijzen toegevoegd | {count} prijs toegevoegd | {count} prijzen toegevoegd",
 		"PriceAddProgress": "{numberOfPricesAdded} / {totalNumberOfPrices} prijzen toegevoegd",
+		"PriceNotAddedCount": "{count} prices could not be added | {count} price could not be added | {count} prices could not be added",
 		"PriceToValidateCount": "{count} te valideren prijzen | {count} te valideren prijs | {count} te valideren prijzen",
 		"PriceCreated": "Prijs aangemaakt!",
 		"PriceMissing": "Prijs ontbreekt",
@@ -619,7 +620,8 @@
 			"PriceTagOther": "Prijskaartje gemarkeerd als anders",
 			"NewPriceTag": "Nieuw prijskaartje"
 		},
-		"OpenWithTheAssistant": "Openen met de assistent"
+		"OpenWithTheAssistant": "Openen met de assistent",
+		"ProofNotPriceTag": "This proof is not a price tag."
 	},
 	"Community": {
 		"JoinUs": "Doe mee!",
@@ -861,6 +863,8 @@
 		"PriceAlreadyCreated": "Prijs al aangemaakt",
 		"PriceAlreadyCreatedForItem": "Prijs is al aangemaakt voor artikel",
 		"PriceReadyToBeAdded": "Prijs klaar om toegevoegd te worden",
+		"ProofNotOwned": "This receipt belongs to another user: only its owner can add prices.",
+		"ProofNotReceipt": "This proof is not a receipt.",
 		"ReceiptItems": "Ontvangstbewijzen",
 		"ReceiptItemsCheck": "Ontvangstbewijzen, controleren en in orde maken",
 		"WaitForExtraction": "Artikelen automatisch extraheren uit het betaalbewijs, even geduld..."
