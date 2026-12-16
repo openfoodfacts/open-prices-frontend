@@ -209,6 +209,7 @@
               "
               height="100%"
               :productPriceForm="productPriceForm"
+              :loading="productPriceForm.loading"
               :hideProductBarcodeScannerTab="true"
               :hideProofDetails="true"
               :hideUploadAction="true"
@@ -243,6 +244,7 @@
               "
               height="100%"
               :productPriceForm="productPriceForm"
+              :loading="productPriceForm.loading"
               :hideProductBarcodeScannerTab="true"
               :hideProofDetails="true"
               :hideUploadAction="true"
@@ -274,6 +276,7 @@
               "
               height="100%"
               :productPriceForm="productPriceForm"
+              :loading="productPriceForm.loading"
               :hideProductBarcodeScannerTab="true"
               :hideProofDetails="true"
               :hideUploadAction="true"
@@ -300,6 +303,7 @@
             <ContributionAssistantPriceFormCard
               height="100%"
               :productPriceForm="productPriceForm"
+              :loading="productPriceForm.loading"
               :hideProductBarcodeScannerTab="true"
               :hideProofDetails="true"
               :hideActions="true"
@@ -332,6 +336,7 @@
               color="primary"
               :block="!$vuetify.display.smAndUp"
               :loading="loading"
+              :disabled="priceTagStatusUpdateInProgress"
               @click="addPrices"
             >
               {{
@@ -600,6 +605,11 @@ export default {
           .length || this.step === 4
       );
     },
+    priceTagStatusUpdateInProgress() {
+      return this.productPriceForms.some(
+        (productPriceForm) => productPriceForm.loading,
+      );
+    },
     finishedUploading() {
       return (
         this.productPriceFormsWithoutPriceIdAndWithProductOrCategoryAndNoError
@@ -764,10 +774,8 @@ export default {
         // Send new price tags to server and load them after ml processing
         this.processLabelsLoading = true;
         this.labelProcessingErrorMessage = false;
-        const expectedNumberOfPriceTagsWithPredictions =
-          this.priceTags.length + newLabelsAddedWithCanvas.length;
         let newPriceTagIds = [];
-        newLabelsAddedWithCanvas.forEach((label) => {
+        const createPriceTagPromises = newLabelsAddedWithCanvas.map((label) =>
           openPricesApi
             .createPriceTag({
               bounding_box: label.boundingBox,
@@ -775,31 +783,22 @@ export default {
             })
             .then((priceTag) => {
               newPriceTagIds.push(priceTag.id);
-            });
-        });
-        this.loadPriceTagsWithPredictions(
-          expectedNumberOfPriceTagsWithPredictions,
-          true,
-          (priceTags) => {
-            this.processLabelsLoading = false;
-            if (!priceTags.length) {
-              this.labelProcessingErrorMessage = true;
-            } else {
-              // Only keep price tags that were selected by the user
-              // Note: should we also update ignored price tags to a status of error ?
-              this.priceTags = priceTags.filter(
-                (priceTag) =>
-                  this.extractedLabels.find(
-                    (label) => label.id === priceTag.id,
-                  ) || newPriceTagIds.includes(priceTag.id),
-              );
-              this.priceTags.forEach((priceTag) => {
-                this.handlePriceTag(priceTag);
-              });
-            }
-            this.step = 3;
-          },
+            }),
         );
+        // wait for all the creations, and only expect the created price tags
+        Promise.allSettled(createPriceTagPromises).then((results) => {
+          const failedResult = results.find(
+            (result) => result.status === "rejected",
+          );
+          if (failedResult) {
+            // a single alert, even if several price tags failed
+            error_utils.alertApiError(failedResult.reason);
+          }
+          this.loadPriceTagsAfterCreation(
+            this.priceTags.length + newPriceTagIds.length,
+            newPriceTagIds,
+          );
+        });
       } else {
         // No new labels were drawn, we already have all the price tags data loaded
 
@@ -813,6 +812,34 @@ export default {
         });
         this.step = 3;
       }
+    },
+    loadPriceTagsAfterCreation(
+      expectedNumberOfPriceTagsWithPredictions,
+      newPriceTagIds,
+    ) {
+      this.loadPriceTagsWithPredictions(
+        expectedNumberOfPriceTagsWithPredictions,
+        true,
+        (priceTags) => {
+          this.processLabelsLoading = false;
+          if (!priceTags.length) {
+            this.labelProcessingErrorMessage = true;
+          } else {
+            // Only keep price tags that were selected by the user
+            // Note: should we also update ignored price tags to a status of error ?
+            this.priceTags = priceTags.filter(
+              (priceTag) =>
+                this.extractedLabels.find(
+                  (label) => label.id === priceTag.id,
+                ) || newPriceTagIds.includes(priceTag.id),
+            );
+            this.priceTags.forEach((priceTag) => {
+              this.handlePriceTag(priceTag);
+            });
+          }
+          this.step = 3;
+        },
+      );
     },
     handlePriceTag(priceTag) {
       let productPriceForm = proof_utils.handlePriceTag(priceTag);
@@ -831,22 +858,30 @@ export default {
     },
     updatePriceTagStatus(status, productPriceForm) {
       // Called when the user deletes a price during the cleanup step
+      // The status is only changed once saved: nothing to roll back on error
       this.lastUpdatedPriceTagId = productPriceForm.id;
-      this.productPriceForms[
-        this.productPriceForms.indexOf(productPriceForm)
-      ].status = status;
-      this.updatePriceTag(productPriceForm.id, status);
-    },
-    updatePriceTag(priceTagId, status, priceId) {
-      return openPricesApi
-        .updatePriceTag(priceTagId, { status: status, price_id: priceId })
-        .then((response) => {
-          // if response.status == 204
-          return response;
+      const form =
+        this.productPriceForms[
+          this.productPriceForms.indexOf(productPriceForm)
+        ];
+      // the card actions and the upload button are disabled while loading
+      form.loading = true;
+      this.updatePriceTag(form.id, status)
+        .then(() => {
+          form.status = status;
         })
         .catch((error) => {
-          console.log(error);
+          error_utils.alertApiError(error);
+        })
+        .finally(() => {
+          form.loading = false;
         });
+    },
+    updatePriceTag(priceTagId, status, priceId) {
+      return openPricesApi.updatePriceTag(priceTagId, {
+        status: status,
+        price_id: priceId,
+      });
     },
     addPrices() {
       // Last step, create prices and match them to the corresponding price tags
