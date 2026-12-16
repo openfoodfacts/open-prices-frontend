@@ -209,6 +209,7 @@
               "
               height="100%"
               :productPriceForm="productPriceForm"
+              :loading="productPriceForm.loading"
               :hideProductBarcodeScannerTab="true"
               :hideProofDetails="true"
               :hideUploadAction="true"
@@ -243,6 +244,7 @@
               "
               height="100%"
               :productPriceForm="productPriceForm"
+              :loading="productPriceForm.loading"
               :hideProductBarcodeScannerTab="true"
               :hideProofDetails="true"
               :hideUploadAction="true"
@@ -274,6 +276,7 @@
               "
               height="100%"
               :productPriceForm="productPriceForm"
+              :loading="productPriceForm.loading"
               :hideProductBarcodeScannerTab="true"
               :hideProofDetails="true"
               :hideUploadAction="true"
@@ -300,6 +303,7 @@
             <ContributionAssistantPriceFormCard
               height="100%"
               :productPriceForm="productPriceForm"
+              :loading="productPriceForm.loading"
               :hideProductBarcodeScannerTab="true"
               :hideProofDetails="true"
               :hideActions="true"
@@ -332,7 +336,7 @@
               color="primary"
               :block="!$vuetify.display.smAndUp"
               :loading="loading"
-              :disabled="pendingStatusUpdates > 0"
+              :disabled="priceTagStatusUpdateInProgress"
               @click="addPrices"
             >
               {{
@@ -533,10 +537,6 @@ export default {
       labelProcessingErrorMessage: false,
       nextProofSuggestions: [],
       lastUpdatedPriceTagId: null,
-      // price tag status updates: requests in flight, and latest request per price tag
-      pendingStatusUpdates: 0,
-      statusUpdateCounter: 0,
-      latestStatusUpdateByPriceTagId: {},
       proofPriceExistingList: [],
       PROOF_TYPE_RECEIPT: constants.PROOF_TYPE_RECEIPT,
     };
@@ -603,6 +603,11 @@ export default {
       return (
         !this.productPriceFormsWithoutPriceIdAndWithProductOrCategoryAndNoError
           .length || this.step === 4
+      );
+    },
+    priceTagStatusUpdateInProgress() {
+      return this.productPriceForms.some(
+        (productPriceForm) => productPriceForm.loading,
       );
     },
     finishedUploading() {
@@ -859,27 +864,17 @@ export default {
         this.productPriceForms[
           this.productPriceForms.indexOf(productPriceForm)
         ];
-      // only the latest request of a price tag can change its status
-      this.statusUpdateCounter += 1;
-      const statusUpdateId = this.statusUpdateCounter;
-      this.latestStatusUpdateByPriceTagId[form.id] = statusUpdateId;
-      const isLatestStatusUpdate = () =>
-        this.latestStatusUpdateByPriceTagId[form.id] === statusUpdateId;
-      // the price upload waits for all the status updates (see the upload button)
-      this.pendingStatusUpdates += 1;
+      // the card actions and the upload button are disabled while loading
+      form.loading = true;
       this.updatePriceTag(form.id, status)
         .then(() => {
-          if (isLatestStatusUpdate()) {
-            form.status = status;
-          }
+          form.status = status;
         })
         .catch((error) => {
-          if (isLatestStatusUpdate()) {
-            error_utils.alertApiError(error);
-          }
+          error_utils.alertApiError(error);
         })
         .finally(() => {
-          this.pendingStatusUpdates -= 1;
+          form.loading = false;
         });
     },
     updatePriceTag(priceTagId, status, priceId) {
