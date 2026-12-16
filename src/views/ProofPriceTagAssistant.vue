@@ -332,6 +332,7 @@
               color="primary"
               :block="!$vuetify.display.smAndUp"
               :loading="loading"
+              :disabled="pendingStatusUpdates > 0"
               @click="addPrices"
             >
               {{
@@ -532,6 +533,10 @@ export default {
       labelProcessingErrorMessage: false,
       nextProofSuggestions: [],
       lastUpdatedPriceTagId: null,
+      // price tag status updates: requests in flight, and latest request per price tag
+      pendingStatusUpdates: 0,
+      statusUpdateCounter: 0,
+      latestStatusUpdateByPriceTagId: {},
       proofPriceExistingList: [],
       PROOF_TYPE_RECEIPT: constants.PROOF_TYPE_RECEIPT,
     };
@@ -848,18 +853,34 @@ export default {
     },
     updatePriceTagStatus(status, productPriceForm) {
       // Called when the user deletes a price during the cleanup step
+      // The status is only changed once saved: nothing to roll back on error
       this.lastUpdatedPriceTagId = productPriceForm.id;
       const form =
         this.productPriceForms[
           this.productPriceForms.indexOf(productPriceForm)
         ];
-      const previousStatus = form.status;
-      form.status = status;
-      this.updatePriceTag(productPriceForm.id, status).catch((error) => {
-        // the status was not saved: restore it, and tell the user
-        form.status = previousStatus;
-        error_utils.alertApiError(error);
-      });
+      // only the latest request of a price tag can change its status
+      this.statusUpdateCounter += 1;
+      const statusUpdateId = this.statusUpdateCounter;
+      this.latestStatusUpdateByPriceTagId[form.id] = statusUpdateId;
+      const isLatestStatusUpdate = () =>
+        this.latestStatusUpdateByPriceTagId[form.id] === statusUpdateId;
+      // the price upload waits for all the status updates (see the upload button)
+      this.pendingStatusUpdates += 1;
+      this.updatePriceTag(form.id, status)
+        .then(() => {
+          if (isLatestStatusUpdate()) {
+            form.status = status;
+          }
+        })
+        .catch((error) => {
+          if (isLatestStatusUpdate()) {
+            error_utils.alertApiError(error);
+          }
+        })
+        .finally(() => {
+          this.pendingStatusUpdates -= 1;
+        });
     },
     updatePriceTag(priceTagId, status, priceId) {
       return openPricesApi.updatePriceTag(priceTagId, {
