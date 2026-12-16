@@ -437,6 +437,7 @@
 		"PriceCount": "{count} fiyatlar | {count} fiyat | {count} fiyatlar",
 		"PriceAddedCount": "{count} fiyatlar eklendi | {count} fiyatlar eklendi | {count} fiyatlar eklendi",
 		"PriceAddProgress": "{numberOfPricesAdded} / {totalNumberOfPrices} fiyatlar eklendi",
+		"PriceNotAddedCount": "{count} prices could not be added | {count} price could not be added | {count} prices could not be added",
 		"PriceToValidateCount": "{count} doğrulanacak fiyatlar | {count} doğrulanacak fiyatlar | {count} doğrulanacak fiyatlar",
 		"PriceCreated": "Fiyat oluşturuldu!",
 		"PriceMissing": "Fiyat eksik",
@@ -619,7 +620,8 @@
 			"PriceTagOther": "Fiyat etiketi diğer olarak işaretlendi",
 			"NewPriceTag": "Yeni fiyat etiketi"
 		},
-		"OpenWithTheAssistant": "Asistanla açın"
+		"OpenWithTheAssistant": "Asistanla açın",
+		"ProofNotPriceTag": "This proof is not a price tag."
 	},
 	"Community": {
 		"JoinUs": "Bize katılın!",
@@ -861,6 +863,8 @@
 		"PriceAlreadyCreated": "Price already created",
 		"PriceAlreadyCreatedForItem": "Ürün için fiyat zaten oluşturuldu",
 		"PriceReadyToBeAdded": "Fiyat eklenmeye hazır",
+		"ProofNotOwned": "This receipt belongs to another user: only its owner can add prices.",
+		"ProofNotReceipt": "This proof is not a receipt.",
 		"ReceiptItems": "Makbuz kalemleri",
 		"ReceiptItemsCheck": "Makbuz öğelerini kontrol edin ve düzeltin",
 		"WaitForExtraction": "Fişten otomatik olarak ürün çıkarılıyor, lütfen bekleyin..."

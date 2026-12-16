@@ -437,6 +437,7 @@
 		"PriceCount": "{count} priser | {count} pris | {count} priser",
 		"PriceAddedCount": "{count} tilføjede priser | {count} pris tilføjet | {count} priser tilføjet",
 		"PriceAddProgress": "{numberOfPricesAdded} / {totalNumberOfPrices} priser tilføjet",
+		"PriceNotAddedCount": "{count} prices could not be added | {count} price could not be added | {count} prices could not be added",
 		"PriceToValidateCount": "{count} priser at validere | {count} pris at validere | {count} priser skal valideres",
 		"PriceCreated": "Pris oprettet!",
 		"PriceMissing": "Pris mangler",
@@ -619,7 +620,8 @@
 			"PriceTagOther": "Prismærke markeret som andet",
 			"NewPriceTag": "Nyt prisskilt"
 		},
-		"OpenWithTheAssistant": "Åbn med assistenten"
+		"OpenWithTheAssistant": "Åbn med assistenten",
+		"ProofNotPriceTag": "This proof is not a price tag."
 	},
 	"Community": {
 		"JoinUs": "Vær med!",
@@ -861,6 +863,8 @@
 		"PriceAlreadyCreated": "Prisen er allerede oprettet",
 		"PriceAlreadyCreatedForItem": "Prisen er allerede oprettet for varen",
 		"PriceReadyToBeAdded": "Pris klar til at blive tilføjet",
+		"ProofNotOwned": "This receipt belongs to another user: only its owner can add prices.",
+		"ProofNotReceipt": "This proof is not a receipt.",
 		"ReceiptItems": "Kvitteringsartikler",
 		"ReceiptItemsCheck": "Kvittering for varer, tjek og reparer",
 		"WaitForExtraction": "Udtrækker automatisk varer fra kvitteringen, vent venligst..."
