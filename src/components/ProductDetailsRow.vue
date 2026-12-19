@@ -10,14 +10,21 @@
         <template v-if="hasProductSource">
           <ProductBrands :productBrands="product.brands" :readonly="readonly" />
           <ProductQuantityChip
+            :product="product"
             :productQuantity="product.product_quantity"
             :productQuantityUnit="product.product_quantity_unit"
+            :readonly="readonly"
           />
           <template v-if="!hideCategoriesAndLabels">
             <ProductCategoriesChip
+              :product="product"
               :productCategories="product.categories_tags"
+              :readonly="readonly"
             />
-            <ProductLabelsChip :productLabels="product.labels_tags" />
+            <ProductLabelsChip
+              v-if="!hideLabels"
+              :productLabels="product.labels_tags"
+            />
           </template>
         </template>
         <ProductMissingChip v-else />
@@ -90,6 +97,10 @@ export default {
       default: false,
     },
     hideCategoriesAndLabels: {
+      type: Boolean,
+      default: false,
+    },
+    hideLabels: {
       type: Boolean,
       default: false,
     },
