@@ -1,6 +1,7 @@
 import { useAppStore } from "../store";
 import constants from "../constants";
 import data_utils from "../utils/data.js";
+import { parseJsonResponse } from "./jsonResponse.js";
 
 const PRICE_UPDATE_FIELDS = [
   "type",
@@ -210,12 +211,9 @@ function fetchOpenPrices(endpointWithParams, options, withToken = false) {
     credentials: "omit",
   }).then((response) => {
     if (response.ok) return response;
-    return response
-      .json()
-      .catch(() => null)
-      .then((data) => {
-        throw new OpenPricesApiError(response, data);
-      });
+    return parseJsonResponse(response).then((data) => {
+      throw new OpenPricesApiError(response, data);
+    });
   });
 }
 
@@ -274,7 +272,7 @@ export default {
     return fetchOpenPrices(endpointWithParams, {
       method: "POST",
       body: formData,
-    }).then((response) => response.json());
+    }).then(parseJsonResponse);
   },
   signInWithKeycloak(access_token) {
     let formData = new FormData();
@@ -283,14 +281,14 @@ export default {
     return fetchOpenPrices(endpointWithParams, {
       method: "POST",
       body: formData,
-    }).then((response) => response.json());
+    }).then(parseJsonResponse);
   },
   getUsers(params = {}) {
     const defaultParams = { page: 1, size: OP_DEFAULT_PAGE_SIZE }; // order_by default ?
     const endpointWithParams = `/users?${buildURLParams({ ...defaultParams, ...params })}`;
     return fetchOpenPrices(endpointWithParams, {
       method: "GET",
-    }).then((response) => response.json());
+    }).then(parseJsonResponse);
   },
 
   // can only fetch the user's own data
@@ -302,7 +300,7 @@ export default {
         method: "GET",
       },
       true,
-    ).then((response) => response.json());
+    ).then(parseJsonResponse);
   },
 
   getUserBadges(userId, params = {}) {
@@ -314,7 +312,7 @@ export default {
         method: "GET",
       },
       true,
-    ).then((response) => response.json());
+    ).then(parseJsonResponse);
   },
 
   createProof(image, inputData, source = null) {
@@ -340,7 +338,7 @@ export default {
         body: formData,
       },
       true,
-    ).then((response) => response.json());
+    ).then(parseJsonResponse);
   },
 
   createDraftProof(image, type) {
@@ -355,7 +353,7 @@ export default {
         body: formData,
       },
       true,
-    ).then((response) => response.json());
+    ).then(parseJsonResponse);
   },
 
   finalizeDraftProof(proofId, inputData = {}, source = null) {
@@ -379,7 +377,7 @@ export default {
         body: formData,
       },
       true,
-    ).then((response) => response.json());
+    ).then(parseJsonResponse);
   },
 
   anonymizeDraftProof(proofId, boundingBoxes) {
@@ -394,7 +392,7 @@ export default {
       },
       true,
     );
-    // .then((response) => response.json())
+    // .then(parseJsonResponse)
   },
 
   getDraftProofById(proofId) {
@@ -405,7 +403,7 @@ export default {
         method: "GET",
       },
       true,
-    ).then((response) => response.json());
+    ).then(parseJsonResponse);
   },
 
   getProofs(params = {}) {
@@ -417,7 +415,7 @@ export default {
         method: "GET",
       },
       true,
-    ).then((response) => response.json());
+    ).then(parseJsonResponse);
   },
 
   getProofById(proofId) {
@@ -428,7 +426,7 @@ export default {
         method: "GET",
       },
       true,
-    ).then((response) => response.json());
+    ).then(parseJsonResponse);
   },
 
   updateProof(proofId, inputData = {}) {
@@ -444,7 +442,7 @@ export default {
         body: JSON.stringify(data),
       },
       true,
-    ).then((response) => response.json());
+    ).then(parseJsonResponse);
   },
 
   deleteProof(proofId) {
@@ -456,7 +454,7 @@ export default {
       },
       true,
     );
-    // .then((response) => response.json())
+    // .then(parseJsonResponse)
   },
 
   createPrice(inputData, source = null) {
@@ -480,7 +478,7 @@ export default {
           true,
         );
       })
-      .then((response) => response.json());
+      .then(parseJsonResponse);
   },
 
   createPriceTagPrice(priceTagId, inputData, source = null) {
@@ -506,7 +504,7 @@ export default {
           true,
         );
       })
-      .then((response) => response.json());
+      .then(parseJsonResponse);
   },
 
   getPrices(params = {}) {
@@ -518,14 +516,14 @@ export default {
     const endpointWithParams = `/prices?${buildURLParams({ ...defaultParams, ...params })}`;
     return fetchOpenPrices(endpointWithParams, {
       method: "GET",
-    }).then((response) => response.json());
+    }).then(parseJsonResponse);
   },
 
   getPriceById(priceId) {
     const endpointWithParams = `/prices/${priceId}?${buildURLParams()}`;
     return fetchOpenPrices(endpointWithParams, {
       method: "GET",
-    }).then((response) => response.json());
+    }).then(parseJsonResponse);
   },
 
   updatePrice(priceId, inputData = {}) {
@@ -544,7 +542,7 @@ export default {
           true,
         ),
       )
-      .then((response) => response.json());
+      .then(parseJsonResponse);
   },
 
   deletePrice(priceId) {
@@ -556,7 +554,7 @@ export default {
       },
       true,
     );
-    // .then((response) => response.json())
+    // .then(parseJsonResponse)
   },
 
   getPriceTags(params = {}) {
@@ -564,7 +562,7 @@ export default {
     const endpointWithParams = `/price-tags?${buildURLParams({ ...defaultParams, ...params })}`;
     return fetchOpenPrices(endpointWithParams, {
       method: "GET",
-    }).then((response) => response.json());
+    }).then(parseJsonResponse);
   },
 
   updatePriceTag(priceTagId, inputData = {}) {
@@ -576,7 +574,7 @@ export default {
         body: JSON.stringify(inputData),
       },
       true,
-    ).then((response) => response.json());
+    ).then(parseJsonResponse);
   },
 
   createPriceTag(inputData) {
@@ -588,7 +586,7 @@ export default {
         body: JSON.stringify(inputData),
       },
       true,
-    ).then((response) => response.json());
+    ).then(parseJsonResponse);
   },
 
   getReceiptItems(params = {}) {
@@ -596,7 +594,7 @@ export default {
     const endpointWithParams = `/receipt-items?${buildURLParams({ ...defaultParams, ...params })}`;
     return fetchOpenPrices(endpointWithParams, {
       method: "GET",
-    }).then((response) => response.json());
+    }).then(parseJsonResponse);
   },
 
   updateReceiptItem(receiptItemId, inputData = {}) {
@@ -608,7 +606,7 @@ export default {
         body: JSON.stringify(inputData),
       },
       true,
-    ).then((response) => response.json());
+    ).then(parseJsonResponse);
   },
 
   createReceiptItem(inputData) {
@@ -620,7 +618,7 @@ export default {
         body: JSON.stringify(inputData),
       },
       true,
-    ).then((response) => response.json());
+    ).then(parseJsonResponse);
   },
 
   getProducts(params = {}) {
@@ -628,21 +626,21 @@ export default {
     const endpointWithParams = `/products?${buildURLParams({ ...defaultParams, ...params })}`;
     return fetchOpenPrices(endpointWithParams, {
       method: "GET",
-    }).then((response) => response.json());
+    }).then(parseJsonResponse);
   },
 
   getProductById(productId) {
     const endpointWithParams = `/products/${productId}?${buildURLParams()}`;
     return fetchOpenPrices(endpointWithParams, {
       method: "GET",
-    }).then((response) => response.json());
+    }).then(parseJsonResponse);
   },
 
   getProductByCode(productCode) {
     const endpointWithParams = `/products/code/${productCode}?${buildURLParams()}`;
     return fetchOpenPrices(endpointWithParams, {
       method: "GET",
-    }).then((response) => response.json());
+    }).then(parseJsonResponse);
   },
 
   updateOffProduct(productCode, inputData = {}) {
@@ -654,7 +652,7 @@ export default {
         body: JSON.stringify(inputData),
       },
       true,
-    ).then((response) => response.json());
+    ).then(parseJsonResponse);
   },
 
   updateOffProductImage(productCode, inputData = {}) {
@@ -666,7 +664,7 @@ export default {
         body: JSON.stringify(inputData),
       },
       true,
-    ).then((response) => response.json());
+    ).then(parseJsonResponse);
   },
 
   createLocationOnline(inputData) {
@@ -683,7 +681,7 @@ export default {
         body: JSON.stringify(data),
       },
       true,
-    ).then((response) => response.json());
+    ).then(parseJsonResponse);
   },
 
   getLocations(params = {}) {
@@ -691,28 +689,28 @@ export default {
     const endpointWithParams = `/locations?${buildURLParams({ ...defaultParams, ...params })}`;
     return fetchOpenPrices(endpointWithParams, {
       method: "GET",
-    }).then((response) => response.json());
+    }).then(parseJsonResponse);
   },
 
   getLocationById(locationId) {
     const endpointWithParams = `/locations/${locationId}?${buildURLParams()}`;
     return fetchOpenPrices(endpointWithParams, {
       method: "GET",
-    }).then((response) => response.json());
+    }).then(parseJsonResponse);
   },
 
   getLocationByOsmTypeAndId(osmType, osmId) {
     const endpointWithParams = `/locations/osm/${osmType.toUpperCase()}/${osmId}?${buildURLParams()}`;
     return fetchOpenPrices(endpointWithParams, {
       method: "GET",
-    }).then((response) => response.json());
+    }).then(parseJsonResponse);
   },
 
   getLocationsCompare(locationIdA, locationIdB, params = {}) {
     const endpointWithParams = `/locations/compare?${buildURLParams({ location_id_a: locationIdA, location_id_b: locationIdB, ...params })}`;
     return fetchOpenPrices(endpointWithParams, {
       method: "GET",
-    }).then((response) => response.json());
+    }).then(parseJsonResponse);
   },
 
   getCountries(params = {}) {
@@ -720,7 +718,7 @@ export default {
     const endpointWithParams = `/locations/osm/countries?${buildURLParams({ ...defaultParams, ...params })}`;
     return fetchOpenPrices(endpointWithParams, {
       method: "GET",
-    }).then((response) => response.json());
+    }).then(parseJsonResponse);
   },
 
   getChallenges(params = {}) {
@@ -732,7 +730,7 @@ export default {
     const endpointWithParams = `/challenges?${buildURLParams({ ...defaultParams, ...params })}`;
     return fetchOpenPrices(endpointWithParams, {
       method: "GET",
-    }).then((response) => response.json());
+    }).then(parseJsonResponse);
   },
 
   getBadges(params = {}) {
@@ -740,14 +738,14 @@ export default {
     const endpointWithParams = `/badges?${buildURLParams({ ...defaultParams, ...params })}`;
     return fetchOpenPrices(endpointWithParams, {
       method: "GET",
-    }).then((response) => response.json());
+    }).then(parseJsonResponse);
   },
 
   getBadgeById(badgeId) {
     const endpointWithParams = `/badges/${badgeId}?${buildURLParams()}`;
     return fetchOpenPrices(endpointWithParams, {
       method: "GET",
-    }).then((response) => response.json());
+    }).then(parseJsonResponse);
   },
 
   getBadgeUsers(badgeId, params = {}) {
@@ -755,7 +753,7 @@ export default {
     const endpointWithParams = `/badges/${badgeId}/users?${buildURLParams({ ...defaultParams, ...params })}`;
     return fetchOpenPrices(endpointWithParams, {
       method: "GET",
-    }).then((response) => response.json());
+    }).then(parseJsonResponse);
   },
 
   getFlags(params = {}) {
@@ -767,7 +765,7 @@ export default {
         method: "GET",
       },
       true,
-    ).then((response) => response.json());
+    ).then(parseJsonResponse);
   },
 
   createFlag(objectType, objectId, inputData) {
@@ -779,7 +777,7 @@ export default {
         body: JSON.stringify(inputData),
       },
       true,
-    ).then((response) => response.json());
+    ).then(parseJsonResponse);
   },
 
   updateFlag(flagId, inputData = {}) {
@@ -791,14 +789,14 @@ export default {
         body: JSON.stringify(inputData),
       },
       true,
-    ).then((response) => response.json());
+    ).then(parseJsonResponse);
   },
 
   getHistory(objectType, objectId, params = {}) {
     const endpointWithParams = `/${objectType}s/${objectId}/history?${buildURLParams({ ...params })}`;
     return fetchOpenPrices(endpointWithParams, {
       method: "GET",
-    }).then((response) => response.json());
+    }).then(parseJsonResponse);
   },
 
   getStats() {
@@ -812,7 +810,7 @@ export default {
     return fetchOpenPrices(endpointWithParams, {
       method: "GET",
     })
-      .then((response) => response.json())
+      .then(parseJsonResponse)
       .then((data) => {
         if (data && data.updated) {
           store.setTotalStats(data);
@@ -846,6 +844,6 @@ export default {
     const endpointWithParams = `/prices/stats?${buildURLParams({ ...params })}`;
     return fetchOpenPrices(endpointWithParams, {
       method: "GET",
-    }).then((response) => response.json());
+    }).then(parseJsonResponse);
   },
 };
