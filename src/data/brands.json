@@ -890,6 +890,13 @@
         ]
     },
     {
+        "id": "xx:amante-pizzabottnar",
+        "name": "Amante Pizzabottnar",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:amara",
         "name": "Amara",
         "sources": [
@@ -5846,7 +5853,6 @@
         "id": "xx:chocheur",
         "name": "Chocheur",
         "sources": [
-            "off",
             "obf",
             "opf"
         ]
@@ -7795,6 +7801,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:daylicious",
+        "name": "Daylicious",
+        "sources": [
+            "off"
         ]
     },
     {
@@ -17483,6 +17496,13 @@
         ]
     },
     {
+        "id": "xx:le-marsigny",
+        "name": "Le Marsigny",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:le-moulin-du-pivert",
         "name": "Le Moulin du Pivert",
         "sources": [
@@ -23461,6 +23481,13 @@
         ]
     },
     {
+        "id": "xx:pays-gourmand",
+        "name": "Pays Gourmand",
+        "sources": [
+            "off"
+        ]
+    },
+    {
         "id": "xx:paysan-breton",
         "name": "Paysan Breton",
         "sources": [
@@ -24694,6 +24721,13 @@
             "off",
             "obf",
             "opf"
+        ]
+    },
+    {
+        "id": "xx:priima",
+        "name": "Priima",
+        "sources": [
+            "off"
         ]
     },
     {
