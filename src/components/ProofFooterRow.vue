@@ -31,6 +31,12 @@
           source="proof"
           @click="goToProof()"
         />
+        <ProofValidationChip
+          v-if="validationOpportunityCount > 0 && !readonly"
+          :proof="proof"
+          :count="validationOpportunityCount"
+          @validated="handleValidated"
+        />
         <LocationChip
           :location="proof.location"
           :locationId="proof.location_id"
@@ -98,6 +104,9 @@ export default {
     PriceCountChip: defineAsyncComponent(
       () => import("../components/PriceCountChip.vue"),
     ),
+    ProofValidationChip: defineAsyncComponent(
+      () => import("../components/ProofValidationChip.vue"),
+    ),
     LocationChip: defineAsyncComponent(
       () => import("../components/LocationChip.vue"),
     ),
@@ -149,8 +158,12 @@ export default {
       type: Boolean,
       default: false,
     },
+    validationOpportunityCount: {
+      type: Number,
+      default: 0,
+    },
   },
-  emits: ["update:showPriceTagsBoundingBoxes"],
+  emits: ["update:showPriceTagsBoundingBoxes", "validated"],
   computed: {
     ...mapStores(useAppStore),
     username() {
@@ -200,6 +213,9 @@ export default {
     },
     handleShowPriceTagsBoundingBoxes($event) {
       this.$emit("update:showPriceTagsBoundingBoxes", $event);
+    },
+    handleValidated(remainingCount) {
+      this.$emit("validated", remainingCount);
     },
   },
 };
