@@ -42,7 +42,7 @@
               v-if="hasProduct"
               class="mt-0"
               :product="product"
-              :hideCategoriesAndLabels="true"
+              :hideLabels="true"
               :hideProductBarcode="hideProductBarcode"
               :hideActionMenuButton="true"
               :readonly="readonly"
