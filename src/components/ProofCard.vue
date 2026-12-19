@@ -46,7 +46,9 @@
         :hideActionMenuButton="hideActionMenuButton"
         :readonly="readonly"
         :showPriceTagsBoundingBoxes="showPriceTagsBoundingBoxes"
+        :validationOpportunityCount="validationOpportunityCount"
         @update:showPriceTagsBoundingBoxes="showPriceTagsBoundingBoxes = $event"
+        @validated="handleValidated"
       />
     </v-card-actions>
   </v-card>
@@ -100,8 +102,12 @@ export default {
       type: String,
       default: "100%",
     },
+    validationOpportunityCount: {
+      type: Number,
+      default: 0,
+    },
   },
-  emits: ["proofSelected", "close"],
+  emits: ["proofSelected", "validated", "close"],
   data() {
     return {
       proofEditDialog: false,
@@ -132,6 +138,12 @@ export default {
       if (this.isSelectable) {
         this.$emit("proofSelected", this.proof);
       }
+    },
+    handleValidated(remainingCount) {
+      this.$emit("validated", {
+        proofId: this.proof && this.proof.id,
+        remainingCount,
+      });
     },
     close() {
       this.$emit("close");
