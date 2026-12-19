@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.184.2](https://github.com/openfoodfacts/open-prices-frontend/compare/v1.184.1...v1.184.2) (2026-12-19)
+
+
+### Technical
+
+* **deps:** bump dompurify from 3.4.17 to 3.5.1 ([#2635](https://github.com/openfoodfacts/open-prices-frontend/issues/2635)) ([23e3979](https://github.com/openfoodfacts/open-prices-frontend/commit/23e3979b226ab76a28f0eef17f855808de8728c5))
+
 ## [1.184.1](https://github.com/openfoodfacts/open-prices-frontend/compare/v1.184.0...v1.184.1) (2026-12-16)
 
 
