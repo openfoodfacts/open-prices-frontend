@@ -2,9 +2,13 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   CHUNK_LOAD_ERROR_RELOAD_KEY,
+  PRELOAD_ERROR_RELOAD_KEY,
   clearChunkLoadReload,
+  clearPendingNavigationPath,
+  getPendingNavigationPath,
   isChunkLoadError,
   reloadOnChunkLoadError,
+  setPendingNavigationPath,
 } from "./chunkReload.js";
 
 function createMemoryStorage() {
@@ -67,4 +71,82 @@ test("reloadOnChunkLoadError reloads once per target path and avoids loops", () 
     true,
   );
   assert.deepEqual(navigated, ["/products/123", "/products/123"]);
+});
+
+test("preload marker is isolated from route reload cleanup and pending navigation path toggles", () => {
+  const storage = createMemoryStorage();
+  const navigated = [];
+
+  assert.equal(
+    reloadOnChunkLoadError(
+      "/products/123#prices",
+      storage,
+      (url) => navigated.push(url),
+      PRELOAD_ERROR_RELOAD_KEY,
+    ),
+    true,
+  );
+  clearChunkLoadReload(storage);
+  assert.equal(
+    storage.getItem(PRELOAD_ERROR_RELOAD_KEY),
+    "/products/123#prices",
+  );
+  assert.equal(
+    reloadOnChunkLoadError(
+      "/products/123#prices",
+      storage,
+      (url) => navigated.push(url),
+      PRELOAD_ERROR_RELOAD_KEY,
+    ),
+    false,
+  );
+
+  clearChunkLoadReload(storage, PRELOAD_ERROR_RELOAD_KEY);
+  assert.equal(storage.getItem(PRELOAD_ERROR_RELOAD_KEY), null);
+
+  setPendingNavigationPath("/products/123");
+  assert.equal(getPendingNavigationPath(), "/products/123");
+  clearPendingNavigationPath();
+  assert.equal(getPendingNavigationPath(), null);
+});
+
+test("default navigate uses location.reload for current URL (including hash) and assign otherwise", () => {
+  const storage = createMemoryStorage();
+  const prevWindow = globalThis.window;
+  let reloadCalls = 0;
+  const assignCalls = [];
+
+  globalThis.window = {
+    location: {
+      pathname: "/products/123",
+      search: "",
+      hash: "#prices",
+      reload: () => {
+        reloadCalls += 1;
+      },
+      assign: (url) => {
+        assignCalls.push(url);
+      },
+    },
+  };
+
+  try {
+    assert.equal(
+      reloadOnChunkLoadError(
+        "/products/123#prices",
+        storage,
+        undefined,
+        PRELOAD_ERROR_RELOAD_KEY,
+      ),
+      true,
+    );
+    assert.equal(reloadCalls, 1);
+    assert.deepEqual(assignCalls, []);
+
+    assert.equal(reloadOnChunkLoadError("/products/456", storage), true);
+    assert.equal(reloadCalls, 1);
+    assert.deepEqual(assignCalls, ["/products/456"]);
+  } finally {
+    globalThis.window = prevWindow;
+  }
 });

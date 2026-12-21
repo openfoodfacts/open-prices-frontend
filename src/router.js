@@ -5,9 +5,12 @@ import constants from "./constants";
 import i18n from "./i18n";
 import utils from "./utils.js";
 import {
+  PRELOAD_ERROR_RELOAD_KEY,
   clearChunkLoadReload,
+  clearPendingNavigationPath,
   isChunkLoadError,
   reloadOnChunkLoadError,
+  setPendingNavigationPath,
 } from "./utils/chunkReload.js";
 
 /** @type {import('vue-router').RouterOptions['routes']} */
@@ -752,6 +755,7 @@ router.beforeEach(async (to, from, next) => {
     return next({ name: "home" });
   }
 
+  setPendingNavigationPath(to.fullPath);
   next();
 });
 
@@ -783,8 +787,16 @@ router.afterEach((to) => {
   utils.setMeta("name", "twitter:title", resolvedTitle);
   utils.setMeta("name", "twitter:description", routeDescription);
 
-  // navigation succeeded: forget any chunk-load reload (see router.onError)
+  clearPendingNavigationPath();
+  // navigation succeeded: forget any route chunk-load reload (see router.onError)
   clearChunkLoadReload();
+  // Keep async-component preload marker for the current path so a persistently missing
+  // child chunk reloads at most once; clear it only after navigating away.
+  if (
+    window.sessionStorage?.getItem(PRELOAD_ERROR_RELOAD_KEY) !== to.fullPath
+  ) {
+    clearChunkLoadReload(window.sessionStorage, PRELOAD_ERROR_RELOAD_KEY);
+  }
 });
 
 /**
@@ -792,6 +804,7 @@ router.afterEach((to) => {
  * - reload the page if a view's js chunk couldn't be loaded
  */
 router.onError((error, to) => {
+  clearPendingNavigationPath();
   if (!isChunkLoadError(error)) {
     return;
   }

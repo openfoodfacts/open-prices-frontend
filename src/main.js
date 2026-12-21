@@ -9,6 +9,9 @@ import { vuetify } from "./plugins/vuetify.js";
 import i18n from "./i18n";
 import localeManager from "./i18n/localeManager.js";
 import {
+  PRELOAD_ERROR_RELOAD_KEY,
+  getCurrentUrlPath,
+  getPendingNavigationPath,
   isChunkLoadError,
   reloadOnChunkLoadError,
 } from "./utils/chunkReload.js";
@@ -50,10 +53,20 @@ if (import.meta.env.VITE_SENTRY_DSN) {
 app.mount("#app");
 
 // Reload once when an async component chunk disappears after a new deployment.
+// If a route navigation is in flight, let the error reject so router.onError reloads to.fullPath.
 window.addEventListener("vite:preloadError", (event) => {
-  const targetPath =
-    window.location.pathname + window.location.search + window.location.hash;
-  if (isChunkLoadError(event.payload) && reloadOnChunkLoadError(targetPath)) {
+  if (getPendingNavigationPath()) {
+    return;
+  }
+  if (
+    isChunkLoadError(event.payload) &&
+    reloadOnChunkLoadError(
+      getCurrentUrlPath(),
+      window.sessionStorage,
+      () => window.location.reload(),
+      PRELOAD_ERROR_RELOAD_KEY,
+    )
+  ) {
     event.preventDefault();
   }
 });

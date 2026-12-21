@@ -7,9 +7,30 @@
  * after the reload.
  */
 export const CHUNK_LOAD_ERROR_RELOAD_KEY = "chunk-load-error-reload";
+export const PRELOAD_ERROR_RELOAD_KEY = "preload-error-reload";
 
 export const CHUNK_LOAD_ERROR_REGEX =
   /Failed to fetch dynamically imported module|error loading dynamically imported module|Importing a module script failed/i;
+
+let pendingNavigationPath = null;
+
+export function setPendingNavigationPath(path) {
+  pendingNavigationPath = path || null;
+}
+
+export function getPendingNavigationPath() {
+  return pendingNavigationPath;
+}
+
+export function clearPendingNavigationPath() {
+  pendingNavigationPath = null;
+}
+
+export function getCurrentUrlPath() {
+  return (
+    window.location.pathname + window.location.search + window.location.hash
+  );
+}
 
 export function isChunkLoadError(error) {
   return CHUNK_LOAD_ERROR_REGEX.test(error?.message);
@@ -18,21 +39,31 @@ export function isChunkLoadError(error) {
 export function reloadOnChunkLoadError(
   targetPath,
   storage = window.sessionStorage,
-  navigate = (url) => window.location.assign(url),
+  navigate = (url) => {
+    if (url === getCurrentUrlPath()) {
+      window.location.reload();
+    } else {
+      window.location.assign(url);
+    }
+  },
+  storageKey = CHUNK_LOAD_ERROR_RELOAD_KEY,
 ) {
   if (!targetPath || !storage) {
     return false;
   }
-  if (storage.getItem(CHUNK_LOAD_ERROR_RELOAD_KEY) === targetPath) {
+  if (storage.getItem(storageKey) === targetPath) {
     return false;
   }
-  storage.setItem(CHUNK_LOAD_ERROR_RELOAD_KEY, targetPath);
+  storage.setItem(storageKey, targetPath);
   navigate(targetPath);
   return true;
 }
 
-export function clearChunkLoadReload(storage = window.sessionStorage) {
+export function clearChunkLoadReload(
+  storage = window.sessionStorage,
+  storageKey = CHUNK_LOAD_ERROR_RELOAD_KEY,
+) {
   if (storage) {
-    storage.removeItem(CHUNK_LOAD_ERROR_RELOAD_KEY);
+    storage.removeItem(storageKey);
   }
 }
