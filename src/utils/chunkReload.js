@@ -22,8 +22,10 @@ export function getPendingNavigationPath() {
   return pendingNavigationPath;
 }
 
-export function clearPendingNavigationPath() {
-  pendingNavigationPath = null;
+export function clearPendingNavigationPath(expectedPath) {
+  if (expectedPath === undefined || pendingNavigationPath === expectedPath) {
+    pendingNavigationPath = null;
+  }
 }
 
 export function getCurrentUrlPath() {

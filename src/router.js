@@ -744,6 +744,7 @@ const router = createRouter({
  *   - then redirect to 'home'
  */
 router.beforeEach(async (to, from, next) => {
+  setPendingNavigationPath(to.fullPath);
   const store = useAppStore();
   const locale = localeManager.guessDefaultLocale();
   if (locale !== store.user.language) {
@@ -755,7 +756,6 @@ router.beforeEach(async (to, from, next) => {
     return next({ name: "home" });
   }
 
-  setPendingNavigationPath(to.fullPath);
   next();
 });
 
@@ -763,7 +763,7 @@ router.beforeEach(async (to, from, next) => {
  * After each page change:
  * - update the document title and meta tags based on the route meta
  */
-router.afterEach((to) => {
+router.afterEach((to, from, failure) => {
   const routeTitle = to.meta?.title;
   const routeDescription = to.meta?.description || constants.APP_DESCRIPTION;
 
@@ -787,7 +787,10 @@ router.afterEach((to) => {
   utils.setMeta("name", "twitter:title", resolvedTitle);
   utils.setMeta("name", "twitter:description", routeDescription);
 
-  clearPendingNavigationPath();
+  clearPendingNavigationPath(to.fullPath);
+  if (failure) {
+    return;
+  }
   // navigation succeeded: forget any route chunk-load reload (see router.onError)
   clearChunkLoadReload();
   // Keep async-component preload marker for the current path so a persistently missing
@@ -804,7 +807,7 @@ router.afterEach((to) => {
  * - reload the page if a view's js chunk couldn't be loaded
  */
 router.onError((error, to) => {
-  clearPendingNavigationPath();
+  clearPendingNavigationPath(to?.fullPath);
   if (!isChunkLoadError(error)) {
     return;
   }

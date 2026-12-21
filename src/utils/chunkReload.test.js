@@ -106,7 +106,9 @@ test("preload marker is isolated from route reload cleanup and pending navigatio
 
   setPendingNavigationPath("/products/123");
   assert.equal(getPendingNavigationPath(), "/products/123");
-  clearPendingNavigationPath();
+  clearPendingNavigationPath("/other");
+  assert.equal(getPendingNavigationPath(), "/products/123");
+  clearPendingNavigationPath("/products/123");
   assert.equal(getPendingNavigationPath(), null);
 });
 
