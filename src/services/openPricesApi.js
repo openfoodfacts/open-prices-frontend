@@ -839,6 +839,27 @@ export default {
       });
   },
 
+  getTodayStats(params = {}) {
+    // live counts since params.created__gte (default: the start of the UTC day)
+    // kept in the store for a few minutes (see TODAY_STATS_CACHE_MINUTES)
+    const store = useAppStore();
+    const todayStats = store.getValidTodayStats(params.created__gte);
+    if (todayStats) {
+      return Promise.resolve(todayStats);
+    }
+    const endpointWithParams = `/stats/today?${buildURLParams(params)}`;
+    return fetchOpenPrices(endpointWithParams, {
+      method: "GET",
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        if (data && data.created__gte) {
+          store.setTodayStats(data);
+        }
+        return data;
+      });
+  },
+
   getPriceStats(params = {}) {
     const endpointWithParams = `/prices/stats?${buildURLParams({ ...params })}`;
     return fetchOpenPrices(endpointWithParams, {

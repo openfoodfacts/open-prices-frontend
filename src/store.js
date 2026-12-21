@@ -35,6 +35,7 @@ export const useAppStore = defineStore("app", {
     },
     stats: {
       total: null, // see openPricesApi.getStats
+      today: null, // see openPricesApi.getTodayStats
     },
   }),
   getters: {
@@ -47,6 +48,18 @@ export const useAppStore = defineStore("app", {
         new Date(totalStats.updated).getTime() +
         constants.TOTAL_STATS_REFRESH_INTERVAL_HOURS * 60 * 60 * 1000;
       return Date.now() < expiresAt ? totalStats : null;
+    },
+    getValidTodayStats: (state) => (createdGte) => {
+      // valid for TODAY_STATS_CACHE_MINUTES, and only for the same day start
+      // (e.g. not after midnight, or after a timezone change)
+      const todayStats = state.stats?.today;
+      if (!todayStats?.fetched_at || !todayStats?.created__gte) return null;
+      const isSameDay =
+        new Date(todayStats.created__gte).getTime() ===
+        new Date(createdGte).getTime();
+      const expiresAt =
+        todayStats.fetched_at + constants.TODAY_STATS_CACHE_MINUTES * 60 * 1000;
+      return isSameDay && Date.now() < expiresAt ? todayStats : null;
     },
     getFavoriteLocations: (state) => {
       return state.user.favorite_locations || [];
@@ -174,6 +187,12 @@ export const useAppStore = defineStore("app", {
     },
     setTotalStats(totalStats) {
       this.stats = { ...this.stats, total: totalStats };
+    },
+    setTodayStats(todayStats) {
+      this.stats = {
+        ...this.stats,
+        today: { ...todayStats, fetched_at: Date.now() },
+      };
     },
   },
   // pinia-plugin-persistedstate
