@@ -8,6 +8,10 @@ import router from "./router.js";
 import { vuetify } from "./plugins/vuetify.js";
 import i18n from "./i18n";
 import localeManager from "./i18n/localeManager.js";
+import {
+  isChunkLoadError,
+  reloadOnChunkLoadError,
+} from "./utils/chunkReload.js";
 import * as Sentry from "@sentry/vue";
 
 const app = createApp(App);
@@ -44,6 +48,15 @@ if (import.meta.env.VITE_SENTRY_DSN) {
 }
 
 app.mount("#app");
+
+// Reload once when an async component chunk disappears after a new deployment.
+window.addEventListener("vite:preloadError", (event) => {
+  const targetPath =
+    window.location.pathname + window.location.search + window.location.hash;
+  if (isChunkLoadError(event.payload) && reloadOnChunkLoadError(targetPath)) {
+    event.preventDefault();
+  }
+});
 
 // Matomo
 window._paq.push(["trackPageView"]);
