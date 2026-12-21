@@ -12,3 +12,13 @@ export async function parseJsonResponse(response) {
     return null;
   }
 }
+
+export async function requireJsonResponse(response) {
+  const data = await parseJsonResponse(response);
+  if (data === null || typeof data !== "object") {
+    throw new Error(
+      `Expected JSON object response (status ${response?.status ?? "unknown"})`,
+    );
+  }
+  return data;
+}

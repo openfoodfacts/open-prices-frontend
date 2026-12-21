@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { parseJsonResponse } from "./jsonResponse.js";
+import { parseJsonResponse, requireJsonResponse } from "./jsonResponse.js";
 
 describe("parseJsonResponse", () => {
   it("parses valid JSON bodies", async () => {
@@ -35,6 +35,33 @@ describe("parseJsonResponse", () => {
         new Response("<html>502</html>", { status: 502 }),
       ),
       null,
+    );
+  });
+});
+
+describe("requireJsonResponse", () => {
+  it("returns parsed JSON object or array responses", async () => {
+    const res = new Response(JSON.stringify({ id: 7 }), { status: 200 });
+    assert.deepEqual(await requireJsonResponse(res), { id: 7 });
+  });
+
+  it("rejects on 204, empty, whitespace, malformed, or primitive responses", async () => {
+    await assert.rejects(
+      () => requireJsonResponse(new Response(null, { status: 204 })),
+      /Expected JSON object response/,
+    );
+    await assert.rejects(
+      () => requireJsonResponse(new Response("", { status: 200 })),
+      /Expected JSON object response/,
+    );
+    await assert.rejects(
+      () =>
+        requireJsonResponse(new Response("<html>502</html>", { status: 502 })),
+      /Expected JSON object response/,
+    );
+    await assert.rejects(
+      () => requireJsonResponse(new Response("null", { status: 200 })),
+      /Expected JSON object response/,
     );
   });
 });

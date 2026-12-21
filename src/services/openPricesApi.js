@@ -1,7 +1,7 @@
 import { useAppStore } from "../store";
 import constants from "../constants";
 import data_utils from "../utils/data.js";
-import { parseJsonResponse } from "./jsonResponse.js";
+import { parseJsonResponse, requireJsonResponse } from "./jsonResponse.js";
 
 const PRICE_UPDATE_FIELDS = [
   "type",
@@ -211,9 +211,11 @@ function fetchOpenPrices(endpointWithParams, options, withToken = false) {
     credentials: "omit",
   }).then((response) => {
     if (response.ok) return response;
-    return parseJsonResponse(response).then((data) => {
-      throw new OpenPricesApiError(response, data);
-    });
+    return parseJsonResponse(response)
+      .catch(() => null)
+      .then((data) => {
+        throw new OpenPricesApiError(response, data);
+      });
   });
 }
 
@@ -338,7 +340,7 @@ export default {
         body: formData,
       },
       true,
-    ).then(parseJsonResponse);
+    ).then(requireJsonResponse);
   },
 
   createDraftProof(image, type) {
@@ -353,7 +355,7 @@ export default {
         body: formData,
       },
       true,
-    ).then(parseJsonResponse);
+    ).then(requireJsonResponse);
   },
 
   finalizeDraftProof(proofId, inputData = {}, source = null) {
@@ -377,7 +379,7 @@ export default {
         body: formData,
       },
       true,
-    ).then(parseJsonResponse);
+    ).then(requireJsonResponse);
   },
 
   anonymizeDraftProof(proofId, boundingBoxes) {
@@ -403,7 +405,7 @@ export default {
         method: "GET",
       },
       true,
-    ).then(parseJsonResponse);
+    ).then(requireJsonResponse);
   },
 
   getProofs(params = {}) {
@@ -478,7 +480,7 @@ export default {
           true,
         );
       })
-      .then(parseJsonResponse);
+      .then(requireJsonResponse);
   },
 
   createPriceTagPrice(priceTagId, inputData, source = null) {
@@ -504,7 +506,7 @@ export default {
           true,
         );
       })
-      .then(parseJsonResponse);
+      .then(requireJsonResponse);
   },
 
   getPrices(params = {}) {
