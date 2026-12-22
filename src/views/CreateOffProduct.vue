@@ -398,12 +398,15 @@
       >
         <v-divider />
         <v-card-text>
-          <v-progress-circular
-            v-if="loading"
-            color="primary"
-            size="small"
-            indeterminate
-          />
+          <div v-if="loading">
+            <v-progress-circular
+              class="mr-2"
+              color="primary"
+              size="small"
+              indeterminate
+            />
+            <span>{{ $t("CreateOffProduct.SyncingProduct") }}</span>
+          </div>
           <v-row v-if="!loading">
             <v-col cols="12" sm="6" lg="4">
               <ProductCard :product="product" />
@@ -653,27 +656,40 @@ export default {
         this.getProductPrices(product);
       });
     },
-    getProduct(callback) {
+    fetchProduct() {
       return openPricesApi
         .getProductByCode(this.productForm.product_code)
         .catch((error) => {
           if (error.status === 404)
             return { code: this.productForm.product_code, price_count: 0 }; // product not in Open Prices (yet)
           throw error;
-        })
-        .then((product) => {
-          this.product = product;
-          if (callback) callback(product);
         });
     },
-    getCreatedProduct() {
-      return this.getProduct((product) => {
-        // the product might not be synced from OFF yet (no source):
-        // use the selected flavor, so that the links point to the right project
-        if (!product.source) {
-          this.product = { ...product, source: this.productForm.flavor };
-        }
+    getProduct(callback) {
+      return this.fetchProduct().then((product) => {
+        this.product = product;
+        if (callback) callback(product);
       });
+    },
+    getCreatedProduct() {
+      // wait for the product to be synced from OFF (via Redis), to show its data & links
+      return utils
+        .pollUntil({
+          fetch: () => this.fetchProduct(),
+          isDone: (product) => !!product.source,
+          maxTries: 8,
+          interval: 2000,
+        })
+        .then(({ data }) => {
+          const product = data || {
+            code: this.productForm.product_code,
+            price_count: 0,
+          };
+          // still not synced: use the selected flavor, so that the links point to the right project
+          this.product = product.source
+            ? product
+            : { ...product, source: this.productForm.flavor };
+        });
     },
     getProductPrices(product) {
       return openPricesApi
