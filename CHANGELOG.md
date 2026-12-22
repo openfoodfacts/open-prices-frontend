@@ -1,5 +1,31 @@
 # Changelog
 
+## [1.185.0](https://github.com/openfoodfacts/open-prices-frontend/compare/v1.184.1...v1.185.0) (2026-12-22)
+
+
+### Features
+
+* **Home:** show today's count of new contributors in the contributor card ([#2698](https://github.com/openfoodfacts/open-prices-frontend/issues/2698)) ([e06229e](https://github.com/openfoodfacts/open-prices-frontend/commit/e06229e238eb23623c2f1478650eb21359e333a5))
+* **Home:** show today's count of new locations in the location card ([#2697](https://github.com/openfoodfacts/open-prices-frontend/issues/2697)) ([2967896](https://github.com/openfoodfacts/open-prices-frontend/commit/2967896f3c360b79e9dd0cafce522111b9a9e5c1))
+
+
+### Bug Fixes
+
+* **CreateOffProduct:** wait for the new product to be synced, fallback to the selected project as its source ([#2653](https://github.com/openfoodfacts/open-prices-frontend/issues/2653)) ([7ca19e8](https://github.com/openfoodfacts/open-prices-frontend/commit/7ca19e83361c0922696826afd6ac26217662ab4f))
+
+
+### Technical
+
+* **API:** remove the unused processWithGemini method ([#2702](https://github.com/openfoodfacts/open-prices-frontend/issues/2702)) ([399b0b5](https://github.com/openfoodfacts/open-prices-frontend/commit/399b0b55c641659e8c329c6af89023a7944e20c7))
+* **Auto Author Assign:** replace pull_request_target with the pull_request + workflow_run pattern ([#2689](https://github.com/openfoodfacts/open-prices-frontend/issues/2689)) ([b0ff2b1](https://github.com/openfoodfacts/open-prices-frontend/commit/b0ff2b1383210a31e11512eed5d9b52da08c130a))
+* **Data:** update generated data from taxonomies ([#2674](https://github.com/openfoodfacts/open-prices-frontend/issues/2674)) ([adca6c9](https://github.com/openfoodfacts/open-prices-frontend/commit/adca6c91701a5319bab01f59aa485f96351d76fc))
+* **deps:** bump dompurify from 3.4.17 to 3.5.1 ([#2635](https://github.com/openfoodfacts/open-prices-frontend/issues/2635)) ([23e3979](https://github.com/openfoodfacts/open-prices-frontend/commit/23e3979b226ab76a28f0eef17f855808de8728c5))
+* **deps:** bump semver from 7.8.5 to 7.8.6 ([#2694](https://github.com/openfoodfacts/open-prices-frontend/issues/2694)) ([03e8215](https://github.com/openfoodfacts/open-prices-frontend/commit/03e82152e3b5cfb51504349c67c8ab7133c61a27))
+* **Home:** get today's counts from the new /stats/today endpoint, kept in the store for 5 minutes ([#2701](https://github.com/openfoodfacts/open-prices-frontend/issues/2701)) ([1f91aec](https://github.com/openfoodfacts/open-prices-frontend/commit/1f91aec4ce60cb5fe0eeff6e58e59043ecf85024))
+* **l10n:** New Crowdin translations to review and merge ([#2696](https://github.com/openfoodfacts/open-prices-frontend/issues/2696)) ([ff6f091](https://github.com/openfoodfacts/open-prices-frontend/commit/ff6f091e799c4142a6f2760274d4e8800a72c21e))
+* **Labeler:** rename the workflow file to label.yml (like the backend & most OFF repos) ([#2703](https://github.com/openfoodfacts/open-prices-frontend/issues/2703)) ([4e358e2](https://github.com/openfoodfacts/open-prices-frontend/commit/4e358e230ca5a2eba9a992b5ef2b224f5ee6f369))
+* **Labeler:** replace pull_request_target with the pull_request + workflow_run pattern ([#2688](https://github.com/openfoodfacts/open-prices-frontend/issues/2688)) ([549d1f5](https://github.com/openfoodfacts/open-prices-frontend/commit/549d1f57de32c4ab09bf6ebdfa2c8f8214de80cb))
+
 ## [1.184.1](https://github.com/openfoodfacts/open-prices-frontend/compare/v1.184.0...v1.184.1) (2026-12-16)
 
 
