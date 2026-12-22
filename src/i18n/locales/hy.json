@@ -657,6 +657,7 @@
 		"ProductLanguage": "Product language",
 		"ProofNumberOfOutProofs": "Ապացույց ({numberOfOutProofs}/{totalNumberOfProofs})",
 		"StoresWhereSold": "Խանութներ, որտեղ վաճառվում են",
+		"SyncingProduct": "Syncing the product…",
 		"UseCropModeToAddImage": "Արտադրանքի պատկեր ավելացնելու համար միացրեք կտրման ռեժիմը «Պրոֆեսիոնալ նկարի տակ» և ապրանքի շուրջը գծեք ուղղանկյուն։",
 		"ProductMissingPromoBanner": "Փորձ. ստեղծեք այս ապրանքը՝ օգտագործելով բաց գներից ստացված տվյալները"
 	},
