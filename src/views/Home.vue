@@ -35,6 +35,7 @@
       <StatCard
         :value="totalLocationCount"
         :subtitle="$t('Common.Locations')"
+        :todayValue="todayLocationCount"
       />
     </v-col>
     <v-col cols="6" sm="4" md="3" lg="2">
@@ -116,6 +117,7 @@ export default {
       totalPriceCount: null,
       todayProofCount: 0,
       totalProofCount: null, // see getTotalStats
+      todayLocationCount: 0,
       totalLocationCount: null, // see getTotalStats
       totalUserCount: null, // see getTotalStats
       loading: false,
@@ -137,6 +139,7 @@ export default {
     this.getPrices();
     this.getTodayPriceCount();
     this.getTodayProofCount();
+    this.getTodayLocationCount();
     this.getTotalStats();
     this.getCurrentSurvey();
     this.getCurrentChallenge();
@@ -191,6 +194,18 @@ export default {
         })
         .then((data) => {
           this.todayProofCount = data.total;
+        });
+    },
+    getTodayLocationCount() {
+      // new locations (with prices), like location_with_price_count
+      return openPricesApi
+        .getLocations({
+          created__gte: date_utils.currentLocalStartOfDay(),
+          price_count__gte: 1,
+          size: 1,
+        })
+        .then((data) => {
+          this.todayLocationCount = data.total;
         });
     },
     getTotalStats() {
