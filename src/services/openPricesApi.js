@@ -559,24 +559,6 @@ export default {
     // .then((response) => response.json())
   },
 
-  processWithGemini(labels) {
-    const endpointWithParams = `/proofs/process-with-gemini`;
-    const formData = new FormData();
-
-    labels.forEach((label) => {
-      formData.append("files", label.blob);
-    });
-
-    return fetchOpenPrices(
-      endpointWithParams,
-      {
-        method: "POST",
-        body: formData,
-      },
-      true,
-    ).then((response) => response.json());
-  },
-
   getPriceTags(params = {}) {
     const defaultParams = { page: 1, size: 10 }; // order_by default ?
     const endpointWithParams = `/price-tags?${buildURLParams({ ...defaultParams, ...params })}`;
