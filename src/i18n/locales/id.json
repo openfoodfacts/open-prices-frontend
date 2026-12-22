@@ -657,6 +657,7 @@
 		"ProductLanguage": "Product language",
 		"ProofNumberOfOutProofs": "Bukti ({numberOfOutProofs}/{totalNumberOfProofs})",
 		"StoresWhereSold": "Toko tempat menjual",
+		"SyncingProduct": "Syncing the product…",
 		"UseCropModeToAddImage": "Untuk menambahkan gambar produk, aktifkan mode potong di bawah gambar bukti dan gambar persegi panjang di sekeliling produk.",
 		"ProductMissingPromoBanner": "Eksperimen: buat produk ini menggunakan data dari Open Prices"
 	},
