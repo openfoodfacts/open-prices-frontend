@@ -657,6 +657,7 @@
 		"ProductLanguage": "Product language",
 		"ProofNumberOfOutProofs": "Pruvo ({numberOfOutProofs}/{totalNumberOfProofs})",
 		"StoresWhereSold": "Butikoj kie vendiĝis",
+		"SyncingProduct": "Syncing the product…",
 		"UseCropModeToAddImage": "Por aldoni produktobildon, aktivigu eltondan reĝimon sub la pruvbildo kaj desegnu rektangulon ĉirkaŭ la produkto.",
 		"ProductMissingPromoBanner": "Eksperimento: kreu ĉi tiun produkton uzante datumojn de Malfermaj Prezoj"
 	},
