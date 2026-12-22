@@ -109,6 +109,8 @@ export default {
   // total stats (/stats): refreshed by the backend every X hours (update_total_stats_task)
   // they are kept in the store until their next refresh
   TOTAL_STATS_REFRESH_INTERVAL_HOURS: 24,
+  // today stats (/stats/today): live counts, kept in the store for X minutes
+  TODAY_STATS_CACHE_MINUTES: 5,
   APP_API_URL: `${import.meta.env.VITE_OPEN_PRICES_APP_URL}/api/docs`,
   APP_USER_AGENT: "Open Prices Web App",
   APP_HOME_ICONS: "🏷🍊💲",

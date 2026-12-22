@@ -142,10 +142,7 @@ export default {
   },
   mounted() {
     this.getPrices();
-    this.getTodayPriceCount();
-    this.getTodayProofCount();
-    this.getTodayLocationCount();
-    this.getTodayUserCount();
+    this.getTodayStats();
     this.getTotalStats();
     this.getCurrentSurvey();
     this.getCurrentChallenge();
@@ -178,51 +175,15 @@ export default {
           this.loading = false;
         });
     },
-    getTodayPriceCount() {
-      this.loading = true;
+    getTodayStats() {
+      // 1 call for the live counts of the day (since the user's local midnight)
       return openPricesApi
-        .getPrices({
-          created__gte: date_utils.currentLocalStartOfDay(),
-          size: 1,
-        })
+        .getTodayStats({ created__gte: date_utils.currentLocalStartOfDay() })
         .then((data) => {
-          this.todayPriceCount = data.total;
-        })
-        .finally(() => {
-          this.loading = false;
-        });
-    },
-    getTodayProofCount() {
-      return openPricesApi
-        .getProofs({
-          created__gte: date_utils.currentLocalStartOfDay(),
-          size: 1,
-        })
-        .then((data) => {
-          this.todayProofCount = data.total;
-        });
-    },
-    getTodayLocationCount() {
-      // new locations (with prices), like location_with_price_count
-      return openPricesApi
-        .getLocations({
-          created__gte: date_utils.currentLocalStartOfDay(),
-          price_count__gte: 1,
-          size: 1,
-        })
-        .then((data) => {
-          this.todayLocationCount = data.total;
-        });
-    },
-    getTodayUserCount() {
-      // new contributors (the users list only returns users with prices)
-      return openPricesApi
-        .getUsers({
-          created__gte: date_utils.currentLocalStartOfDay(),
-          size: 1,
-        })
-        .then((data) => {
-          this.todayUserCount = data.total;
+          this.todayPriceCount = data.price_count;
+          this.todayProofCount = data.proof_count;
+          this.todayLocationCount = data.location_with_price_count;
+          this.todayUserCount = data.user_with_price_count;
         });
     },
     getTotalStats() {
