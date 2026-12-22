@@ -657,6 +657,7 @@
 		"ProductLanguage": "Product language",
 		"ProofNumberOfOutProofs": "Bizonyítás ({numberOfOutProofs}/{totalNumberOfProofs})",
 		"StoresWhereSold": "Üzletek, ahol árusítják",
+		"SyncingProduct": "Syncing the product…",
 		"UseCropModeToAddImage": "Termékkép hozzáadásához engedélyezze a vágási módot a próbakép alatt, és rajzoljon egy téglalapot a termék köré.",
 		"ProductMissingPromoBanner": "Kísérlet: hozd létre ezt a terméket a Nyitott Árak adatainak felhasználásával"
 	},

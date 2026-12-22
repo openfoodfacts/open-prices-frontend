@@ -657,6 +657,7 @@
 		"ProductLanguage": "Product language",
 		"ProofNumberOfOutProofs": "Ubufakazi ({numberOfOutProofs}/{totalNumberOfProofs})",
 		"StoresWhereSold": "Izitolo lapho zidayiswa khona",
+		"SyncingProduct": "Syncing the product…",
 		"UseCropModeToAddImage": "Ukwengeza isithombe somkhiqizo, vumela imodi yokunqampuna ngezansi kwesithombe sobufakazi bese udweba unxande uzungeze umkhiqizo.",
 		"ProductMissingPromoBanner": "Ukuhlolwa: dala lo mkhiqizo usebenzisa idatha evela kumanani avuliwe"
 	},

@@ -657,6 +657,7 @@
 		"ProductLanguage": "Product language",
 		"ProofNumberOfOutProofs": "Humbowo ({numberOfOutProofs}/{totalNumberOfProofs})",
 		"StoresWhereSold": "Zvitoro zvinotengeswa",
+		"SyncingProduct": "Syncing the product…",
 		"UseCropModeToAddImage": "Kuti uwedzere mufananidzo wechigadzirwa, gonesa chimiro chezvirimwa pazasi pechiratidzo chemufananidzo uye dhirowa rectangle yakatenderedza chigadzirwa.",
 		"ProductMissingPromoBanner": "Kuedza: gadzira chigadzirwa ichi uchishandisa data kubva kuOpen Prices"
 	},

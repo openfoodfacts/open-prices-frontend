@@ -657,6 +657,7 @@
 		"ProductLanguage": "Produkta valoda",
 		"ProofNumberOfOutProofs": "Pierādījums ({numberOfOutProofs}/{totalNumberOfProofs})",
 		"StoresWhereSold": "Veikali, kuros tiek pārdots",
+		"SyncingProduct": "Syncing the product…",
 		"UseCropModeToAddImage": "Lai pievienotu produkta attēlu, zem korektūras attēla iespējojiet apgriešanas režīmu un uzzīmējiet taisnstūri ap produktu.",
 		"ProductMissingPromoBanner": "Eksperiments: izveidojiet šo produktu, izmantojot datus no Open Prices"
 	},

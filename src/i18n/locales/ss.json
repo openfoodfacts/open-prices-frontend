@@ -657,6 +657,7 @@
 		"ProductLanguage": "Product language",
 		"ProofNumberOfOutProofs": "Bufakazi ({numberOfOutProofs}/{totalNumberOfProofs})",
 		"StoresWhereSold": "Titolo lapho kutsengiswa khona",
+		"SyncingProduct": "Syncing the product…",
 		"UseCropModeToAddImage": "Kufaka sitfombe semkhicito, nika emandla imodi yekunciphisa ngephansi kwesitfombe sebufakazi bese udvweba unxande lozungete lomkhicito.",
 		"ProductMissingPromoBanner": "Linga: dala lomkhicito usebentisa idatha kusuka ku-Open Prices"
 	},

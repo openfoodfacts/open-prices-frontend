@@ -657,6 +657,7 @@
 		"ProductLanguage": "Product language",
 		"ProofNumberOfOutProofs": "Isbot ({numberOfOutProofs}/{totalNumberOfProofs})",
 		"StoresWhereSold": "Sotilgan do'konlar",
+		"SyncingProduct": "Syncing the product…",
 		"UseCropModeToAddImage": "Mahsulot tasvirini qo'shish uchun isbotlangan rasm ostida kesish rejimini yoqing va mahsulot atrofida to'rtburchak chizing.",
 		"ProductMissingPromoBanner": "Tajriba: ushbu mahsulotni Open Prices ma'lumotlaridan foydalanib yarating"
 	},

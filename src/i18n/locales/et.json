@@ -657,6 +657,7 @@
 		"ProductLanguage": "Product language",
 		"ProofNumberOfOutProofs": "Tõestus ({numberOfOutProofs}/{totalNumberOfProofs})",
 		"StoresWhereSold": "Kauplused, kus müüakse",
+		"SyncingProduct": "Syncing the product…",
 		"UseCropModeToAddImage": "Tootepildi lisamiseks luba proovipildi all kärpimisrežiim ja joonista toote ümber ristkülik.",
 		"ProductMissingPromoBanner": "Katse: loo see toode avatud hindade andmete abil"
 	},

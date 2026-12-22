@@ -657,6 +657,7 @@
 		"ProductLanguage": "Idioma do produto",
 		"ProofNumberOfOutProofs": "Prova ({numberOfOutProofs}/{totalNumberOfProofs})",
 		"StoresWhereSold": "Lojas onde foi vendido",
+		"SyncingProduct": "Syncing the product…",
 		"UseCropModeToAddImage": "Para adicionar uma imagem do produto, ative o modo de corte abaixo da imagem de prova e desenhe um retângulo à volta do produto.",
 		"ProductMissingPromoBanner": "Experiência: crie este produto utilizando dados do Open Prices."
 	},

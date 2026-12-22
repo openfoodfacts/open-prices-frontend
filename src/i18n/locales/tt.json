@@ -657,6 +657,7 @@
 		"ProductLanguage": "Product language",
 		"ProofNumberOfOutProofs": "Proof ({numberOfOutProofs}/{totalNumberOfProofs})",
 		"StoresWhereSold": "Сатылган кибетләр",
+		"SyncingProduct": "Syncing the product…",
 		"UseCropModeToAddImage": "Продукция образын өстәү өчен, дәлил рәсеме астындагы чәчү режимын эшләгез һәм продукт тирәсендә турыпочмаклык сызыгыз.",
 		"ProductMissingPromoBanner": "Эксперимент: бу продуктны Open Prices мәгълүматларын кулланып ясагыз"
 	},

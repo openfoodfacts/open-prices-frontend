@@ -657,6 +657,7 @@
 		"ProductLanguage": "Ürün dili",
 		"ProofNumberOfOutProofs": "Kanıt ({numberOfOutProofs}/{totalNumberOfProofs})",
 		"StoresWhereSold": "Satılan mağazalar",
+		"SyncingProduct": "Syncing the product…",
 		"UseCropModeToAddImage": "Ürün görseli eklemek için prova resminin altındaki kırpma modunu etkinleştirin ve ürünün etrafına bir dikdörtgen çizin.",
 		"ProductMissingPromoBanner": "Deney: Open Prices verilerini kullanarak bu ürünü oluşturun."
 	},

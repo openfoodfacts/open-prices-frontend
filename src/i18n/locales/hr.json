@@ -657,6 +657,7 @@
 		"ProductLanguage": "Product language",
 		"ProofNumberOfOutProofs": "Dokaz ({numberOfOutProofs}/{totalNumberOfProofs})",
 		"StoresWhereSold": "Trgovine gdje se prodaje",
+		"SyncingProduct": "Syncing the product…",
 		"UseCropModeToAddImage": "Da biste dodali sliku proizvoda, omogućite način obrezivanja ispod slike za probu i nacrtajte pravokutnik oko proizvoda.",
 		"ProductMissingPromoBanner": "Eksperiment: stvorite ovaj proizvod koristeći podatke iz Open Prices"
 	},

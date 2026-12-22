@@ -657,6 +657,7 @@
 		"ProductLanguage": "Γλώσσα προϊόντος",
 		"ProofNumberOfOutProofs": "Απόδειξη ({numberOfOutProofs}/{totalNumberOfProofs})",
 		"StoresWhereSold": "Καταστήματα όπου πωλούνται",
+		"SyncingProduct": "Syncing the product…",
 		"UseCropModeToAddImage": "Για να προσθέσετε μια εικόνα προϊόντος, ενεργοποιήστε τη λειτουργία περικοπής κάτω από την εικόνα δοκιμίου και σχεδιάστε ένα ορθογώνιο γύρω από το προϊόν.",
 		"ProductMissingPromoBanner": "Πείραμα: δημιουργήστε αυτό το προϊόν χρησιμοποιώντας δεδομένα από τις τιμές ανοίγματος"
 	},
