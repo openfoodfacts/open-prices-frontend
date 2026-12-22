@@ -17,28 +17,28 @@
     </v-col>
   </v-row>
   <v-row :dense="$vuetify.display.xs">
-    <v-col cols="6" sm="4" md="3" lg="2">
+    <v-col cols="6" sm="4" md="3">
       <StatCard
         :value="totalPriceCount"
         :subtitle="$t('Common.Prices')"
         :todayValue="todayPriceCount"
       />
     </v-col>
-    <v-col cols="6" sm="4" md="3" lg="2">
+    <v-col cols="6" sm="4" md="3">
       <StatCard
         :value="totalProofCount"
         :subtitle="$t('Common.Proofs')"
         :todayValue="todayProofCount"
       />
     </v-col>
-    <v-col cols="6" sm="4" md="3" lg="2">
+    <v-col cols="6" sm="4" md="3">
       <StatCard
         :value="totalLocationCount"
         :subtitle="$t('Common.Locations')"
         :todayValue="todayLocationCount"
       />
     </v-col>
-    <v-col cols="6" sm="4" md="3" lg="2">
+    <v-col cols="6" sm="4" md="3">
       <StatCard
         :value="totalUserCount"
         :subtitle="$t('Common.Contributors')"
