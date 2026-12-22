@@ -657,6 +657,7 @@
 		"ProductLanguage": "لغة المنتج",
 		"ProofNumberOfOutProofs": "الدليل ({numberOfOutProofs}/{totalNumberOfProofs})",
 		"StoresWhereSold": "المتاجر التي تباع فيها",
+		"SyncingProduct": "Syncing the product…",
 		"UseCropModeToAddImage": "لإضافة صورة المنتج، قم بتمكين وضع الاقتصاص أسفل صورة الإثبات وارسم مستطيلاً حول المنتج.",
 		"ProductMissingPromoBanner": "تجربة: أنشئ هذا المنتج باستخدام بيانات من Open Prices"
 	},
