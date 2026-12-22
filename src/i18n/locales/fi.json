@@ -657,6 +657,7 @@
 		"ProductLanguage": "Product language",
 		"ProofNumberOfOutProofs": "Todiste ({numberOfOutProofs}/{totalNumberOfProofs})",
 		"StoresWhereSold": "Myymälät, joissa myydään",
+		"SyncingProduct": "Syncing the product…",
 		"UseCropModeToAddImage": "Lisätäksesi tuotekuvan, ota käyttöön rajaustila vedoskuvan alapuolella ja piirrä suorakulmio tuotteen ympärille.",
 		"ProductMissingPromoBanner": "Kokeilu: luo tämä tuote käyttämällä Open Prices -tietoja"
 	},
