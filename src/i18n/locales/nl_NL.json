@@ -657,6 +657,7 @@
 		"ProductLanguage": "Producttaal",
 		"ProofNumberOfOutProofs": "Bewijs ({numberOfOutProofs}/{totalNumberOfProofs})",
 		"StoresWhereSold": "Winkels waar verkocht",
+		"SyncingProduct": "Syncing the product…",
 		"UseCropModeToAddImage": "Om een productafbeelding toe te voegen, schakelt u de bijsnijdmodus onder de proefafbeelding in en tekent u een rechthoek rond het product.",
 		"ProductMissingPromoBanner": "Experiment: maak dit product met behulp van gegevens uit Open Prices"
 	},
