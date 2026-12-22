@@ -657,6 +657,7 @@
 		"ProductLanguage": "Product language",
 		"ProofNumberOfOutProofs": "Дәлелдеу ({numberOfOutProofs}/{totalNumberOfProofs})",
 		"StoresWhereSold": "Сатылатын дүкендер",
+		"SyncingProduct": "Syncing the product…",
 		"UseCropModeToAddImage": "Өнім суретін қосу үшін дәлелдеу суретінің астындағы қию режимін қосып, өнімнің айналасына тіктөртбұрыш сызыңыз.",
 		"ProductMissingPromoBanner": "Тәжірибе: бұл өнімді Open Prices деректерін пайдаланып жасаңыз"
 	},
