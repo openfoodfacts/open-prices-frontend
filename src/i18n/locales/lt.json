@@ -657,6 +657,7 @@
 		"ProductLanguage": "Product language",
 		"ProofNumberOfOutProofs": "Įrodymas ({numberOfOutProofs}/{totalNumberOfProofs})",
 		"StoresWhereSold": "Parduotuvės, kuriose parduodama",
+		"SyncingProduct": "Syncing the product…",
 		"UseCropModeToAddImage": "Norėdami pridėti produkto paveikslėlį, įjunkite apkirpimo režimą po bandomąja nuotrauka ir nubrėžkite stačiakampį aplink produktą.",
 		"ProductMissingPromoBanner": "Eksperimentas: sukurkite šį produktą naudodami duomenis iš atvirų kainų"
 	},
