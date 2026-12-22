@@ -398,12 +398,15 @@
       >
         <v-divider />
         <v-card-text>
-          <v-progress-circular
-            v-if="loading"
-            color="primary"
-            size="small"
-            indeterminate
-          />
+          <div v-if="loading">
+            <v-progress-circular
+              class="mr-2"
+              color="primary"
+              size="small"
+              indeterminate
+            />
+            <span>{{ $t("CreateOffProduct.SyncingProduct") }}</span>
+          </div>
           <v-row v-if="!loading">
             <v-col cols="12" sm="6" lg="4">
               <ProductCard :product="product" />
@@ -653,17 +656,37 @@ export default {
         this.getProductPrices(product);
       });
     },
-    getProduct(callback) {
+    fetchProduct() {
       return openPricesApi
         .getProductByCode(this.productForm.product_code)
         .catch((error) => {
           if (error.status === 404)
             return { code: this.productForm.product_code, price_count: 0 }; // product not in Open Prices (yet)
           throw error;
+        });
+    },
+    getProduct(callback) {
+      return this.fetchProduct().then((product) => {
+        this.product = product;
+        if (callback) callback(product);
+      });
+    },
+    getCreatedProduct() {
+      // wait for the product to be synced from OFF (via Redis), to show its data & links
+      return utils
+        .pollUntil({
+          fetch: () => this.fetchProduct(),
+          isDone: (product) => !!product.source,
+          maxTries: 8,
+          interval: 2000,
         })
-        .then((product) => {
-          this.product = product;
-          if (callback) callback(product);
+        .then(({ data }) => {
+          // request failed: keep the product loaded at step 2 (same barcode)
+          const product = data || this.product;
+          // still not synced: use the selected flavor, so that the links point to the right project
+          this.product = product.source
+            ? product
+            : { ...product, source: this.productForm.flavor };
         });
     },
     getProductPrices(product) {
@@ -793,7 +816,7 @@ export default {
           () =>
             this.uploadProductImage().then(() => {
               this.step = 3;
-              return this.getProduct();
+              return this.getCreatedProduct();
             }),
           (error) => error_utils.alertApiError(error),
         )
