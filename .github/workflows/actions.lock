@@ -16,7 +16,7 @@ workflows:
         - 'actions/add-to-project@main'
     '.github/workflows/label-collect.yml':
         - 'actions/upload-artifact@v7.0.2'
-    '.github/workflows/labeler.yml':
+    '.github/workflows/label.yml':
         - 'actions/download-artifact@v8.0.2'
         - 'actions/labeler@v7.0.0'
     '.github/workflows/lint-and-test.yml':
