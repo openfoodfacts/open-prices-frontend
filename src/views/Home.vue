@@ -17,29 +17,33 @@
     </v-col>
   </v-row>
   <v-row :dense="$vuetify.display.xs">
-    <v-col cols="6" sm="4" md="3" lg="2">
+    <v-col cols="6" sm="4" md="3">
       <StatCard
         :value="totalPriceCount"
         :subtitle="$t('Common.Prices')"
         :todayValue="todayPriceCount"
       />
     </v-col>
-    <v-col cols="6" sm="4" md="3" lg="2">
+    <v-col cols="6" sm="4" md="3">
       <StatCard
         :value="totalProofCount"
         :subtitle="$t('Common.Proofs')"
         :todayValue="todayProofCount"
       />
     </v-col>
-    <v-col cols="6" sm="4" md="3" lg="2">
+    <v-col cols="6" sm="4" md="3">
       <StatCard
         :value="totalLocationCount"
         :subtitle="$t('Common.Locations')"
         :todayValue="todayLocationCount"
       />
     </v-col>
-    <v-col cols="6" sm="4" md="3" lg="2">
-      <StatCard :value="totalUserCount" :subtitle="$t('Common.Contributors')" />
+    <v-col cols="6" sm="4" md="3">
+      <StatCard
+        :value="totalUserCount"
+        :subtitle="$t('Common.Contributors')"
+        :todayValue="todayUserCount"
+      />
     </v-col>
   </v-row>
   <v-row>
@@ -119,6 +123,7 @@ export default {
       totalProofCount: null, // see getTotalStats
       todayLocationCount: 0,
       totalLocationCount: null, // see getTotalStats
+      todayUserCount: 0,
       totalUserCount: null, // see getTotalStats
       loading: false,
       currentSurvey: null,
@@ -140,6 +145,7 @@ export default {
     this.getTodayPriceCount();
     this.getTodayProofCount();
     this.getTodayLocationCount();
+    this.getTodayUserCount();
     this.getTotalStats();
     this.getCurrentSurvey();
     this.getCurrentChallenge();
@@ -206,6 +212,17 @@ export default {
         })
         .then((data) => {
           this.todayLocationCount = data.total;
+        });
+    },
+    getTodayUserCount() {
+      // new contributors (the users list only returns users with prices)
+      return openPricesApi
+        .getUsers({
+          created__gte: date_utils.currentLocalStartOfDay(),
+          size: 1,
+        })
+        .then((data) => {
+          this.todayUserCount = data.total;
         });
     },
     getTotalStats() {
