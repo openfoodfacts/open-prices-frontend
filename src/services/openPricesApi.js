@@ -428,7 +428,7 @@ export default {
         method: "GET",
       },
       true,
-    ).then(parseJsonResponse);
+    ).then(requireJsonResponse);
   },
 
   updateProof(proofId, inputData = {}) {
@@ -642,7 +642,7 @@ export default {
     const endpointWithParams = `/products/code/${productCode}?${buildURLParams()}`;
     return fetchOpenPrices(endpointWithParams, {
       method: "GET",
-    }).then(parseJsonResponse);
+    }).then(requireJsonResponse);
   },
 
   updateOffProduct(productCode, inputData = {}) {
@@ -683,7 +683,7 @@ export default {
         body: JSON.stringify(data),
       },
       true,
-    ).then(parseJsonResponse);
+    ).then(requireJsonResponse);
   },
 
   getLocations(params = {}) {
