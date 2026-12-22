@@ -657,6 +657,7 @@
 		"ProductLanguage": "Product language",
 		"ProofNumberOfOutProofs": "Dearbhadh ({numberOfOutProofs}/{totalNumberOfProofs})",
 		"StoresWhereSold": "Bùthan far an deach an reic",
+		"SyncingProduct": "Syncing the product…",
 		"UseCropModeToAddImage": "Gus ìomhaigh toraidh a chur ris, cuir modh gearraidh an gnìomh fon dealbh dearbhaidh agus tarraing ceart-cheàrnach timcheall an toraidh.",
 		"ProductMissingPromoBanner": "Deuchainn: cruthaich an toradh seo a’ cleachdadh dàta bho Open Prices"
 	},
