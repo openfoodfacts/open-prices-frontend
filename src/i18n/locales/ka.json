@@ -657,6 +657,7 @@
 		"ProductLanguage": "Product language",
 		"ProofNumberOfOutProofs": "დამტკიცება ({numberOfOutProofs}/{totalNumberOfProofs})",
 		"StoresWhereSold": "მაღაზიები, სადაც იყიდება",
+		"SyncingProduct": "Syncing the product…",
 		"UseCropModeToAddImage": "პროდუქტის სურათის დასამატებლად, ჩართეთ ჩამოჭრის რეჟიმი სურათის ქვემოთ და შემოხაზეთ მართკუთხედი პროდუქტს.",
 		"ProductMissingPromoBanner": "ექსპერიმენტი: შექმენით ეს პროდუქტი ღია ფასების მონაცემების გამოყენებით"
 	},
