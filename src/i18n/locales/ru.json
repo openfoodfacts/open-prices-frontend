@@ -657,6 +657,7 @@
 		"ProductLanguage": "Product language",
 		"ProofNumberOfOutProofs": "Доказательство ({numberOfOutProofs}/{totalNumberOfProofs})",
 		"StoresWhereSold": "Магазины, где продается",
+		"SyncingProduct": "Syncing the product…",
 		"UseCropModeToAddImage": "Чтобы добавить изображение продукта, включите режим кадрирования под пробным изображением и нарисуйте прямоугольник вокруг продукта.",
 		"ProductMissingPromoBanner": "Эксперимент: создать этот продукт, используя данные из Open Prices."
 	},
