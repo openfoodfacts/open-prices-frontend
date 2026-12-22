@@ -657,6 +657,7 @@
 		"ProductLanguage": "Product language",
 		"ProofNumberOfOutProofs": "Ubungqina ({numberOfOutProofs}/{totalNumberOfProofs})",
 		"StoresWhereSold": "Iivenkile ezithengiswayo",
+		"SyncingProduct": "Syncing the product…",
 		"UseCropModeToAddImage": "Ukongeza umfanekiso wemveliso, vula imowudi yesityalo engezantsi komfanekiso wobungqina kwaye uzobe uxande ujikeleze imveliso.",
 		"ProductMissingPromoBanner": "Uvavanyo: yenza le mveliso usebenzisa idatha evela kuMaxabiso aVulekileyo"
 	},
