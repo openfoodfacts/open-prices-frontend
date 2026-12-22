@@ -681,10 +681,8 @@ export default {
           interval: 2000,
         })
         .then(({ data }) => {
-          const product = data || {
-            code: this.productForm.product_code,
-            price_count: 0,
-          };
+          // request failed: keep the product loaded at step 2 (same barcode)
+          const product = data || this.product;
           // still not synced: use the selected flavor, so that the links point to the right project
           this.product = product.source
             ? product
