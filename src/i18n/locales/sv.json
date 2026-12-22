@@ -657,6 +657,7 @@
 		"ProductLanguage": "Produktspråk",
 		"ProofNumberOfOutProofs": "Underlag ({numberOfOutProofs}/{totalNumberOfProofs})",
 		"StoresWhereSold": "Butiker där produkten säljs",
+		"SyncingProduct": "Syncing the product…",
 		"UseCropModeToAddImage": "Aktivera beskärningsläget under underlagsbilden och rita en rektangel runt produkten för att lägga till en produktbild.",
 		"ProductMissingPromoBanner": "Experiment: skapa den här produkten med hjälp av data från Open Prices"
 	},
