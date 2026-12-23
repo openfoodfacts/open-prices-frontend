@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.185.1](https://github.com/openfoodfacts/open-prices-frontend/compare/v1.185.0...v1.185.1) (2026-12-23)
+
+
+### Technical
+
+* Update AGENTS.md with AI disclosure guidelines ([#2615](https://github.com/openfoodfacts/open-prices-frontend/issues/2615)) ([baa2ce5](https://github.com/openfoodfacts/open-prices-frontend/commit/baa2ce55af18e2c49aa52beaf8d238ade3cf9984))
+
 ## [1.185.0](https://github.com/openfoodfacts/open-prices-frontend/compare/v1.184.1...v1.185.0) (2026-12-22)
 
 
