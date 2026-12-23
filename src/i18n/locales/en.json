@@ -822,7 +822,9 @@
 		"PRICE_TAG": "Price tag",
 		"RECEIPT": "Receipt",
 		"GDPR_REQUEST": "GDPR request",
-		"SHOP_IMPORT": "Shop import"
+		"SHOP_IMPORT": "Shop import",
+		"ValidationOpportunities": "{count} to validate",
+		"ValidationOpportunitiesTooltip": "Confirm price tag validation opportunities on this proof"
 	},
 	"ProofCreate": {
 		"SelectProof": "Select a proof",
@@ -847,6 +849,11 @@
 		"Title": "Edit a proof",
 		"Save": "Save",
 		"Success": "Proof edited!"
+	},
+	"ProofValidation": {
+		"Close": "Close",
+		"Empty": "All validation opportunities on this proof have been handled!",
+		"Title": "Validate proof prices"
 	},
 	"ReceiptAnonymize": {
 		"Title": "Anonymize a receipt",
