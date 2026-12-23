@@ -27,6 +27,7 @@ export const useAppStore = defineStore("app", {
       drawer_display_experiments: true,
       preferedTheme: null,
       price_list_display_default_mode: constants.DISPLAY_LIST[0].key,
+      price_validation_display_one_column: false,
       location_finder_default_mode:
         constants.LOCATION_SELECTOR_DISPLAY_LIST[2].key, // Physical
       barcode_scanner_default_mode:
