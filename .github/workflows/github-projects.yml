@@ -40,6 +40,8 @@ on:
       - auto_merge_enabled
       - auto_merge_disabled
 
+permissions: read-all
+
 jobs:
   add-to-design-project:
     name: Add issues to the 🎨 openfoodfacts-design or 📚 documentation project
