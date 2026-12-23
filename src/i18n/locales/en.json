@@ -805,6 +805,14 @@
 		"LoadMore": "Load more",
 		"ProductNotFound": "Product not found in Open Food Facts... Don't hesitate to add it :)"
 	},
+	"ProductOffUpdate": {
+		"CategoriesTitle": "Add product categories",
+		"Close": "Close",
+		"QuantityPlaceholder": "e.g. 500 g, 1 L",
+		"QuantityTitle": "Add product quantity",
+		"Save": "Save",
+		"SignInRequired": "Please sign in to send product updates to Open Food Facts."
+	},
 	"ProofAdd": {
 		"HowToMultiple": "All the price tag images you select should share the same shop location, and been taken on the same day.",
 		"HowToMultipleShort": "Pictures should share the same shop location and date.",
