@@ -833,7 +833,7 @@ export default {
     return fetchOpenPrices(endpointWithParams, {
       method: "GET",
     })
-      .then((response) => response.json())
+      .then(requireJsonResponse)
       .then((data) => {
         if (data && data.created__gte) {
           store.setTodayStats(data);
