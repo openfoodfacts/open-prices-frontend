@@ -793,23 +793,38 @@ export default {
       // stay on the form (step 2) until the product is updated
       this.loading = true;
       // create product
+      // only the product fields (the off-update endpoint refuses other keys)
+      const productFields = {
+        product_name: this.productForm.product_name,
+        brands: this.productForm.brands,
+        quantity: this.productForm.quantity,
+        categories: this.productForm.categories,
+        stores: this.productForm.stores,
+        countries: (this.productForm.countries || []).map((c) =>
+          c.toLowerCase(),
+        ),
+      };
+      // main language: for new products only
+      if (!this.productExists) {
+        productFields.lang = this.productForm.product_language;
+      }
+      // lists are joined with ","; empty fields are not sent (so not cleared in OFF)
+      const update_params = Object.fromEntries(
+        Object.entries(productFields)
+          .map(([key, value]) => [
+            key,
+            Array.isArray(value) ? value.join(",") : value,
+          ])
+          .filter(
+            ([, value]) =>
+              value !== null && value !== undefined && value !== "",
+          ),
+      );
       let inputData = {
         flavor: this.productForm.flavor,
         product_language_code: this.productForm.product_language,
-        update_params: {
-          ...this.productForm,
-          categories: this.productForm.categories.join(","),
-          stores: this.productForm.stores.join(","),
-          countries: this.productForm.countries
-            .map((c) => c.toLowerCase())
-            .join(","),
-        },
+        update_params,
       };
-      // not an OFF field: sent as "lang" (main language), for new products only
-      delete inputData.update_params.product_language;
-      if (!this.productExists) {
-        inputData.update_params.lang = this.productForm.product_language;
-      }
       openPricesApi
         .updateOffProduct(this.productForm.product_code, inputData)
         .then(
