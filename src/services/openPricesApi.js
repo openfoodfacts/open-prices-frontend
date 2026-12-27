@@ -1,4 +1,5 @@
 import { useAppStore } from "../store";
+import router from "../router";
 import constants from "../constants";
 import data_utils from "../utils/data.js";
 
@@ -201,7 +202,9 @@ function fetchOpenPrices(endpointWithParams, options, withToken = false) {
   }
   if (withToken) {
     const store = useAppStore();
-    headers["Authorization"] = `Bearer ${store.user.token}`;
+    if (store.user.token) {
+      headers["Authorization"] = `Bearer ${store.user.token}`;
+    }
   }
   // call fetch
   return fetch(URLWithParams, {
@@ -210,6 +213,18 @@ function fetchOpenPrices(endpointWithParams, options, withToken = false) {
     credentials: "omit",
   }).then((response) => {
     if (response.ok) return response;
+    if (response.status === 401 && withToken) {
+      const store = useAppStore();
+      if (store.user.token) {
+        store.signOut();
+        if (router.currentRoute.value?.name !== "sign-in") {
+          router.push({
+            name: "sign-in",
+            query: { next: router.currentRoute.value?.fullPath },
+          });
+        }
+      }
+    }
     return response
       .json()
       .catch(() => null)
