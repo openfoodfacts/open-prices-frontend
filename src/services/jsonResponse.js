@@ -15,7 +15,7 @@ export async function parseJsonResponse(response) {
 
 export async function requireJsonResponse(response) {
   const data = await parseJsonResponse(response);
-  if (data === null || typeof data !== "object") {
+  if (data === null || typeof data !== "object" || Array.isArray(data)) {
     throw new Error(
       `Expected JSON object response (status ${response?.status ?? "unknown"})`,
     );

@@ -40,9 +40,23 @@ describe("parseJsonResponse", () => {
 });
 
 describe("requireJsonResponse", () => {
-  it("returns parsed JSON object or array responses", async () => {
+  it("returns parsed JSON object responses", async () => {
     const res = new Response(JSON.stringify({ id: 7 }), { status: 200 });
     assert.deepEqual(await requireJsonResponse(res), { id: 7 });
+  });
+
+  it("rejects on JSON array responses", async () => {
+    await assert.rejects(
+      () => requireJsonResponse(new Response("[]", { status: 200 })),
+      /Expected JSON object response/,
+    );
+    await assert.rejects(
+      () =>
+        requireJsonResponse(
+          new Response(JSON.stringify([{ id: 1 }]), { status: 200 }),
+        ),
+      /Expected JSON object response/,
+    );
   });
 
   it("rejects on 204, empty, whitespace, malformed, or primitive responses", async () => {
