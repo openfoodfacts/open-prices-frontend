@@ -749,8 +749,10 @@ export default {
           if (this.productExists) {
             this.productForm.flavor = product.source;
             this.productForm.product_name = product.product_name;
-            this.productForm.quantity =
-              product.product_quantity + product.product_quantity_unit;
+            // missing quantity: "" (not sent), instead of null + null = 0
+            this.productForm.quantity = product.product_quantity
+              ? `${product.product_quantity}${product.product_quantity_unit || ""}`
+              : "";
             this.productForm.categories = product.categories_tags;
             this.productForm.brands = product.brands_tags;
             this.productForm.stores = null;
