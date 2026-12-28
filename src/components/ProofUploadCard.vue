@@ -8,7 +8,8 @@
     </template>
     <v-divider v-if="!hideHeader" />
     <v-card-text>
-      <v-sheet v-if="step === 1">
+      <!-- v-show: keep the form filled, to come back to it if the upload fails -->
+      <v-sheet v-show="step === 1">
         <v-row v-if="showTopAlertOrBanner">
           <v-col>
             <template v-if="proofIsTypePriceTag">
@@ -87,7 +88,7 @@
           :locationType="locationObject?.type"
         />
       </v-sheet>
-      <v-sheet v-else-if="step === 2">
+      <v-sheet v-if="step === 2">
         <v-progress-linear
           v-model="proofObjectList.length"
           :max="proofImageList.length"
@@ -433,48 +434,46 @@ export default {
         this.finalizeDraftProof(this.receiptDraftProof);
         return;
       }
-      // chain uploads sequentially
-      this.proofImageList.reduce((promise, proofImage) => {
-        return promise.then(() =>
-          this.uploadProof(proofImage)
-            .then((data) => {
-              if (data.id) {
-                this.proofObjectList = this.proofObjectList.concat(data);
-              }
-            })
-            .catch((error) => {
-              console.log(JSON.stringify(error));
-            }),
-        );
-      }, Promise.resolve());
+      // chain uploads sequentially (a failed upload doesn't stop the next ones)
+      this.proofImageList
+        .reduce((promise, proofImage) => {
+          return promise.then(() =>
+            this.uploadProof(proofImage)
+              .then((data) => {
+                if (data.id) {
+                  this.proofObjectList = this.proofObjectList.concat(data);
+                }
+              })
+              .catch((error) => {
+                alert(`Error (${proofImage.name}): ${error.message}`);
+                console.log(error);
+              }),
+          );
+        }, Promise.resolve())
+        .then(() => {
+          this.loading = false;
+          if (this.proofObjectList.length === 0) {
+            // all uploads failed: back to the form
+            this.step = 1;
+          } else if (this.proofObjectList.length < this.proofImageList.length) {
+            // some uploads failed: continue with the others
+            // (all uploaded: see the proofObjectList watcher)
+            this.step = 3;
+            this.$emit("done", this.proofObjectList.length);
+          }
+        });
     },
     uploadProof(proofImage) {
       this.loading = true;
-      // eslint-disable-next-line no-unused-vars
-      return new Promise((resolve, reject) => {
-        image_utils
-          .compressProofImage(proofImage)
-          .then((proofImageCompressed) => {
-            openPricesApi
-              .createProof(
-                proofImageCompressed,
-                this.proofForm,
-                this.$route.path,
-              )
-              .then((data) => {
-                this.loading = false;
-                resolve(data);
-              })
-              .catch((error) => {
-                alert(`Error: ${error.message}`);
-                console.log(error);
-                this.loading = false;
-              });
-          });
-        // .finally(() => {
-        //   console.log('Compress complete')
-        // })
-      });
+      return image_utils
+        .compressProofImage(proofImage)
+        .then((proofImageCompressed) =>
+          openPricesApi.createProof(
+            proofImageCompressed,
+            this.proofForm,
+            this.$route.path,
+          ),
+        );
     },
     finalizeDraftProof(proofDraft) {
       this.loading = true;
@@ -488,6 +487,7 @@ export default {
           alert(`Error: ${error.message}`);
           console.log(error);
           this.loading = false;
+          this.step = 1; // back to the form (the draft is kept)
         });
     },
     receiptAnonymizeDone(draftProof) {
