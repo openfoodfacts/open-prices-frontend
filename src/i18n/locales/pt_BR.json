@@ -86,9 +86,9 @@
 			"SelectRecentProof": "Selecione um comprovante recente"
 		},
 		"ProductInfo": {
-			"CategoryHelpText": "This list is a selection of categories for products sold without barcode: raw & bulk food (fruits, vegetables, meats...) from Open Food Facts, and a few non-food categories (fuels, tickets...) from Open Products Facts.",
+			"CategoryHelpText": "Esta lista é uma seleção de categorias de produtos vendidos sem código de barras: alimentos crus e a granel (frutas, legumes, carnes...) do Open Food Facts, e algumas categorias de produtos não alimentícios (combustíveis, ingressos...) do Open Products Facts.",
 			"CategoryLabel": "Categoria",
-			"CategoryNotFound": "No category found. Missing? Let us know {url}!",
+			"CategoryNotFound": "Nenhuma categoria encontrada. Está faltando? Informe-nos {url}!",
 			"OriginLabel": "Origem",
 			"ProductBarcode": "Código de barra do produto",
 			"Scan": "Digitalizar",
@@ -120,12 +120,12 @@
 		}
 	},
 	"BarcodeScanner": {
-		"CameraError": "The camera could not be started: {error}",
+		"CameraError": "Não foi possível iniciar a câmera: {error}",
 		"Htlm5-qrcode": {
 			"Text": "distribuído por {url}"
 		},
-		"SimilarBarcodes": "Similar barcodes",
-		"SimilarBarcodesExplanation": "These products have barcodes that are close to the detected barcode. Maybe one of them is the product you are looking for?"
+		"SimilarBarcodes": "Códigos de barras semelhantes",
+		"SimilarBarcodesExplanation": "Esses produtos têm códigos de barras semelhantes ao código de barras detectado. Talvez um deles seja o produto que você está procurando?"
 	},
 	"BarcodeManualInput": {
 		"Barcode": "Código de barras",
@@ -133,7 +133,7 @@
 	},
 	"Challenge": {
 		"Title": "Desafio da comunidade",
-		"Subtitle": "Join other food price enthusiasts in gathering information about {challenge_title}. {challenge_subtitle}",
+		"Subtitle": "Junte-se a outros entusiastas de preços de alimentos na coleta de informações sobre {challenge_title}. {challenge_subtitle}",
 		"StepTakePictures": {
 			"Title": "Em lojas, fotografe as etiquetas de preço",
 			"line1": "Fotos podem incluir uma ou mais etiquetas de preço. Códigos de barra devem ser legíveis. Por exemplo:",
@@ -148,11 +148,11 @@
 			"line4": "Esse é um trabalho colaborativo. Mesmo que você não tenha enviado nenhuma foto, você ainda assim pode ajudar os outros validando."
 		},
 		"StepCategories": {
-			"Title": "Add products to the categories",
-			"line1": "Many products belong to the challenge categories but are not yet categorized as such in {name}, so their prices don't count towards the challenge.",
-			"line2": "Hunger Games is a game where you confirm the categories our robots have guessed for products. Answering the questions for the challenge categories will add the missing products.",
-			"line3": "Questions are grouped by sub-category, so the game will first show you a list of sub-categories to choose from.",
-			"line4": "Pick a category to start playing!"
+			"Title": "Adicione produtos às categorias",
+			"line1": "Muitos produtos pertencem às categorias do desafio, mas ainda não estão categorizados como tal em {name}, portanto, seus preços não contam para o desafio.",
+			"line2": "Hunger Games é um jogo onde você confirma as categorias de produtos que nossos robôs adivinharam. Responder às perguntas das categorias do desafio adicionará os produtos que faltam.",
+			"line3": "As perguntas são agrupadas por subcategoria, portanto o jogo primeiro mostrará uma lista de subcategorias para você escolher.",
+			"line4": "Escolha uma categoria para começar a jogar!"
 		},
 		"PicturesAddedByYou": "Fotos adicionadas por você",
 		"Prices": "{challenge_title} preços",
@@ -196,10 +196,10 @@
 		"Added": "Adicionado",
 		"AdditionalInfo": "Informação adicional",
 		"All": "Todos",
-		"Badge": "Badge",
-		"Badges": "Badges",
-		"BadgeCount": "{count} badges | {count} badge | {count} badges",
-		"BadgeAchievementDate": "Achievement date",
+		"Badge": "Distintivo",
+		"Badges": "Emblemas",
+		"BadgeCount": "{count} emblemas | {count} emblema | {count} emblemas",
+		"BadgeAchievementDate": "Data da conquista",
 		"Barcode": "Código de barras",
 		"Barcodes": "Códigos de barras",
 		"BarcodeScan": "Escanear um código de barras",
@@ -230,7 +230,7 @@
 		"ChallengeCount": "{count} desafios | {count} desafio | {count} desafios",
 		"City": "Cidade",
 		"Cities": "Cidades",
-		"CityCount": "{count} cities | {count} city | {count} cities",
+		"CityCount": "{count} cidades | {count} cidade | {count} cidades",
 		"Chart": "Gráfico",
 		"Clear": "Limpar",
 		"Close": "Fechar",
@@ -238,9 +238,9 @@
 		"Community": "Comunidade",
 		"CommunityPrices": "Preços comunitários",
 		"CommunityProofs": "Provas comunitárias",
-		"Congratulations": "Congratulations",
-		"CongratulationsFirstPriceInLocation": "Congratulations, you're the first contributor to upload a price in this location!",
-		"CongratulationsFirstProofInLocation": "Congratulations, you're the first contributor to upload a proof in this location!",
+		"Congratulations": "Parabéns",
+		"CongratulationsFirstPriceInLocation": "Parabéns, você é o primeiro colaborador a enviar um preço neste local!",
+		"CongratulationsFirstProofInLocation": "Parabéns, você é o primeiro colaborador a enviar uma prova neste local!",
 		"Consumption": "Consumo",
 		"ConsumptionPrices": "Preços de consumo",
 		"ConsumptionProofs": "Provas de consumo",
@@ -249,7 +249,7 @@
 		"Contributions": "Contribuições",
 		"Confirm": "Confirmar",
 		"Count": "Contagem",
-		"CountToday": "+{count} today",
+		"CountToday": "+{count} hoje",
 		"Country": "País",
 		"Countries": "Países",
 		"CountryCount": "{count} países | {count} país | {count} países",
@@ -263,7 +263,7 @@
 		"Dashboard": "Painel de controle",
 		"DisplayNoun": "Mostrar",
 		"DisplayVerb": "Mostrar",
-		"Displays": "Displays",
+		"Displays": "Exibições",
 		"DisplayList": "Lista",
 		"DisplayPriceList": "Lista",
 		"DisplayTable": "Tabela",
@@ -271,13 +271,13 @@
 		"DisplayPriceMap": "Mapa",
 		"DisplayPriceChart": "Gráfico",
 		"Done": "Concluído",
-		"EndingSoon": "Ending soon",
+		"EndingSoon": "Termina em breve",
 		"Error": "Erro",
 		"Experiment": "Experimentar",
 		"Experiments": "Experimentos",
 		"Explore": "Explorar",
 		"FromPriceTag": "A partir de uma etiqueta de preço",
-		"FromPriceTags": "From price tags",
+		"FromPriceTags": "A partir das etiquetas de preço",
 		"FromReceipt": "De um recibo",
 		"GoToProof": "Ir para o comprovante",
 		"Join": "Juntar",
@@ -296,7 +296,7 @@
 		"LocationFindShop": "Encontre a localização da loja",
 		"LocationMissing": "Localização faltando",
 		"LocationSearchByName": "Pesquisar por nome e cidade",
-		"LocationsCompare": "Compare 2 locations",
+		"LocationsCompare": "Comparar 2 locais",
 		"Date": "Data",
 		"DateMissing": "Data faltando",
 		"DateProofHelpText": "Data da foto.",
@@ -323,31 +323,31 @@
 		"ExamplesWithColonAndValue": "Exemplos: {value}",
 		"Edit": "Editar",
 		"End": "Finalizar",
-		"ErrorServer": "Error: server error",
+		"ErrorServer": "Erro: erro do servidor",
 		"Favorite": "Favoritar",
-		"FavoritesAdd": "Add to favorites",
-		"FavoritesRemove": "Remove from favorites",
+		"FavoritesAdd": "Adicionar aos favoritos",
+		"FavoritesRemove": "Remover dos favoritos",
 		"FieldIsRequired": "Campo obrigatório",
 		"FilterNoun": "Filtro",
 		"FilterVerb": "Filtro",
-		"Filters": "Filters",
+		"Filters": "Filtros",
 		"FilterChallengesShowAllStatus": "Mostrar todos os desafios",
 		"FilterWithPriceCount": "Com preços",
 		"FilterWithLocationCount": "Com localizações",
 		"FilterProductWithPriceCount": "Com um preço",
 		"FilterProductWithPriceCountHide": "Ocultar produtos com preços",
-		"FilterProductWithPriceOwner": "Show only products with my prices",
+		"FilterProductWithPriceOwner": "Mostrar apenas os produtos com os meus preços.",
 		"FilterProductWithoutPriceCount": "Sem preços",
 		"FilterPriceMoreThan30DaysHide": "Esconder preços com mais de 30 dias",
 		"FilterProofWithPriceCountHide": "Ocultar provas com preços",
-		"FilterPriceTagWithProofOwner": "Show only prices from my proofs",
-		"FilterPriceTagWithTagPredictionBarcodeValid": "Show only prices with a valid barcode",
-		"FilterPriceTagWithTagPredictionProductExists": "Show only prices with a valid product",
-		"FilterPriceTagWithTagPredictionCategoryTagValid": "Show only prices with a valid category tag",
-		"FilterPriceTagWithTagInvalidInclude": "Include prices flagged as invalid (AI)",
+		"FilterPriceTagWithProofOwner": "Mostrar apenas os preços das minhas provas.",
+		"FilterPriceTagWithTagPredictionBarcodeValid": "Mostrar apenas preços com código de barras válido.",
+		"FilterPriceTagWithTagPredictionProductExists": "Mostrar apenas preços de produtos válidos",
+		"FilterPriceTagWithTagPredictionCategoryTagValid": "Mostrar apenas preços com uma etiqueta de categoria válida.",
+		"FilterPriceTagWithTagInvalidInclude": "Incluir preços sinalizados como inválidos (IA)",
 		"FilterLocationWithPriceCountHide": "Oculte locais com preços",
 		"FilterUserWithPriceCountHide": "Oculte colaboradores com preços",
-		"FilterFlagShowClosed": "Include closed reports",
+		"FilterFlagShowClosed": "Incluir relatórios encerrados",
 		"Fix": "Corrigir",
 		"FAQ": "Perguntas frequentes",
 		"FrequentlyAskedQuestions": "Perguntas frequentes",
@@ -356,8 +356,8 @@
 		"Help": "Ajuda",
 		"Here": "Aqui",
 		"History": "Histórico",
-		"HistoryPrice": "Price history",
-		"HistoryProof": "Proof history",
+		"HistoryPrice": "Histórico de preços",
+		"HistoryProof": "Histórico de provas",
 		"Image": "Imagem",
 		"ImageSelect": "Selecionar uma imagem",
 		"ImageSelectMultiple": "Selecionar imagens",
@@ -397,11 +397,11 @@
 		"Online": "Online",
 		"Open": "Abrir",
 		"OpenWithTheAssistant": "Abrir com o assistente",
-		"OrderNoun": "Order",
-		"OrderVerb": "Order",
-		"Orders": "Orders",
-		"OrderFlagCreatedDESC": "Report date",
-		"OrderFlagReasonASC": "Report reason",
+		"OrderNoun": "Pedido",
+		"OrderVerb": "Pedido",
+		"Orders": "Pedidos",
+		"OrderFlagCreatedDESC": "Data do relatório",
+		"OrderFlagReasonASC": "Motivo da denúncia",
 		"OrderNameASC": "Nome",
 		"OrderLocationCountDESC": "Contagem de localizações",
 		"OrderProductUniqueScansDESC": "Número de digitalizações",
@@ -432,19 +432,19 @@
 		"PicturesAddedByYou": "Fotos adicionadas por você",
 		"PRICE_TAG": "Etiqueta de preço",
 		"PriceTags": "Etiquetas de preço",
-		"PriceTagsBoundingBoxesDisplay": "Display price tag bounding boxes",
-		"PriceTagsBoundingBoxesHide": "Hide price tag bounding boxes",
+		"PriceTagsBoundingBoxesDisplay": "Exibir caixas delimitadoras de etiquetas de preço",
+		"PriceTagsBoundingBoxesHide": "Ocultar caixas delimitadoras de etiquetas de preço",
 		"PriceCount": "{count} preços | {count} preço | {count} preços",
 		"PriceAddedCount": "{count} preços adicionados | {count} preço adicionado | {count} preços adicionados",
 		"PriceAddProgress": "{numberOfPricesAdded} / {totalNumberOfPrices} preços adicionados",
-		"PriceNotAddedCount": "{count} prices could not be added | {count} price could not be added | {count} prices could not be added",
+		"PriceNotAddedCount": "{count} preços não puderam ser adicionados | {count} preço não pôde ser adicionado | {count} preços não puderam ser adicionados",
 		"PriceToValidateCount": "{count} preços para validar | {count} preço para validar | {count} preços para validar",
 		"PriceCreated": "Preço criado!",
 		"PriceMissing": "Preço faltando",
 		"PricePerMissing": "Preço por unidade faltante",
-		"PriceDiscountInvalid": "Discounted price is higher than full price",
+		"PriceDiscountInvalid": "O preço com desconto é superior ao preço integral.",
 		"PriceAlreadyUploaded": "Preço já carregado",
-		"PriceTagAlreadyHandled": "Price tag already handled",
+		"PriceTagAlreadyHandled": "Preço já definido",
 		"PriceReadyToBeUploaded": "Preço pronto para ser carregado",
 		"PricesAlreadyUploaded": "Preços já carregados",
 		"PricesAll": "Todos os preços",
@@ -456,7 +456,7 @@
 		"Private": "Privado",
 		"Privacy": "Privacidade",
 		"ProductCount": "{count} produtos | {count} produto | {count} produtos",
-		"ProductCreated": "Product created!",
+		"ProductCreated": "Produto criado!",
 		"ProductsCreated": "Produtos criados",
 		"ProductFind": "Encontre o produto",
 		"ProductMissing": "Produto faltando",
@@ -488,7 +488,7 @@
 		"Recent": "Recente",
 		"Re-open": "Reabrir",
 		"ReportProblem": "Relatar um problema",
-		"ReportCount": "{count} reports | {count} report | {count} reports",
+		"ReportCount": "{count} relatórios | {count} relatório | {count} relatórios",
 		"Reset": "Restaurar",
 		"Resolved": "Resolvido",
 		"Reuses": "Reutilizações",
@@ -497,10 +497,10 @@
 		"Search": "Procurar",
 		"Select": "Selecionar",
 		"Send": "Enviar",
-		"ServerError": "Error: server error",
+		"ServerError": "Erro: erro do servidor",
 		"Settings": "Configurações",
 		"SHOP_IMPORT": "Importação de loja",
-		"SignInOFFAccount": "Sign in with your {url} credentials",
+		"SignInOFFAccount": "Faça login com suas credenciais {url}",
 		"SignedIn": "Conectado!",
 		"SignIn": "Iniciar sessão",
 		"SignOut": "Sair",
@@ -511,9 +511,9 @@
 		"Start": "Começar",
 		"Stats": "Estatísticas",
 		"Status": "Estado",
-		"SuggestedBarcodeWithColon": "Suggested barcode:",
-		"SuggestedLocationsWithColon": "Suggested locations:",
-		"SuggestedWithColon": "Suggested:",
+		"SuggestedBarcodeWithColon": "Código de barras sugerido:",
+		"SuggestedLocationsWithColon": "Locais sugeridos:",
+		"SuggestedWithColon": "Sugerido:",
 		"Summary": "Resumo",
 		"TaglineOriginal": "Um banco de dados público e aberto de preços dos alimentos",
 		"TaglineAlt1": "O banco de dados público e aberto de preços",
@@ -571,7 +571,7 @@
 		"WithoutAPrice": "Sem preço",
 		"Year": "Ano",
 		"Years": "Anos",
-		"YearCount": "{count} years | {count} year | {count} years",
+		"YearCount": "{count} anos | {count} ano | {count} anos",
 		"Yes": "Sim",
 		"No": "Não",
 		"Food": "Alimentação",
@@ -579,7 +579,7 @@
 		"Beauty": "Beleza"
 	},
 	"CountryFilter": {
-		"Search": "Search a country"
+		"Search": "Pesquisar um país"
 	},
 	"ContributionAssistant": {
 		"Steps": {
@@ -621,18 +621,18 @@
 			"NewPriceTag": "Nova etiqueta de preço"
 		},
 		"OpenWithTheAssistant": "Abrir com o assistente",
-		"ProofNotPriceTag": "This proof is not a price tag."
+		"ProofNotPriceTag": "Essa prova não é uma etiqueta de preço."
 	},
 	"Community": {
 		"JoinUs": "Junte-se a nós!",
 		"HowToUseTheData": "Use os dados"
 	},
 	"Contribute": {
-		"OtherWaysToContribute": "Other ways to contribute",
-		"FidelityCardGDPRRequest": "You have a fidelity card? You can {gdpr_request_link}",
-		"GDPRRequestLink": "make a GDPR request and upload the list of prices",
-		"ParticipateInChallenges": "Participate in one of our challenges",
-		"LearnMoreAboutCommunity": "Learn more about the Open Prices project and its community",
+		"OtherWaysToContribute": "Outras formas de contribuir",
+		"FidelityCardGDPRRequest": "Você tem um cartão fidelidade? Você pode {gdpr_request_link}",
+		"GDPRRequestLink": "Faça um pedido de conformidade com o RGPD e carregue a lista de preços.",
+		"ParticipateInChallenges": "Participe de um dos nossos desafios",
+		"LearnMoreAboutCommunity": "Saiba mais sobre o projeto Open Prices e sua comunidade.",
 		"ContributeToOFF": "Contribua para o Open Food Facts"
 	},
 	"ChangeCurrencyDialog": {
@@ -651,13 +651,13 @@
 		"EnableCropMode": "Habilitar modo de corte",
 		"Flavor": "Selecione o projeto em que o produto deve ser criado",
 		"NextProof": "Próximo comprovante",
-		"OtherLanguages": "Other languages",
+		"OtherLanguages": "Outros idiomas",
 		"PreviousProof": "Prova anterior",
 		"ProductAlreadyExists": "O produto já existe",
 		"ProductLanguage": "Idioma do produto",
 		"ProofNumberOfOutProofs": "Prova ({numberOfOutProofs}/{totalNumberOfProofs})",
 		"StoresWhereSold": "Lojas onde foi vendido",
-		"SyncingProduct": "Syncing the product…",
+		"SyncingProduct": "Sincronizando o produto…",
 		"UseCropModeToAddImage": "Para adicionar uma imagem do produto, ative o modo de corte abaixo da imagem de prova e desenhe um retângulo ao redor do produto.",
 		"ProductMissingPromoBanner": "Experimento: crie este produto usando dados do Open Prices."
 	},
@@ -705,28 +705,28 @@
 		"PoweredBy": {
 			"text": "distribuído por {url}"
 		},
-		"FavoriteLocations": "No favorite locations | Favorite location {favoriteLocationNumber} | Favorite locations {favoriteLocationNumber}",
+		"FavoriteLocations": "Sem locais favoritos | Local favorito {favoriteLocationNumber} | Locais favoritos {favoriteLocationNumber}",
 		"RecentLocations": "Nenhum local recente | Localização recente {recentLocationNumber}| Locais recentes {recentLocationNumber}",
 		"Result": "Resultado {resultNumber} | Resultados {resultNumber}",
 		"SearchByName": "Pesquise sua loja por nome e cidade",
-		"SearchError": "The location search failed. Please check your connection and try again.",
+		"SearchError": "A busca de localização falhou. Verifique sua conexão e tente novamente.",
 		"Title": "Pesquise a localização da sua loja",
 		"Warning": "O mecanismo de busca para encontrar lojas não é muito preciso.{newline} Não hesite em acrescentar o nome da rua para restringir os resultados.{newline} Exemplos: Carrefour City 15e Paris ; Sainsbury's camden Londres"
 	},
 	"NearbyPriceFilter": {
-		"ActiveButton": "Nearby ({radius} km)",
-		"Button": "Nearby",
-		"ChooseLocation": "Choose a location",
-		"CurrentPosition": "Current position",
-		"GeolocationFailed": "Your position could not be retrieved. Check the browser location permission or choose a location instead.",
-		"GeolocationUnsupported": "Location is not supported by this browser. Choose a location instead.",
-		"LocationSourceHelp": "The selected place is used only for its coordinates. Price addresses come from the Open Prices location data enriched from OpenStreetMap.",
-		"MissingCoordinates": "This place has no usable coordinates.",
-		"Radius": "Radius",
+		"ActiveButton": "Próximo ({radius} km)",
+		"Button": "Perto",
+		"ChooseLocation": "Escolha o local",
+		"CurrentPosition": "Posição atual",
+		"GeolocationFailed": "Não foi possível obter sua localização. Verifique as permissões de localização do navegador ou escolha outra localização.",
+		"GeolocationUnsupported": "Este navegador não suporta localização. Escolha uma localização.",
+		"LocationSourceHelp": "O local selecionado é usado apenas para suas coordenadas. Os endereços com preços provêm dos dados de localização do Open Prices, enriquecidos a partir do OpenStreetMap.",
+		"MissingCoordinates": "Este local não possui coordenadas utilizáveis.",
+		"Radius": "Raio",
 		"RadiusValue": "{radius} km",
-		"SelectedLocation": "Selected location",
-		"Title": "Prices near a location",
-		"UseCurrentPosition": "Use my position"
+		"SelectedLocation": "Localização selecionada",
+		"Title": "Preços próximos a um local",
+		"UseCurrentPosition": "Use minha posição"
 	},
 	"NotFound": {
 		"Subtitle": "A página que você procura parece não existir...",
@@ -789,7 +789,7 @@
 		"InvalidBarcodeLength": "Comprimento do código de barras inválido",
 		"ProductBrandMissing": "Marca do produto ausente",
 		"ProductCategoriesMissing": "Categorias de produtos ausentes",
-		"ProductNameFromPrice": "Name taken from a contributed price: this product is not in Open Food Facts yet",
+		"ProductNameFromPrice": "Nome retirado de um preço fornecido: este produto ainda não está disponível no Open Food Facts.",
 		"ProductQuantityGram": "{0} g",
 		"ProductQuantityKilogram": "{0} kg",
 		"ProductQuantityLitre": "{0} l",
@@ -815,7 +815,7 @@
 		"ReceiptAIWarning": "Usaremos IA no seu recibo para extrair preços.",
 		"PromoProofPriceTagAddMultiple": "Para carregar várias etiquetas de preço (mesma localização da loja e data), clique aqui!",
 		"PromoReceiptAssistant": "Experimente: experimente o novo assistente de recibos para extrair automaticamente os preços dos seus recibos!",
-		"ProofUploadProgressWarning": "Do not close this tab or refresh the page while your pictures are uploading!"
+		"ProofUploadProgressWarning": "Não feche esta aba nem atualize a página enquanto suas fotos estiverem sendo carregadas!"
 	},
 	"ProofCard": {
 		"Proof": "Demonstração",
@@ -849,14 +849,14 @@
 		"Success": "Comprovante editado!"
 	},
 	"ReceiptAnonymize": {
-		"Title": "Anonymize a receipt",
+		"Title": "Anonimizar um recibo",
 		"Save": "Salvar",
-		"EditRedactBoxes": "Edit & redact boxes",
-		"EnableBoxDrawMode": "Enable box draw mode",
-		"EnableBoxRemoveMode": "Enable box remove mode",
-		"WaitingForReceiptUpload": "Waiting for receipt upload...",
-		"WaitingForAnonymizationPrediction": "Waiting for anonymization prediction...",
-		"Anonymize": "Anonymize"
+		"EditRedactBoxes": "Editar e ocultar caixas",
+		"EnableBoxDrawMode": "Ativar o modo de desenho de caixa",
+		"EnableBoxRemoveMode": "Ativar o modo de remoção da caixa",
+		"WaitingForReceiptUpload": "Aguardando o envio do recibo...",
+		"WaitingForAnonymizationPrediction": "Aguardando previsão de anonimização...",
+		"Anonymize": "Anonimizar"
 	},
 	"ReceiptAssistant": {
 		"AddNewItem": "Adicionar novo item",
@@ -864,14 +864,14 @@
 		"PriceAlreadyCreated": "Preço já criado",
 		"PriceAlreadyCreatedForItem": "Preço já criado para o item",
 		"PriceReadyToBeAdded": "Preço pronto para ser adicionado",
-		"ProofNotOwned": "This receipt belongs to another user: only its owner can add prices.",
-		"ProofNotReceipt": "This proof is not a receipt.",
+		"ProofNotOwned": "Este recibo pertence a outro usuário: somente o proprietário pode adicionar preços.",
+		"ProofNotReceipt": "Este comprovante não é um recibo.",
 		"ReceiptItems": "Itens do recibo",
 		"ReceiptItemsCheck": "Itens de recibo, verificação e correção",
 		"WaitForExtraction": "Extraindo itens do recibo automaticamente, aguarde..."
 	},
 	"ReceiptCrop": {
-		"Title": "Crop a receipt"
+		"Title": "Recortar um recibo"
 	},
 	"Reuses": {
 		"AlertNew": "Sua reutilização está faltando? Avise-nos {url}!",
@@ -915,10 +915,10 @@
 			"Title": "Adicionar comprovantes (etiquetas de preço)"
 		},
 		"CompareLocations": {
-			"Title": "Compare 2 locations"
+			"Title": "Comparar 2 locais"
 		},
 		"Badges": {
-			"Title": "Badges"
+			"Title": "Emblemas"
 		},
 		"Explore": {
 			"Title": "Explorar"
@@ -970,7 +970,7 @@
 		},
 		"Home": {
 			"Title": "Início",
-			"Help": "{op_name} is a project to collect and share prices of products around the world. It's a publicly available dataset that can be used for research, analysis, and more!"
+			"Help": "{op_name} é um projeto para coletar e compartilhar preços de produtos em todo o mundo. É um conjunto de dados disponível publicamente que pode ser usado para pesquisa, análise e muito mais!"
 		},
 		"Dashboard": {
 			"Title": "Painel de controle"
@@ -1034,14 +1034,14 @@
 		},
 		"Challenges": {
 			"Title": "Desafios",
-			"Help": "Challenges are a way for the community to focus their efforts and gather prices of specific products. They usually last a month, and contributors are ranked by their contribution.\n\nCheck the ongoing challenges below to participate, or visit the past challenges data."
+			"Help": "Os desafios são uma forma da comunidade concentrar seus esforços e coletar preços de produtos específicos. Geralmente duram um mês, e os participantes são classificados de acordo com sua contribuição.\n\nConfira os desafios em andamento abaixo para participar ou visite os dados dos desafios anteriores."
 		},
 		"CommunityChallenge": {
 			"Title": "Desafio da comunidade"
 		},
 		"Validate": {
 			"Title": "Validar",
-			"Help": "After a few seconds, price tags information is automatically extracted from uploaded pictures, but help is still needed to validate its accuracy. This is done as a community effort.\n\nFor each price tag shown, check that the price, barcode or category are correct, fix them if needed and confirm. When you confirm a price, it's added to the public database and shared with the community.\n\nUnreadable or invalid prices can be marked as errors. If you're unsure, you can ignore the price and let another contributor have a go at it."
+			"Help": "Após alguns segundos, as informações das etiquetas de preço são extraídas automaticamente das imagens enviadas, mas ainda é necessário verificar sua precisão. Isso é feito em colaboração com a comunidade.\n\nPara cada etiqueta de preço exibida, verifique se o preço, o código de barras ou a categoria estão corretos, corrija-os se necessário e confirme. Ao confirmar um preço, ele é adicionado ao banco de dados público e compartilhado com a comunidade.\n\nPreços ilegíveis ou inválidos podem ser marcados como erros. Se você tiver dúvidas, pode ignorar o preço e deixar que outro colaborador o faça."
 		},
 		"ValidatePrices": {
 			"Title": "Validar preços"
@@ -1060,7 +1060,7 @@
 		"Password": "Palavra-passe",
 		"Title": "Iniciar sessão",
 		"SignInOFFAccount": "Entrar com sua {url} conta",
-		"SignInWithOpenFoodFactsAuth": "Sign in with {off_name} auth",
+		"SignInWithOpenFoodFactsAuth": "Entre com a autenticação {off_name}",
 		"UsernameLabel": "Nome de usuário",
 		"WrongCredentials": "Erro: credenciais erradas"
 	},
@@ -1090,8 +1090,8 @@
 		"LastUpdated": "Última atualização em {date}"
 	},
 	"Surveys": {
-		"HelpFeatures": "Help us build the next features in {op_name}!",
-		"SurveyGamification": "Take our 1-minute gamification survey."
+		"HelpFeatures": "Ajude-nos a construir os próximos recursos em {op_name}!",
+		"SurveyGamification": "Responda à nossa pesquisa de gamificação de 1 minuto."
 	},
 	"UserDashboard": {
 		"LatestPrices": "Preços mais recentes",
@@ -1120,7 +1120,7 @@
 		"CountryLabel": "País",
 		"CurrencyLabel": "Moeda",
 		"BarcodeScanner": "Leitor de código de barras",
-		"BarcodeScannerLibrary": "Barcode scanner library",
+		"BarcodeScannerLibrary": "Biblioteca de leitores de código de barras",
 		"DefaultMode": "Modo Padrão",
 		"FavoriteCurrencies": "Moedas favoritas",
 		"CurrencyRequired": "Pelo menos uma moeda é necessária",
