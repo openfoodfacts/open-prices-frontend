@@ -194,6 +194,9 @@ export const useAppStore = defineStore("app", {
         today: { ...todayStats, fetched_at: Date.now() },
       };
     },
+    clearTodayStats() {
+      this.stats = { ...this.stats, today: null };
+    },
   },
   // pinia-plugin-persistedstate
   persist: {

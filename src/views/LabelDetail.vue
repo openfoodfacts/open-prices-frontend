@@ -333,7 +333,10 @@ export default {
       return openPricesApi
         .getPrices(this.getPricesParams)
         .then((data) => {
-          if (!data.items) return;
+          if (!data.items?.length) {
+            this.labelPriceTotal = this.labelPriceList.length;
+            return;
+          }
           this.labelPriceList.push(...data.items);
           this.labelPriceTotal = data.total;
         })

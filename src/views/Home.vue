@@ -187,16 +187,12 @@ export default {
         (price) => price.id === priceId,
       );
       if (index === -1) return;
-      const [removedPrice] = this.latestPriceList.splice(index, 1);
+      this.latestPriceList.splice(index, 1);
       if (this.totalPriceCount != null && this.totalPriceCount > 0) {
         this.totalPriceCount -= 1;
       }
-      if (
-        removedPrice.created > date_utils.currentLocalStartOfDay() &&
-        this.todayPriceCount > 0
-      ) {
-        this.todayPriceCount -= 1;
-      }
+      this.appStore.clearTodayStats();
+      this.getTodayStats();
     },
     getTodayStats() {
       // 1 call for the live counts of the day (since the user's local midnight)

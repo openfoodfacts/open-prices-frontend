@@ -393,7 +393,9 @@ export default {
         });
     },
     removePrice(priceId) {
-      const todayStart = date_utils.currentLocalStartOfDay();
+      const todayStartMs = new Date(
+        date_utils.currentLocalStartOfDay(),
+      ).getTime();
       const targets = [
         ["userPriceList", "userPriceCount", "userTodayPriceCount"],
         [
@@ -414,7 +416,10 @@ export default {
         if (this[countKey] != null && this[countKey] > 0) {
           this[countKey] -= 1;
         }
-        if (removedPrice.created > todayStart && this[todayCountKey] > 0) {
+        if (
+          new Date(removedPrice.created).getTime() >= todayStartMs &&
+          this[todayCountKey] > 0
+        ) {
           this[todayCountKey] -= 1;
         }
       });

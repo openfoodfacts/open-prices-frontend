@@ -332,7 +332,10 @@ export default {
       return openPricesApi
         .getPrices(this.getPricesParams)
         .then((data) => {
-          if (!data.items) return;
+          if (!data.items?.length) {
+            this.priceTotal = this.priceList.length;
+            return;
+          }
           this.priceList.push(...data.items);
           if (!this.productIsCategory && !this.namedPrice) {
             this.namedPrice = price_utils.findPriceWithProductName(data.items);

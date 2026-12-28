@@ -222,7 +222,10 @@ export default {
       return openPricesApi
         .getPrices(this.getPricesParams)
         .then((data) => {
-          if (!data.items) return;
+          if (!data.items?.length) {
+            this.priceTotal = this.priceList.length;
+            return;
+          }
           this.priceList.push(...data.items);
           this.priceTotal = data.total;
         })
