@@ -73,6 +73,26 @@ test("reloadOnChunkLoadError reloads once per target path and avoids loops", () 
   assert.deepEqual(navigated, ["/products/123", "/products/123"]);
 });
 
+test("reloadOnChunkLoadError skips navigation when storage cannot save the retry marker", () => {
+  const navigated = [];
+  const storage = {
+    getItem: () => null,
+    setItem: () => {
+      const error = new Error("Storage quota exceeded");
+      error.name = "QuotaExceededError";
+      throw error;
+    },
+  };
+
+  assert.equal(
+    reloadOnChunkLoadError("/products/123", storage, (url) =>
+      navigated.push(url),
+    ),
+    false,
+  );
+  assert.deepEqual(navigated, []);
+});
+
 test("preload marker is isolated from route reload cleanup and pending navigation path toggles", () => {
   const storage = createMemoryStorage();
   const navigated = [];

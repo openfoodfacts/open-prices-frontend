@@ -40,7 +40,7 @@ export function isChunkLoadError(error) {
 
 export function reloadOnChunkLoadError(
   targetPath,
-  storage = window.sessionStorage,
+  storage,
   navigate = (url) => {
     if (url === getCurrentUrlPath()) {
       window.location.reload();
@@ -50,13 +50,21 @@ export function reloadOnChunkLoadError(
   },
   storageKey = CHUNK_LOAD_ERROR_RELOAD_KEY,
 ) {
-  if (!targetPath || !storage) {
+  if (!targetPath) {
     return false;
   }
-  if (storage.getItem(storageKey) === targetPath) {
+
+  try {
+    const retryStorage =
+      storage === undefined ? window.sessionStorage : storage;
+    if (!retryStorage || retryStorage.getItem(storageKey) === targetPath) {
+      return false;
+    }
+    retryStorage.setItem(storageKey, targetPath);
+  } catch {
     return false;
   }
-  storage.setItem(storageKey, targetPath);
+
   navigate(targetPath);
   return true;
 }
