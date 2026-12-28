@@ -345,9 +345,21 @@ export default {
           this.barcodeSend,
         );
       }
-      this.scanner.started.catch((error) => {
-        this.scannerError = error?.message || String(error);
+      const scanner = this.scanner;
+      scanner.started.catch((error) => {
         console.error(error);
+        // the scanner was stopped in the meantime (dialog closed, other tab)
+        if (this.scanner !== scanner) return;
+        if (
+          this.appStore.user.barcode_scanner_library === "auto" &&
+          error instanceof barcode_scanner_utils.ScannerLoadError
+        ) {
+          // html5-qrcode is already bundled: nothing more to download
+          this.barcodeScannerLibrary = "html5-qrcode";
+          this.createQrcodeScanner();
+          return;
+        }
+        this.scannerError = error?.message || String(error);
       });
     },
     stopQrcodeScanner() {

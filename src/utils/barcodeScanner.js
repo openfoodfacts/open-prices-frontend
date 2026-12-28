@@ -26,6 +26,21 @@ const HTML5_QRCODE_CAMERA_CONFIG = {
 
 const TAPIRSCAN_FORMATS = ["EAN13", "EAN8", "UPCA", "UPCE"];
 
+/**
+ * The scanner's code (JS, worker or WASM) couldn't be loaded: unlike with a camera error,
+ * another library can still work
+ */
+class ScannerLoadError extends Error {
+  constructor(error) {
+    super(error?.message || String(error), { cause: error });
+    this.name = "ScannerLoadError";
+  }
+}
+
+function throwScannerLoadError(error) {
+  throw new ScannerLoadError(error);
+}
+
 // the camera scanner also needs requestVideoFrameCallback (Safari 15.4, Firefox 132)
 function getFallbackScannerLibrary() {
   return browserSupported() &&
@@ -104,8 +119,9 @@ function startHtml5QrcodeScanner(elementId, onScanSuccess) {
 
 /**
  * Start a Tapirscan camera scanner inside the element with the given id.
- * Same return value as startHtml5QrcodeScanner. onError is called if the camera
- * fails after it has started.
+ * Same return value as startHtml5QrcodeScanner, except that started also waits for the decoder,
+ * and rejects with a ScannerLoadError if it can't be loaded.
+ * onError is called if the camera fails after it has started.
  */
 function startTapirscanScanner(elementId, onScanSuccess, onError) {
   let stopped = false;
@@ -125,6 +141,7 @@ function startTapirscanScanner(elementId, onScanSuccess, onError) {
     import("tapirscan/browser/medium"),
     import("tapirscan/camera"),
   ])
+    .catch(throwScannerLoadError)
     .then(([{ Scanner }, { CameraScanner }]) => {
       // stop was requested while the modules were loading
       if (stopped) return;
@@ -146,9 +163,15 @@ function startTapirscanScanner(elementId, onScanSuccess, onError) {
           onError(error);
         },
       });
-      return camera.start();
+      // the camera opens while the decoder loads. Its errors come first: if it can't be opened,
+      // another library wouldn't help
+      return camera
+        .start()
+        .then(() => scanner.ready.catch(throwScannerLoadError));
     })
     .catch((error) => {
+      // stopping also cancels the loading: not an error
+      if (stopped) return;
       stop();
       throw error;
     });
@@ -157,6 +180,7 @@ function startTapirscanScanner(elementId, onScanSuccess, onError) {
 }
 
 export default {
+  ScannerLoadError,
   getBarcodeScannerLibrary,
   startHtml5QrcodeScanner,
   startTapirscanScanner,
