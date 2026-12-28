@@ -13,6 +13,33 @@ function throwScannerLoadError(error) {
   throw new ScannerLoadError(error);
 }
 
+// the part of the camera frame that is scanned, in fractions of its width and height.
+// Barcodes outside of it (e.g. the neighbours on a shelf) are ignored
+const SCAN_REGION = { left: 0.1, top: 0.25, width: 0.8, height: 0.5 };
+
+/**
+ * A box drawn over the video, around the scanned region. The video is displayed whole
+ * (not cropped), so the same fractions apply to the element
+ */
+function createScanRegionBox() {
+  const box = document.createElement("div");
+  Object.assign(box.style, {
+    position: "absolute",
+    left: `${SCAN_REGION.left * 100}%`,
+    top: `${SCAN_REGION.top * 100}%`,
+    width: `${SCAN_REGION.width * 100}%`,
+    height: `${SCAN_REGION.height * 100}%`,
+    boxSizing: "border-box",
+    border: "2px solid white",
+    // dims the rest of the video
+    boxShadow: "0 0 0 100vmax rgba(0, 0, 0, 0.5)",
+    pointerEvents: "none",
+    // until the video has its size
+    display: "none",
+  });
+  return box;
+}
+
 /**
  * Start a Tapirscan camera scanner inside the element with the given id.
  * Same return value as startHtml5QrcodeScanner, except that started also waits for the decoder,
@@ -24,12 +51,13 @@ function startTapirscanScanner(elementId, onScanSuccess, onError) {
   let scanner;
   let camera;
   let video;
+  let container;
 
   const stop = () => {
     stopped = true;
     camera?.stop();
     scanner?.dispose();
-    video?.remove();
+    container?.remove();
   };
 
   // loaded on demand: the decoder ships a WASM file.
@@ -46,7 +74,16 @@ function startTapirscanScanner(elementId, onScanSuccess, onError) {
       video.setAttribute("playsinline", "");
       video.muted = true;
       video.style.width = "100%";
-      document.getElementById(elementId).appendChild(video);
+      video.style.display = "block";
+      const box = createScanRegionBox();
+      video.addEventListener("playing", () => (box.style.display = ""), {
+        once: true,
+      });
+      container = document.createElement("div");
+      container.style.position = "relative";
+      container.style.overflow = "hidden";
+      container.append(video, box);
+      document.getElementById(elementId).appendChild(container);
       try {
         // starts the decoder's worker
         scanner = new Scanner();
@@ -56,6 +93,7 @@ function startTapirscanScanner(elementId, onScanSuccess, onError) {
       camera = new CameraScanner(video, scanner, {
         scanInterval: 100,
         confirmations: 2,
+        region: SCAN_REGION,
         onDetect: (barcode) => {
           if (!stopped) onScanSuccess(barcode.text);
         },
