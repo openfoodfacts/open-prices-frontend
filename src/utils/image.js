@@ -15,7 +15,7 @@ function compressProofImage(proofImage) {
       error: reject,
     });
   }).catch((error) => {
-    // the browser can't read this file (ex: HEIC outside of Safari):
+    // the browser can't read this file (ex: PDF, or HEIC outside of Safari):
     // send the original, the backend converts it (or refuses it)
     console.log("Picture not compressed:", error.message);
     return proofImage;
