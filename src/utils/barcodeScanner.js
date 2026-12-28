@@ -149,7 +149,12 @@ function startTapirscanScanner(elementId, onScanSuccess, onError) {
       video.muted = true;
       video.style.width = "100%";
       document.getElementById(elementId).appendChild(video);
-      scanner = new Scanner();
+      try {
+        // starts the decoder's worker
+        scanner = new Scanner();
+      } catch (error) {
+        throwScannerLoadError(error);
+      }
       camera = new CameraScanner(video, scanner, {
         scanInterval: 100,
         confirmations: 2,
