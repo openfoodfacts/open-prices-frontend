@@ -24,8 +24,6 @@ const HTML5_QRCODE_CAMERA_CONFIG = {
   qrbox: { width: 250, height: 150 },
 };
 
-const TAPIRSCAN_FORMATS = ["EAN13", "EAN8", "UPCA", "UPCE"];
-
 /**
  * The scanner's code (JS, worker or WASM) couldn't be loaded: unlike with a camera error,
  * another library can still work
@@ -136,9 +134,10 @@ function startTapirscanScanner(elementId, onScanSuccess, onError) {
     video?.remove();
   };
 
-  // loaded on demand: the decoder ships a WASM file
+  // loaded on demand: the decoder ships a WASM file.
+  // "retail" only reads product barcodes (EAN-13, EAN-8, UPC-A, UPC-E): smaller download
   const started = Promise.all([
-    import("tapirscan/browser/medium"),
+    import("tapirscan/browser/retail"),
     import("tapirscan/camera"),
   ])
     .catch(throwScannerLoadError)
@@ -150,7 +149,7 @@ function startTapirscanScanner(elementId, onScanSuccess, onError) {
       video.muted = true;
       video.style.width = "100%";
       document.getElementById(elementId).appendChild(video);
-      scanner = new Scanner({ formats: TAPIRSCAN_FORMATS });
+      scanner = new Scanner();
       camera = new CameraScanner(video, scanner, {
         scanInterval: 100,
         confirmations: 2,
