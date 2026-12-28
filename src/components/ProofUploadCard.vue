@@ -405,21 +405,26 @@ export default {
       }
       // new proof: extract exif data from file
       else {
-        ExifReader.load(this.proofImageList[0]).then((tags) => {
-          if (
-            tags["DateTimeOriginal"] &&
-            tags["DateTimeOriginal"].description
-          ) {
-            // exif DateTimeOriginal format: '2024:01:31 20:23:52'
-            const imageDateString = tags["DateTimeOriginal"].description
-              .substring(0, 10)
-              .replaceAll(":", "-");
-            if (imageDateString !== this.proofForm.date) {
-              this.proofForm.date = imageDateString;
-              this.proofDateSuccessMessage = true;
+        ExifReader.load(this.proofImageList[0])
+          .then((tags) => {
+            if (
+              tags["DateTimeOriginal"] &&
+              tags["DateTimeOriginal"].description
+            ) {
+              // exif DateTimeOriginal format: '2024:01:31 20:23:52'
+              const imageDateString = tags["DateTimeOriginal"].description
+                .substring(0, 10)
+                .replaceAll(":", "-");
+              if (imageDateString !== this.proofForm.date) {
+                this.proofForm.date = imageDateString;
+                this.proofDateSuccessMessage = true;
+              }
             }
-          }
-        });
+          })
+          .catch((error) => {
+            // file without exif data
+            console.log("No exif data:", error.message);
+          });
       }
     },
     uploadProofList() {
