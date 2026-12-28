@@ -3665,6 +3665,11 @@ synckit@^0.9.0:
     "@pkgr/core" "^0.1.0"
     tslib "^2.6.2"
 
+tapirscan@2.0.1:
+  version "2.0.1"
+  resolved "https://registry.yarnpkg.com/tapirscan/-/tapirscan-2.0.1.tgz#fb49525c571f7ce721a846bc19701c93a57803e4"
+  integrity sha512-lVYzVa+TGqp2dAOAnKPKcmqgKdeylFB4FlKyz3LAP5PJwRw4dCguMkEWMPwzwdFwtm7WS/DnwtKXVCzrmMyjEA==
+
 throttleit@^1.0.0:
   version "1.0.1"
   resolved "https://registry.yarnpkg.com/throttleit/-/throttleit-1.0.1.tgz#304ec51631c3b770c65c6c6f76938b384000f4d5"
