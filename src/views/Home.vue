@@ -58,7 +58,7 @@
   <v-row :dense="$vuetify.display.xs">
     <v-col
       v-for="price in latestPriceList"
-      :key="price"
+      :key="price.id"
       cols="12"
       sm="6"
       md="4"
@@ -92,7 +92,7 @@
 <script>
 import { defineAsyncComponent } from "vue";
 import { mapStores } from "pinia";
-import { useAppStore } from "../store";
+import { useAppStore, usePricesStore } from "../store";
 import openPricesApi from "../services/openPricesApi";
 import constants from "../constants";
 import date_utils from "../utils/date.js";
@@ -131,13 +131,20 @@ export default {
     };
   },
   computed: {
-    ...mapStores(useAppStore),
+    ...mapStores(useAppStore, usePricesStore),
     username() {
       return this.appStore.user.username;
     },
     getApiSize() {
       if (!this.$vuetify.display.smAndUp) return 5;
       return 25;
+    },
+  },
+  watch: {
+    "pricesStore.lastDeletedPriceId"(priceId) {
+      if (priceId != null) {
+        this.removePrice(priceId);
+      }
     },
   },
   mounted() {
@@ -174,6 +181,22 @@ export default {
         .finally(() => {
           this.loading = false;
         });
+    },
+    removePrice(priceId) {
+      const index = this.latestPriceList.findIndex(
+        (price) => price.id === priceId,
+      );
+      if (index === -1) return;
+      const [removedPrice] = this.latestPriceList.splice(index, 1);
+      if (this.totalPriceCount != null && this.totalPriceCount > 0) {
+        this.totalPriceCount -= 1;
+      }
+      if (
+        removedPrice.created > date_utils.currentLocalStartOfDay() &&
+        this.todayPriceCount > 0
+      ) {
+        this.todayPriceCount -= 1;
+      }
     },
     getTodayStats() {
       // 1 call for the live counts of the day (since the user's local midnight)

@@ -10,6 +10,14 @@
     </v-main>
 
     <Footer />
+
+    <v-snackbar
+      v-model="pricesStore.deleteSuccessMessage"
+      color="success"
+      :timeout="2000"
+    >
+      {{ $t("PriceDelete.Success") }}
+    </v-snackbar>
   </v-app>
 </template>
 
@@ -20,7 +28,7 @@ import Header from "./components/Header.vue";
 import Footer from "./components/Footer.vue";
 import Breadcrumbs from "./components/Breadcrumbs.vue";
 import { mapStores } from "pinia";
-import { useAppStore } from "./store";
+import { useAppStore, usePricesStore } from "./store";
 
 export default defineComponent({
   components: {
@@ -35,7 +43,7 @@ export default defineComponent({
     };
   },
   computed: {
-    ...mapStores(useAppStore),
+    ...mapStores(useAppStore, usePricesStore),
   },
   mounted() {
     if (this.appStore.getUserPreferedTheme) {

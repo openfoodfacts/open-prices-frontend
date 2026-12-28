@@ -17,6 +17,8 @@
 
 <script>
 import { defineAsyncComponent } from "vue";
+import { mapStores } from "pinia";
+import { usePricesStore } from "../store";
 import openPricesApi from "../services/openPricesApi";
 
 export default {
@@ -35,6 +37,16 @@ export default {
       price: null,
       loading: false,
     };
+  },
+  computed: {
+    ...mapStores(usePricesStore),
+  },
+  watch: {
+    "pricesStore.lastDeletedPriceId"(priceId) {
+      if (this.price && this.price.id === priceId) {
+        this.price = null;
+      }
+    },
   },
   mounted() {
     this.getPrice();

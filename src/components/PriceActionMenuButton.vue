@@ -131,7 +131,6 @@
     v-if="deleteConfirmationDialog"
     v-model="deleteConfirmationDialog"
     :price="price"
-    @delete="showDeleteSuccessMessage"
     @close="closeDeleteConfirmationDialog"
   />
 
@@ -145,9 +144,6 @@
 
   <v-snackbar v-model="editSuccessMessage" color="success" :timeout="2000">
     {{ $t("PriceEdit.Success") }}
-  </v-snackbar>
-  <v-snackbar v-model="deleteSuccessMessage" color="success" :timeout="2000">
-    {{ $t("PriceDelete.Success") }}
   </v-snackbar>
   <v-snackbar
     v-model="showModerationFlagSuccessMessage"
@@ -213,7 +209,6 @@ export default {
       editDialog: false,
       editSuccessMessage: false,
       deleteConfirmationDialog: false,
-      deleteSuccessMessage: false,
       moderationFlagCreateDialog: false,
       showModerationFlagSuccessMessage: false,
     };
@@ -276,9 +271,6 @@ export default {
     },
     closeDeleteConfirmationDialog() {
       this.deleteConfirmationDialog = false;
-    },
-    showDeleteSuccessMessage() {
-      this.deleteSuccessMessage = true;
     },
   },
 };

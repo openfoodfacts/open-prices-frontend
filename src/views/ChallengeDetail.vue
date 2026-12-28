@@ -210,7 +210,7 @@
     </v-col>
     <v-col
       v-for="price in displayedPriceList"
-      :key="price"
+      :key="price.id"
       cols="12"
       sm="6"
       md="4"
@@ -245,7 +245,7 @@
 <script>
 import { defineAsyncComponent } from "vue";
 import { mapStores } from "pinia";
-import { useAppStore } from "../store";
+import { useAppStore, usePricesStore } from "../store";
 import openPricesApi from "../services/openPricesApi";
 
 export default {
@@ -287,7 +287,7 @@ export default {
     };
   },
   computed: {
-    ...mapStores(useAppStore),
+    ...mapStores(useAppStore, usePricesStore),
     username() {
       return this.appStore.user.username;
     },
@@ -304,6 +304,13 @@ export default {
     },
     displayedPriceList() {
       return this.challenge?.latestContributions.slice(0, 10) || [];
+    },
+  },
+  watch: {
+    "pricesStore.lastDeletedPriceId"(priceId) {
+      if (priceId != null) {
+        this.removePrice(priceId);
+      }
     },
   },
   mounted() {
@@ -361,6 +368,30 @@ export default {
           .then((data) => {
             this.challenge.userProofContributions = data.total;
           });
+      }
+    },
+    removePrice(priceId) {
+      if (!this.challenge?.latestContributions) return;
+      const index = this.challenge.latestContributions.findIndex(
+        (price) => price.id === priceId,
+      );
+      if (index === -1) return;
+      const [removedPrice] = this.challenge.latestContributions.splice(
+        index,
+        1,
+      );
+      if (
+        this.challenge.numberOfContributions != null &&
+        this.challenge.numberOfContributions > 0
+      ) {
+        this.challenge.numberOfContributions -= 1;
+      }
+      if (
+        removedPrice.owner === this.username &&
+        this.challenge.userContributions != null &&
+        this.challenge.userContributions > 0
+      ) {
+        this.challenge.userContributions -= 1;
       }
     },
     getLatestPrices() {

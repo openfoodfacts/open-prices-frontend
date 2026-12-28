@@ -200,3 +200,16 @@ export const useAppStore = defineStore("app", {
     storage: localStorage,
   },
 });
+
+export const usePricesStore = defineStore("prices", {
+  state: () => ({
+    lastDeletedPriceId: null,
+    deleteSuccessMessage: false,
+  }),
+  actions: {
+    removePrice(priceId) {
+      this.lastDeletedPriceId = priceId;
+      this.deleteSuccessMessage = true;
+    },
+  },
+});

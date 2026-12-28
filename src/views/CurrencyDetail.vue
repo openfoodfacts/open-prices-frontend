@@ -27,7 +27,7 @@
   <v-row class="mt-0" :dense="$vuetify.display.xs">
     <v-col
       v-for="price in priceList"
-      :key="price"
+      :key="price.id"
       cols="12"
       sm="6"
       md="4"
@@ -51,6 +51,8 @@
 
 <script>
 import { defineAsyncComponent } from "vue";
+import { mapStores } from "pinia";
+import { usePricesStore } from "../store";
 import openPricesApi from "../services/openPricesApi";
 import constants from "../constants";
 import utils from "../utils.js";
@@ -81,6 +83,7 @@ export default {
     };
   },
   computed: {
+    ...mapStores(usePricesStore),
     currentOrder() {
       return (
         this.$route.query[constants.ORDER_PARAM] ||
@@ -97,6 +100,11 @@ export default {
     },
   },
   watch: {
+    "pricesStore.lastDeletedPriceId"(priceId) {
+      if (priceId != null) {
+        this.removePrice(priceId);
+      }
+    },
     $route(newRoute, oldRoute) {
       if (
         oldRoute &&
@@ -150,6 +158,15 @@ export default {
           },
         });
         // this.initCurrency() will be called in watch $route
+      }
+    },
+    removePrice(priceId) {
+      const index = this.priceList.findIndex((price) => price.id === priceId);
+      if (index !== -1) {
+        this.priceList.splice(index, 1);
+        if (this.priceTotal != null && this.priceTotal > 0) {
+          this.priceTotal -= 1;
+        }
       }
     },
     // eslint-disable-next-line no-unused-vars

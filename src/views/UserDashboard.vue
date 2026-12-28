@@ -52,7 +52,7 @@
       <v-row :dense="$vuetify.display.xs">
         <v-col
           v-for="price in displayedPriceList"
-          :key="price"
+          :key="price.id"
           cols="12"
           sm="6"
           md="4"
@@ -107,7 +107,7 @@
       <v-row :dense="$vuetify.display.xs">
         <v-col
           v-for="price in displayedPriceList"
-          :key="price"
+          :key="price.id"
           cols="12"
           sm="6"
           md="4"
@@ -162,7 +162,7 @@
       <v-row :dense="$vuetify.display.xs">
         <v-col
           v-for="price in displayedPriceList"
-          :key="price"
+          :key="price.id"
           cols="12"
           sm="6"
           md="4"
@@ -199,7 +199,7 @@
 <script>
 import { defineAsyncComponent } from "vue";
 import { mapStores } from "pinia";
-import { useAppStore } from "../store";
+import { useAppStore, usePricesStore } from "../store";
 import openPricesApi from "../services/openPricesApi";
 import constants from "../constants";
 import date_utils from "../utils/date.js";
@@ -241,7 +241,7 @@ export default {
     };
   },
   computed: {
-    ...mapStores(useAppStore),
+    ...mapStores(useAppStore, usePricesStore),
     username() {
       return this.appStore.user.username;
     },
@@ -293,6 +293,11 @@ export default {
     },
   },
   watch: {
+    "pricesStore.lastDeletedPriceId"(priceId) {
+      if (priceId != null) {
+        this.removePrice(priceId);
+      }
+    },
     // eslint-disable-next-line no-unused-vars
     currentTab(newTab, oldTab) {
       this.$router.push({ query: { [constants.TAB_PARAM]: newTab } });
@@ -386,6 +391,33 @@ export default {
         .finally(() => {
           this.loading = false;
         });
+    },
+    removePrice(priceId) {
+      const todayStart = date_utils.currentLocalStartOfDay();
+      const targets = [
+        ["userPriceList", "userPriceCount", "userTodayPriceCount"],
+        [
+          "userConsumptionPriceList",
+          "userConsumptionPriceCount",
+          "userTodayConsumptionPriceCount",
+        ],
+        [
+          "userCommunityPriceList",
+          "userCommunityPriceCount",
+          "userTodayCommunityPriceCount",
+        ],
+      ];
+      targets.forEach(([listKey, countKey, todayCountKey]) => {
+        const index = this[listKey].findIndex((price) => price.id === priceId);
+        if (index === -1) return;
+        const [removedPrice] = this[listKey].splice(index, 1);
+        if (this[countKey] != null && this[countKey] > 0) {
+          this[countKey] -= 1;
+        }
+        if (removedPrice.created > todayStart && this[todayCountKey] > 0) {
+          this[todayCountKey] -= 1;
+        }
+      });
     },
     getUserProofCount(today = false) {
       this.loading = true;
