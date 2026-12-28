@@ -11,13 +11,6 @@
           {{ $t("Common.Category") }}
         </v-list-subheader>
         <v-divider />
-        <PriceAddLink
-          v-if="!hidePriceAddLink"
-          class="mr-2"
-          :productCode="category.id"
-          display="list-item"
-          :disabled="!categoryFound"
-        />
         <ShareLink
           :overrideUrl="getShareLinkUrl"
           display="list-item"
@@ -40,9 +33,6 @@ import constants from "../constants";
 
 export default {
   components: {
-    PriceAddLink: defineAsyncComponent(
-      () => import("../components/PriceAddLink.vue"),
-    ),
     ShareLink: defineAsyncComponent(
       () => import("../components/ShareLink.vue"),
     ),
@@ -73,9 +63,6 @@ export default {
   computed: {
     categoryFound() {
       return this.category && !this.category.status;
-    },
-    hidePriceAddLink() {
-      return this.source === "category";
     },
     getShareLinkUrl() {
       if (this.source === "category") {
