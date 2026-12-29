@@ -82,6 +82,7 @@
 			"TakePicture": "Сфотографувати",
 			"Gallery": "Галерея пристрою",
 			"SelectFromGallery": "Виберіть з галереї пристрою",
+			"SelectPdf": "Select a PDF (max 10 pages)",
 			"RecentProof": "Недавні докази",
 			"SelectRecentProof": "Вибрати останній доказ"
 		},
