@@ -82,6 +82,7 @@
 			"TakePicture": "Saca una foto",
 			"Gallery": "Galería de dispositivos",
 			"SelectFromGallery": "Selecciona desde la galería del dispositivo",
+			"SelectPdf": "Select a PDF (max 10 pages)",
 			"RecentProof": "Prueba reciente",
 			"SelectRecentProof": "Selecciona una prueba reciente"
 		},
