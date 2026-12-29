@@ -125,6 +125,7 @@
 		"Htlm5-qrcode": {
 			"Text": "didukung oleh {url}"
 		},
+		"NotSupported": "This barcode scanner is not supported by your browser. You can choose another one in the settings.",
 		"SimilarBarcodes": "Similar barcodes",
 		"SimilarBarcodesExplanation": "Kode batang produk berikut mirip dengan hasil deteksi. Apakah ini produk yang Anda maksud?"
 	},
