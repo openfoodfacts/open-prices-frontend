@@ -50,7 +50,11 @@
             :proof="proof"
             :hideProofHeader="true"
             :showImageThumb="true"
+            :validationOpportunityCount="
+              validationOpportunityCountByProof[proof.id] || 0
+            "
             height="100%"
+            @validated="onProofValidated"
           />
         </v-col>
       </v-row>
@@ -81,6 +85,7 @@ import { useAppStore } from "../store";
 import openPricesApi from "../services/openPricesApi";
 import constants from "../constants";
 import geo_utils from "../utils/geo.js";
+import { countValidationOpportunitiesByProof } from "../utils/proofValidation.js";
 import utils from "../utils.js";
 
 export default {
@@ -120,6 +125,7 @@ export default {
       proofTotal: null,
       proofPage: 0,
       proofLocationList: [],
+      validationOpportunityCountByProof: {},
       loading: false,
       // display
       currentDisplay: constants.DISPLAY_LIST[0].key, // list
@@ -178,6 +184,7 @@ export default {
         JSON.stringify(oldRoute.query) !== JSON.stringify(newRoute.query)
       ) {
         this.initProofList();
+        this.getValidationOpportunities();
       }
     },
   },
@@ -187,6 +194,7 @@ export default {
       this.appStore.user.price_list_display_default_mode ||
       this.currentDisplay;
     this.initProofList();
+    this.getValidationOpportunities();
     // load more
     this.handleDebouncedScroll = utils.debounce(this.handleScroll, 100);
     window.addEventListener("scroll", this.handleDebouncedScroll);
@@ -222,6 +230,31 @@ export default {
         .finally(() => {
           this.loading = false;
         });
+    },
+    getValidationOpportunities() {
+      if (!this.username) return;
+      openPricesApi
+        .getPriceTags({
+          proof__owner: this.username,
+          proof__ready_for_price_tag_validation: true,
+          status__isnull: true,
+          prediction_count__gte: 2,
+          size: 100,
+        })
+        .then((data) => {
+          this.validationOpportunityCountByProof =
+            countValidationOpportunitiesByProof(data && data.items);
+        })
+        .catch(() => {
+          this.validationOpportunityCountByProof = {};
+        });
+    },
+    onProofValidated({ proofId, remainingCount }) {
+      if (!proofId) return;
+      this.validationOpportunityCountByProof = {
+        ...this.validationOpportunityCountByProof,
+        [proofId]: remainingCount,
+      };
     },
     updateFilterList(newFilterList) {
       this.$router.push({
