@@ -82,6 +82,7 @@
 			"TakePicture": "Ta en bild",
 			"Gallery": "Enhetsgalleri",
 			"SelectFromGallery": "Välj från enhetens galleri",
+			"SelectPdf": "Select a PDF (max 10 pages)",
 			"RecentProof": "Nyligen använt underlag",
 			"SelectRecentProof": "Välj ett nyligen använt underlag"
 		},
