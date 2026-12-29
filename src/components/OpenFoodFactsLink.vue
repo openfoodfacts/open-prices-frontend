@@ -78,7 +78,7 @@ export default {
       if (this.source) {
         return constants[`${this.source.toUpperCase()}_ICON`];
       }
-      return null;
+      return this.OFF_ICON;
     },
     getSourceUrl() {
       if (this.source) {
