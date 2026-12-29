@@ -82,6 +82,7 @@
 			"TakePicture": "Ota kuva",
 			"Gallery": "Laitteen galleria",
 			"SelectFromGallery": "Valitse galleriastasi",
+			"SelectPdf": "Select a PDF (max 10 pages)",
 			"RecentProof": "Tuore todiste",
 			"SelectRecentProof": "Valitse viimeaikainen todistus"
 		},
