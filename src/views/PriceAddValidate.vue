@@ -17,6 +17,16 @@
         :currentCountry="countryFilter"
         @update:currentCountry="updateCountryFilter($event)"
       />
+      <v-btn
+        v-if="$vuetify.display.mdAndUp"
+        size="x-small"
+        prepend-icon="mdi-view-agenda-outline"
+        :active="displayOneColumn"
+        :aria-pressed="displayOneColumn"
+        @click="toggleDisplayOneColumn"
+      >
+        {{ $t("Common.DisplayOneColumn") }}
+      </v-btn>
     </v-col>
   </v-row>
 
@@ -25,8 +35,8 @@
       v-for="(productPriceForm, index) in productPriceForms"
       :key="index"
       cols="12"
-      md="6"
-      xl="4"
+      :md="displayOneColumn ? 12 : 6"
+      :xl="displayOneColumn ? 12 : 4"
     >
       <ContributionAssistantPriceFormCard
         height="100%"
@@ -111,6 +121,9 @@ export default {
     },
     username() {
       return this.appStore.user.username;
+    },
+    displayOneColumn() {
+      return !!this.appStore.user.price_validation_display_one_column;
     },
     getApiSize() {
       // reduce size to speed up the loading
@@ -307,6 +320,10 @@ export default {
         ),
       });
       // this.initPriceTags() will be called in watch $route
+    },
+    toggleDisplayOneColumn() {
+      this.appStore.user.price_validation_display_one_column =
+        !this.displayOneColumn;
     },
     // eslint-disable-next-line no-unused-vars
     handleScroll(event) {
