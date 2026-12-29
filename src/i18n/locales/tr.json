@@ -82,6 +82,7 @@
 			"TakePicture": "Resim çek",
 			"Gallery": "Cihaz galerisi",
 			"SelectFromGallery": "Cihaz galerisinden seçin",
+			"SelectPdf": "Select a PDF (max 10 pages)",
 			"RecentProof": "Son bedel",
 			"SelectRecentProof": "Yeni bir bedel seçin"
 		},
