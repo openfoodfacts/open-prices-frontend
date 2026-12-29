@@ -82,6 +82,7 @@
 			"TakePicture": "Fénykép készítése",
 			"Gallery": "Device gallery",
 			"SelectFromGallery": "Válasszon az eszköz galériájából",
+			"SelectPdf": "Select a PDF (max 10 pages)",
 			"RecentProof": "Recent proof",
 			"SelectRecentProof": "Select a recent proof"
 		},
