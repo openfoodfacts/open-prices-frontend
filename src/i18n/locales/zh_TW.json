@@ -82,6 +82,7 @@
 			"TakePicture": "選一張圖",
 			"Gallery": "裝置圖庫",
 			"SelectFromGallery": "從裝置圖庫中選擇",
+			"SelectPdf": "Select a PDF (max 10 pages)",
 			"RecentProof": "最近的證明",
 			"SelectRecentProof": "選擇最近的證明"
 		},
