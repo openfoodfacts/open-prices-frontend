@@ -172,6 +172,7 @@ export default {
       categoryPriceList: [],
       categoryPriceTotal: null,
       categoryPricePage: 0,
+      categoryPriceTotalRequestId: 0,
       priceLoading: false,
     };
   },
@@ -303,6 +304,7 @@ export default {
       this.getCategoryProducts();
     },
     initPrices() {
+      this.categoryPriceTotalRequestId += 1;
       this.categoryPriceList = [];
       this.categoryPriceTotal = null;
       this.categoryPricePage = 0;
@@ -333,21 +335,40 @@ export default {
         this.categoryPriceList.length >= this.categoryPriceTotal
       )
         return;
+      const requestId = ++this.categoryPriceTotalRequestId;
       this.priceLoading = true;
       this.categoryPricePage += 1;
       return openPricesApi
         .getPrices(this.getPricesParams)
         .then((data) => {
           if (!data.items?.length) {
-            this.categoryPriceTotal = this.categoryPriceList.length;
+            if (requestId === this.categoryPriceTotalRequestId) {
+              this.categoryPriceTotal = this.categoryPriceList.length;
+            }
             return;
           }
           this.categoryPriceList.push(...data.items);
-          this.categoryPriceTotal = data.total;
+          if (requestId === this.categoryPriceTotalRequestId) {
+            this.categoryPriceTotal = data.total;
+          }
         })
         .finally(() => {
           this.priceLoading = false;
         });
+    },
+    refreshCategoryPriceTotal() {
+      const requestId = ++this.categoryPriceTotalRequestId;
+      return openPricesApi
+        .getPrices({ ...this.getPricesParams, page: 1, size: 1 })
+        .then((data) => {
+          if (
+            requestId === this.categoryPriceTotalRequestId &&
+            data?.total != null
+          ) {
+            this.categoryPriceTotal = data.total;
+          }
+        })
+        .catch(() => {});
     },
     updateFilterList(newFilterList) {
       this.$router.push({
@@ -397,9 +418,7 @@ export default {
       );
       if (index !== -1) {
         this.categoryPriceList.splice(index, 1);
-        if (this.categoryPriceTotal != null && this.categoryPriceTotal > 0) {
-          this.categoryPriceTotal -= 1;
-        }
+        this.refreshCategoryPriceTotal();
       }
     },
     // eslint-disable-next-line no-unused-vars

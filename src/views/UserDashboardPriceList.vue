@@ -120,6 +120,7 @@ export default {
       priceList: [],
       priceTotal: null,
       pricePage: 0,
+      priceTotalRequestId: 0,
       priceLocationList: [],
       loading: false,
       // display
@@ -202,6 +203,7 @@ export default {
   },
   methods: {
     initPriceList() {
+      this.priceTotalRequestId += 1;
       this.priceList = [];
       this.priceTotal = null;
       this.pricePage = 0;
@@ -211,17 +213,22 @@ export default {
     getPrices() {
       if (this.priceTotal != null && this.priceList.length >= this.priceTotal)
         return;
+      const requestId = ++this.priceTotalRequestId;
       this.loading = true;
       this.pricePage += 1;
       return openPricesApi
         .getPrices(this.getPricesParams)
         .then((data) => {
           if (!data.items?.length) {
-            this.priceTotal = this.priceList.length;
+            if (requestId === this.priceTotalRequestId) {
+              this.priceTotal = this.priceList.length;
+            }
             return;
           }
           this.priceList.push(...data.items);
-          this.priceTotal = data.total;
+          if (requestId === this.priceTotalRequestId) {
+            this.priceTotal = data.total;
+          }
           data.items.forEach((price) => {
             if (price.location) {
               utils.addObjectToArray(this.priceLocationList, price.location);
@@ -231,6 +238,17 @@ export default {
         .finally(() => {
           this.loading = false;
         });
+    },
+    refreshPriceTotal() {
+      const requestId = ++this.priceTotalRequestId;
+      return openPricesApi
+        .getPrices({ ...this.getPricesParams, page: 1, size: 1 })
+        .then((data) => {
+          if (requestId === this.priceTotalRequestId && data?.total != null) {
+            this.priceTotal = data.total;
+          }
+        })
+        .catch(() => {});
     },
     updateFilterList(newFilterList) {
       this.$router.push({
@@ -293,9 +311,7 @@ export default {
       const index = this.priceList.findIndex((price) => price.id === priceId);
       if (index !== -1) {
         this.priceList.splice(index, 1);
-        if (this.priceTotal != null && this.priceTotal > 0) {
-          this.priceTotal -= 1;
-        }
+        this.refreshPriceTotal();
       }
     },
     // eslint-disable-next-line no-unused-vars

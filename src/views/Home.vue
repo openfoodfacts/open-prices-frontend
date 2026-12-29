@@ -117,6 +117,8 @@ export default {
       APP_HOME_ICONS: constants.APP_HOME_ICONS,
       // data
       latestPriceList: [],
+      priceTotalRequestId: 0,
+      todayStatsRequestId: 0,
       todayPriceCount: 0,
       totalPriceCount: null,
       todayProofCount: 0,
@@ -171,16 +173,30 @@ export default {
         });
     },
     getPrices() {
+      const requestId = ++this.priceTotalRequestId;
       this.loading = true;
       return openPricesApi
         .getPrices({ size: this.getApiSize })
         .then((data) => {
           this.latestPriceList = data.items;
-          this.totalPriceCount = data.total;
+          if (requestId === this.priceTotalRequestId) {
+            this.totalPriceCount = data.total;
+          }
         })
         .finally(() => {
           this.loading = false;
         });
+    },
+    refreshPriceTotal() {
+      const requestId = ++this.priceTotalRequestId;
+      return openPricesApi
+        .getPrices({ size: 1 })
+        .then((data) => {
+          if (requestId === this.priceTotalRequestId && data?.total != null) {
+            this.totalPriceCount = data.total;
+          }
+        })
+        .catch(() => {});
     },
     removePrice(priceId) {
       const index = this.latestPriceList.findIndex(
@@ -188,17 +204,17 @@ export default {
       );
       if (index === -1) return;
       this.latestPriceList.splice(index, 1);
-      if (this.totalPriceCount != null && this.totalPriceCount > 0) {
-        this.totalPriceCount -= 1;
-      }
+      this.refreshPriceTotal();
       this.appStore.clearTodayStats();
-      this.getTodayStats();
+      this.getTodayStats().catch(() => {});
     },
     getTodayStats() {
+      const requestId = ++this.todayStatsRequestId;
       // 1 call for the live counts of the day (since the user's local midnight)
       return openPricesApi
         .getTodayStats({ created__gte: date_utils.currentLocalStartOfDay() })
         .then((data) => {
+          if (requestId !== this.todayStatsRequestId) return;
           this.todayPriceCount = data.price_count;
           this.todayProofCount = data.proof_count;
           this.todayLocationCount = data.location_with_price_count;

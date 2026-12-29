@@ -167,6 +167,7 @@ export default {
       labelPriceList: [],
       labelPriceTotal: null,
       labelPricePage: 0,
+      labelPriceTotalRequestId: 0,
       priceLoading: false,
     };
   },
@@ -298,6 +299,7 @@ export default {
       this.getLabelProducts();
     },
     initPrices() {
+      this.labelPriceTotalRequestId += 1;
       this.labelPriceList = [];
       this.labelPriceTotal = null;
       this.labelPricePage = 0;
@@ -328,21 +330,40 @@ export default {
         this.labelPriceList.length >= this.labelPriceTotal
       )
         return;
+      const requestId = ++this.labelPriceTotalRequestId;
       this.priceLoading = true;
       this.labelPricePage += 1;
       return openPricesApi
         .getPrices(this.getPricesParams)
         .then((data) => {
           if (!data.items?.length) {
-            this.labelPriceTotal = this.labelPriceList.length;
+            if (requestId === this.labelPriceTotalRequestId) {
+              this.labelPriceTotal = this.labelPriceList.length;
+            }
             return;
           }
           this.labelPriceList.push(...data.items);
-          this.labelPriceTotal = data.total;
+          if (requestId === this.labelPriceTotalRequestId) {
+            this.labelPriceTotal = data.total;
+          }
         })
         .finally(() => {
           this.priceLoading = false;
         });
+    },
+    refreshLabelPriceTotal() {
+      const requestId = ++this.labelPriceTotalRequestId;
+      return openPricesApi
+        .getPrices({ ...this.getPricesParams, page: 1, size: 1 })
+        .then((data) => {
+          if (
+            requestId === this.labelPriceTotalRequestId &&
+            data?.total != null
+          ) {
+            this.labelPriceTotal = data.total;
+          }
+        })
+        .catch(() => {});
     },
     updateFilterList(newFilterList) {
       this.$router.push({
@@ -392,9 +413,7 @@ export default {
       );
       if (index !== -1) {
         this.labelPriceList.splice(index, 1);
-        if (this.labelPriceTotal != null && this.labelPriceTotal > 0) {
-          this.labelPriceTotal -= 1;
-        }
+        this.refreshLabelPriceTotal();
       }
     },
     // eslint-disable-next-line no-unused-vars

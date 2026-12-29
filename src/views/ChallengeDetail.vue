@@ -284,6 +284,8 @@ export default {
       loading: false,
       challenge: null,
       helpPanel: 0,
+      priceStatsRequestId: 0,
+      userPriceStatsRequestId: 0,
     };
   },
   computed: {
@@ -341,11 +343,17 @@ export default {
         });
     },
     getStats() {
+      const priceStatsRequestId = ++this.priceStatsRequestId;
       this.loading = true;
       openPricesApi
         .getPriceStats(this.defaultParams)
         .then((data) => {
-          this.challenge.numberOfContributions = data.price__count;
+          if (
+            priceStatsRequestId === this.priceStatsRequestId &&
+            this.challenge
+          ) {
+            this.challenge.numberOfContributions = data.price__count;
+          }
         })
         .finally(() => {
           this.loading = false;
@@ -358,16 +366,53 @@ export default {
         });
 
       if (this.username) {
+        const userPriceStatsRequestId = ++this.userPriceStatsRequestId;
         openPricesApi
           .getPriceStats({ ...this.defaultParams, owner: this.username })
           .then((data) => {
-            this.challenge.userContributions = data.price__count;
+            if (
+              userPriceStatsRequestId === this.userPriceStatsRequestId &&
+              this.challenge
+            ) {
+              this.challenge.userContributions = data.price__count;
+            }
           });
         openPricesApi
           .getProofs({ ...this.defaultParams, owner: this.username, size: 1 })
           .then((data) => {
             this.challenge.userProofContributions = data.total;
           });
+      }
+    },
+    refreshPriceStats(includeUserStats = false) {
+      const priceStatsRequestId = ++this.priceStatsRequestId;
+      openPricesApi
+        .getPriceStats(this.defaultParams)
+        .then((data) => {
+          if (
+            priceStatsRequestId === this.priceStatsRequestId &&
+            this.challenge &&
+            data?.price__count != null
+          ) {
+            this.challenge.numberOfContributions = data.price__count;
+          }
+        })
+        .catch(() => {});
+
+      if (includeUserStats && this.username) {
+        const userPriceStatsRequestId = ++this.userPriceStatsRequestId;
+        openPricesApi
+          .getPriceStats({ ...this.defaultParams, owner: this.username })
+          .then((data) => {
+            if (
+              userPriceStatsRequestId === this.userPriceStatsRequestId &&
+              this.challenge &&
+              data?.price__count != null
+            ) {
+              this.challenge.userContributions = data.price__count;
+            }
+          })
+          .catch(() => {});
       }
     },
     removePrice(priceId) {
@@ -380,19 +425,7 @@ export default {
         index,
         1,
       );
-      if (
-        this.challenge.numberOfContributions != null &&
-        this.challenge.numberOfContributions > 0
-      ) {
-        this.challenge.numberOfContributions -= 1;
-      }
-      if (
-        removedPrice.owner === this.username &&
-        this.challenge.userContributions != null &&
-        this.challenge.userContributions > 0
-      ) {
-        this.challenge.userContributions -= 1;
-      }
+      this.refreshPriceStats(removedPrice.owner === this.username);
     },
     getLatestPrices() {
       openPricesApi
