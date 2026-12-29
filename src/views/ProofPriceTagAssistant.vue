@@ -47,7 +47,50 @@
   </template>
 
   <template v-if="step === 2">
-    <v-row>
+    <v-row v-if="proofNotAllowedMessage">
+      <v-col cols="12">
+        <v-alert
+          class="mb-2"
+          type="warning"
+          variant="outlined"
+          density="compact"
+          :text="proofNotAllowedMessage"
+        />
+      </v-col>
+      <v-col cols="12" lg="4">
+        <ProofCard
+          mode="Uploaded"
+          :proof="proofObject"
+          :hideActionMenuButton="true"
+          :readonly="true"
+        />
+      </v-col>
+      <v-col cols="12" lg="4">
+        <v-card
+          class="mb-4"
+          :title="$t('Common.GoToProof')"
+          prepend-icon="mdi-image"
+          append-icon="mdi-arrow-right"
+          :to="'/proofs/' + proofObject.id"
+        />
+        <v-card
+          v-if="proofObject.type === PROOF_TYPE_RECEIPT"
+          class="mb-4"
+          :title="$t('Router.ReceiptAssistant.Title')"
+          prepend-icon="mdi-draw"
+          append-icon="mdi-arrow-right"
+          :to="'/experiments/receipt-assistant?proof_ids=' + proofObject.id"
+        />
+        <v-card
+          v-if="proofIdsFromQueryParam && proofIdsFromQueryParam.length > 1"
+          :title="$t('Common.NextProof')"
+          prepend-icon="mdi-image"
+          append-icon="mdi-arrow-right"
+          @click="nextProof"
+        />
+      </v-col>
+    </v-row>
+    <v-row v-else>
       <v-col cols="12">
         <v-alert
           v-if="
@@ -166,6 +209,7 @@
               "
               height="100%"
               :productPriceForm="productPriceForm"
+              :loading="productPriceForm.loading"
               :hideProductBarcodeScannerTab="true"
               :hideProofDetails="true"
               :hideUploadAction="true"
@@ -200,6 +244,7 @@
               "
               height="100%"
               :productPriceForm="productPriceForm"
+              :loading="productPriceForm.loading"
               :hideProductBarcodeScannerTab="true"
               :hideProofDetails="true"
               :hideUploadAction="true"
@@ -231,6 +276,7 @@
               "
               height="100%"
               :productPriceForm="productPriceForm"
+              :loading="productPriceForm.loading"
               :hideProductBarcodeScannerTab="true"
               :hideProofDetails="true"
               :hideUploadAction="true"
@@ -257,6 +303,7 @@
             <ContributionAssistantPriceFormCard
               height="100%"
               :productPriceForm="productPriceForm"
+              :loading="productPriceForm.loading"
               :hideProductBarcodeScannerTab="true"
               :hideProofDetails="true"
               :hideActions="true"
@@ -289,6 +336,7 @@
               color="primary"
               :block="!$vuetify.display.smAndUp"
               :loading="loading"
+              :disabled="priceTagStatusUpdateInProgress"
               @click="addPrices"
             >
               {{
@@ -336,12 +384,28 @@
           }}</strong>
         </v-progress-linear>
         <v-alert
-          v-if="finishedUploading"
+          v-if="finishedUploading && numberOfPricesAdded > 0"
           type="success"
           variant="outlined"
           density="compact"
           :text="$t('Common.PriceAddedCount', { count: numberOfPricesAdded })"
         />
+        <v-alert
+          v-if="finishedUploading && numberOfPricesNotAdded > 0"
+          class="mt-4"
+          type="error"
+          variant="outlined"
+          density="compact"
+          :title="
+            $t('Common.PriceNotAddedCount', { count: numberOfPricesNotAdded })
+          "
+        >
+          <ul class="ml-4">
+            <li v-for="message in priceAddErrorMessages" :key="message">
+              {{ message }}
+            </li>
+          </ul>
+        </v-alert>
       </v-col>
     </v-row>
     <v-row v-if="finishedUploading">
@@ -425,6 +489,7 @@ import { defineAsyncComponent } from "vue";
 import constants from "../constants.js";
 import openPricesApi, { OpenPricesApiError } from "../services/openPricesApi";
 import { useAppStore } from "../store.js";
+import error_utils from "../utils/error.js";
 import geo_utils from "../utils/geo.js";
 import proof_utils from "../utils/proof.js";
 import utils from "../utils.js";
@@ -467,14 +532,25 @@ export default {
       processLabelsLoading: false,
       loading: false,
       numberOfPricesAdded: 0,
+      numberOfPricesNotAdded: 0,
+      priceAddErrorMessages: [],
       labelProcessingErrorMessage: false,
       nextProofSuggestions: [],
       lastUpdatedPriceTagId: null,
       proofPriceExistingList: [],
+      PROOF_TYPE_RECEIPT: constants.PROOF_TYPE_RECEIPT,
     };
   },
   computed: {
     ...mapStores(useAppStore),
+    proofNotAllowedMessage() {
+      // the proof can be loaded from the proof_ids query param
+      if (!this.proofObject) return null;
+      if (this.proofObject.type !== constants.PROOF_TYPE_PRICE_TAG) {
+        return this.$t("ContributionAssistant.ProofNotPriceTag");
+      }
+      return null;
+    },
     stepItemList() {
       return [
         {
@@ -529,10 +605,16 @@ export default {
           .length || this.step === 4
       );
     },
+    priceTagStatusUpdateInProgress() {
+      return this.productPriceForms.some(
+        (productPriceForm) => productPriceForm.loading,
+      );
+    },
     finishedUploading() {
       return (
         this.productPriceFormsWithoutPriceIdAndWithProductOrCategoryAndNoError
-          .length === this.numberOfPricesAdded
+          .length ===
+        this.numberOfPricesAdded + this.numberOfPricesNotAdded
       );
     },
     allDone() {
@@ -608,7 +690,7 @@ export default {
       }
     },
     getExistingProofPrices(proofId) {
-      openPricesApi.getPrices({ proof_id: proofId }).then((data) => {
+      openPricesApi.getPrices({ proof_id: proofId, size: 100 }).then((data) => {
         this.proofPriceExistingList = data.items;
       });
     },
@@ -621,29 +703,24 @@ export default {
       this.extractedLabels = [];
       this.productPriceForms = [];
       this.boundingBoxesFromServer = [];
+      // stop here if the proof can't be used (see proofNotAllowedMessage)
+      if (this.proofNotAllowedMessage) return;
       // proof image
       this.imageSrc = proof_utils.getImageFullUrl(proof.file_path);
-
-      if (proof.type === constants.PROOF_TYPE_RECEIPT) {
-        // No need to check for price tags on receipts
-        this.priceTags = [];
-        this.boundingBoxesFromServer = [];
-      } else {
-        this.proofWithBoundingBoxesLoading = true;
-        // Try to load any automatically detected price tags on proof upload
-        this.loadPriceTagsWithPredictions(1, false, (priceTags) => {
-          this.priceTags = priceTags;
-          this.boundingBoxesFromServer = this.priceTags.map((priceTag) => {
-            return {
-              boundingBox: priceTag.bounding_box,
-              id: priceTag.id,
-              status: priceTag.status,
-              created_by: priceTag.created_by,
-            };
-          });
-          this.proofWithBoundingBoxesLoading = false;
+      this.proofWithBoundingBoxesLoading = true;
+      // Try to load any automatically detected price tags on proof upload
+      this.loadPriceTagsWithPredictions(1, false, (priceTags) => {
+        this.priceTags = priceTags;
+        this.boundingBoxesFromServer = this.priceTags.map((priceTag) => {
+          return {
+            boundingBox: priceTag.bounding_box,
+            id: priceTag.id,
+            status: priceTag.status,
+            created_by: priceTag.created_by,
+          };
         });
-      }
+        this.proofWithBoundingBoxesLoading = false;
+      });
       this.getExistingProofPrices(this.proofObject.id);
     },
     loadPriceTagsWithPredictions(
@@ -697,10 +774,8 @@ export default {
         // Send new price tags to server and load them after ml processing
         this.processLabelsLoading = true;
         this.labelProcessingErrorMessage = false;
-        const expectedNumberOfPriceTagsWithPredictions =
-          this.priceTags.length + newLabelsAddedWithCanvas.length;
         let newPriceTagIds = [];
-        newLabelsAddedWithCanvas.forEach((label) => {
+        const createPriceTagPromises = newLabelsAddedWithCanvas.map((label) =>
           openPricesApi
             .createPriceTag({
               bounding_box: label.boundingBox,
@@ -708,31 +783,22 @@ export default {
             })
             .then((priceTag) => {
               newPriceTagIds.push(priceTag.id);
-            });
-        });
-        this.loadPriceTagsWithPredictions(
-          expectedNumberOfPriceTagsWithPredictions,
-          true,
-          (priceTags) => {
-            this.processLabelsLoading = false;
-            if (!priceTags.length) {
-              this.labelProcessingErrorMessage = true;
-            } else {
-              // Only keep price tags that were selected by the user
-              // Note: should we also update ignored price tags to a status of error ?
-              this.priceTags = priceTags.filter(
-                (priceTag) =>
-                  this.extractedLabels.find(
-                    (label) => label.id === priceTag.id,
-                  ) || newPriceTagIds.includes(priceTag.id),
-              );
-              this.priceTags.forEach((priceTag) => {
-                this.handlePriceTag(priceTag);
-              });
-            }
-            this.step = 3;
-          },
+            }),
         );
+        // wait for all the creations, and only expect the created price tags
+        Promise.allSettled(createPriceTagPromises).then((results) => {
+          const failedResult = results.find(
+            (result) => result.status === "rejected",
+          );
+          if (failedResult) {
+            // a single alert, even if several price tags failed
+            error_utils.alertApiError(failedResult.reason);
+          }
+          this.loadPriceTagsAfterCreation(
+            this.priceTags.length + newPriceTagIds.length,
+            newPriceTagIds,
+          );
+        });
       } else {
         // No new labels were drawn, we already have all the price tags data loaded
 
@@ -746,6 +812,34 @@ export default {
         });
         this.step = 3;
       }
+    },
+    loadPriceTagsAfterCreation(
+      expectedNumberOfPriceTagsWithPredictions,
+      newPriceTagIds,
+    ) {
+      this.loadPriceTagsWithPredictions(
+        expectedNumberOfPriceTagsWithPredictions,
+        true,
+        (priceTags) => {
+          this.processLabelsLoading = false;
+          if (!priceTags.length) {
+            this.labelProcessingErrorMessage = true;
+          } else {
+            // Only keep price tags that were selected by the user
+            // Note: should we also update ignored price tags to a status of error ?
+            this.priceTags = priceTags.filter(
+              (priceTag) =>
+                this.extractedLabels.find(
+                  (label) => label.id === priceTag.id,
+                ) || newPriceTagIds.includes(priceTag.id),
+            );
+            this.priceTags.forEach((priceTag) => {
+              this.handlePriceTag(priceTag);
+            });
+          }
+          this.step = 3;
+        },
+      );
     },
     handlePriceTag(priceTag) {
       let productPriceForm = proof_utils.handlePriceTag(priceTag);
@@ -764,27 +858,37 @@ export default {
     },
     updatePriceTagStatus(status, productPriceForm) {
       // Called when the user deletes a price during the cleanup step
+      // The status is only changed once saved: nothing to roll back on error
       this.lastUpdatedPriceTagId = productPriceForm.id;
-      this.productPriceForms[
-        this.productPriceForms.indexOf(productPriceForm)
-      ].status = status;
-      this.updatePriceTag(productPriceForm.id, status);
-    },
-    updatePriceTag(priceTagId, status, priceId) {
-      return openPricesApi
-        .updatePriceTag(priceTagId, { status: status, price_id: priceId })
-        .then((response) => {
-          // if response.status == 204
-          return response;
+      const form =
+        this.productPriceForms[
+          this.productPriceForms.indexOf(productPriceForm)
+        ];
+      // the card actions and the upload button are disabled while loading
+      form.loading = true;
+      this.updatePriceTag(form.id, status)
+        .then(() => {
+          form.status = status;
         })
         .catch((error) => {
-          console.log(error);
+          error_utils.alertApiError(error);
+        })
+        .finally(() => {
+          form.loading = false;
         });
+    },
+    updatePriceTag(priceTagId, status, priceId) {
+      return openPricesApi.updatePriceTag(priceTagId, {
+        status: status,
+        price_id: priceId,
+      });
     },
     addPrices() {
       // Last step, create prices and match them to the corresponding price tags
       this.loading = true;
       this.numberOfPricesAdded = 0;
+      this.numberOfPricesNotAdded = 0;
+      this.priceAddErrorMessages = [];
       this.step = 4;
 
       for (
@@ -818,13 +922,21 @@ export default {
               // already handled (by another user)
               this.numberOfPricesAdded += 1;
             } else {
-              // TODO: error handling
-              console.log(error);
+              this.onPriceAddError(error);
             }
           });
       }
       this.loading = false;
       this.getNextProofSuggestions();
+    },
+    onPriceAddError(error) {
+      // count the failed price, and keep each distinct error message
+      this.numberOfPricesNotAdded += 1;
+      const message = error_utils.getApiErrorMessage(error);
+      if (!this.priceAddErrorMessages.includes(message)) {
+        this.priceAddErrorMessages.push(message);
+      }
+      console.log(error);
     },
     reloadPage() {
       window.location = window.location.pathname;

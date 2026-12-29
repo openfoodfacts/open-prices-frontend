@@ -47,12 +47,12 @@ What it does:
 
 ### Stats
 
-- Last run: 2026-12-06
-- Input (OFF taxonomy): 3590 brands
-- Input (OBF taxonomy): 3286 brands
+- Last run: 2026-12-27
+- Input (OFF taxonomy): 3596 brands
+- Input (OBF taxonomy): 3977 brands
 - Input (OPFF taxonomy): 26 brands
-- Input (OPF taxonomy): 2961 brands
-- Output (JSON): 4006 brands
+- Input (OPF taxonomy): 3641 brands
+- Output (JSON): 4018 brands
 
 ## Categories (with translations)
 
@@ -85,9 +85,9 @@ What it does:
 
 ### Stats
 
-- Last run: 2026-12-06
-- Input (OFF taxonomy): 14981 categories
-- Input (OPF taxonomy): 5564 categories
+- Last run: 2026-12-27
+- Input (OFF taxonomy): 14998 categories
+- Input (OPF taxonomy): 5567 categories
 - Output (JSON): 3327 categories x 150 languages
 
 ## Countries (with translations)
@@ -115,7 +115,7 @@ What it does:
 
 ### Stats
 
-- Last run: 2026-12-06
+- Last run: 2026-12-27
 - Input (Taxonomy): 268 countries
 - Output (JSON): 252 countries x 150 languages
 
@@ -178,7 +178,7 @@ What it does:
 
 ### Stats
 
-- Last run: 2026-12-06
+- Last run: 2026-12-27
 - Input (Taxonomy): 3084 labels
 - Output (JSON): 1 labels x 150 languages
 
@@ -209,7 +209,7 @@ What it does:
 
 ### Stats
 
-- Last run: 2026-12-06
+- Last run: 2026-12-27
 - Input (Taxonomy): 189 languages
 - Output (JSON): 189 languages x 150 languages
 
@@ -250,6 +250,6 @@ What it does:
 
 ### Stats
 
-- Last run: 2026-12-06
-- Input (Taxonomy): 722 origins
+- Last run: 2026-12-27
+- Input (Taxonomy): 725 origins
 - Output (JSON): 264 origins x 150 languages

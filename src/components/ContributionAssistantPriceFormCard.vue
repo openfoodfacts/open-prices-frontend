@@ -82,7 +82,7 @@
             v-if="productPriceForm.status > 1"
             :slim="true"
             prepend-icon="mdi-check-circle-outline"
-            @click="updatePriceTagStatus(0)"
+            @click="updatePriceTagStatus(null)"
           >
             {{ $t("Common.NotAnError") }}
           </v-list-item>

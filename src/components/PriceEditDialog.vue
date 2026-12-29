@@ -66,6 +66,7 @@ import { defineAsyncComponent } from "vue";
 import { mapStores } from "pinia";
 import { useAppStore } from "../store";
 import openPricesApi from "../services/openPricesApi";
+import error_utils from "../utils/error.js";
 
 export default {
   components: {
@@ -149,7 +150,7 @@ export default {
           this.close();
         })
         .catch((error) => {
-          console.log(error);
+          error_utils.alertApiError(error);
         });
     },
     close() {

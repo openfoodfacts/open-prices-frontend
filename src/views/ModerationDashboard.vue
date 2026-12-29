@@ -93,6 +93,7 @@
 <script>
 import { defineAsyncComponent } from "vue";
 import openPricesApi from "../services/openPricesApi";
+import error_utils from "../utils/error.js";
 import constants from "../constants";
 import utils from "../utils.js";
 
@@ -231,6 +232,9 @@ export default {
         .updateFlag(flag.id, { status: newStatus })
         .then(() => {
           this.initFlagList();
+        })
+        .catch((error) => {
+          error_utils.alertApiError(error);
         });
     },
     updateFilterList(newFilterList) {

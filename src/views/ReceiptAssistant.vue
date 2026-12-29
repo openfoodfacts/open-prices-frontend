@@ -39,7 +39,44 @@
   </template>
 
   <template v-if="step === 2">
-    <v-row>
+    <v-row v-if="proofNotAllowedMessage">
+      <v-col cols="12">
+        <v-alert
+          class="mb-2"
+          type="warning"
+          variant="outlined"
+          density="compact"
+          :text="proofNotAllowedMessage"
+        />
+      </v-col>
+      <v-col cols="12" lg="4">
+        <ProofCard
+          mode="Uploaded"
+          :proof="proofObject"
+          :hideActionMenuButton="true"
+          :readonly="true"
+        />
+      </v-col>
+      <v-col cols="12" lg="4">
+        <v-card
+          class="mb-4"
+          :title="$t('Common.GoToProof')"
+          prepend-icon="mdi-image"
+          append-icon="mdi-arrow-right"
+          :to="'/proofs/' + proofObject.id"
+        />
+        <v-card
+          v-if="proofObject.type === PROOF_TYPE_PRICE_TAG"
+          :title="$t('Router.ProofPriceTagAssistant.Title')"
+          prepend-icon="mdi-draw"
+          append-icon="mdi-arrow-right"
+          :to="
+            '/experiments/proof-price-tag-assistant?proof_ids=' + proofObject.id
+          "
+        />
+      </v-col>
+    </v-row>
+    <v-row v-else>
       <v-col v-if="loadingPredictions" cols="12">
         <v-alert
           class="mb-2"
@@ -80,28 +117,14 @@
         <v-row>
           <v-col>
             <v-btn
-              v-if="validNewReceiptItems.length !== validReceiptItems.length"
-              class="float-right mt-4 ml-4"
-              color="primary"
-              :block="!$vuetify.display.smAndUp"
-              @click="addPrices(validNewReceiptItems)"
-            >
-              {{
-                $t("ReceiptAssistant.UploadOnlyNewPrices", {
-                  nbPrices: validNewReceiptItems.length,
-                })
-              }}
-            </v-btn>
-            <v-btn
               class="float-right mt-4"
               color="primary"
               :block="!$vuetify.display.smAndUp"
-              @click="addPrices(validReceiptItems)"
+              :disabled="!validNewReceiptItems.length"
+              @click="addPrices(validNewReceiptItems)"
             >
               {{
-                $t("ReceiptAssistant.UploadOrUpdateAllValidPrices", {
-                  nbPrices: validReceiptItems.length,
-                })
+                $t("Common.UploadMultiplePrices", validNewReceiptItems.length)
               }}
             </v-btn>
           </v-col>
@@ -125,17 +148,41 @@
           height="25"
           :striped="totalNumberOfPricesToAdd !== numberOfPricesAdded"
           rounded
-        />
+        >
+          <strong>{{
+            $t("Common.PriceAddProgress", {
+              numberOfPricesAdded: numberOfPricesAdded,
+              totalNumberOfPrices: totalNumberOfPricesToAdd,
+            })
+          }}</strong>
+        </v-progress-linear>
       </v-col>
     </v-row>
     <v-row v-else>
       <v-col cols="12">
         <v-alert
+          v-if="numberOfPricesAdded > 0"
           type="success"
           variant="outlined"
           density="compact"
           :text="$t('Common.PriceAddedCount', { count: numberOfPricesAdded })"
         />
+        <v-alert
+          v-if="numberOfPricesNotAdded > 0"
+          class="mt-4"
+          type="error"
+          variant="outlined"
+          density="compact"
+          :title="
+            $t('Common.PriceNotAddedCount', { count: numberOfPricesNotAdded })
+          "
+        >
+          <ul class="ml-4">
+            <li v-for="message in priceAddErrorMessages" :key="message">
+              {{ message }}
+            </li>
+          </ul>
+        </v-alert>
         <v-alert
           v-if="
             numberOfPricesAdded > 0 && proofObject?.location?.price_count === 0
@@ -184,6 +231,7 @@ import { useAppStore } from "../store";
 import openPricesApi from "../services/openPricesApi";
 import constants from "../constants";
 import utils from "../utils.js";
+import error_utils from "../utils/error.js";
 
 export default {
   components: {
@@ -203,10 +251,13 @@ export default {
       // stepItemList: [],  // see computed
       proofObject: null,
       numberOfPricesAdded: 0,
+      numberOfPricesNotAdded: 0,
+      priceAddErrorMessages: [],
       proofPriceExistingList: [],
       receiptItems: [],
       totalNumberOfPricesToAdd: 0,
       loadingPredictions: false,
+      PROOF_TYPE_PRICE_TAG: constants.PROOF_TYPE_PRICE_TAG,
     };
   },
   computed: {
@@ -250,11 +301,25 @@ export default {
     validNewReceiptItems() {
       return this.validReceiptItems.filter((item) => !item.price_id);
     },
+    proofNotAllowedMessage() {
+      // the proof can be loaded from the proof_ids query param
+      if (!this.proofObject) return null;
+      if (this.proofObject.type !== constants.PROOF_TYPE_RECEIPT) {
+        return this.$t("ReceiptAssistant.ProofNotReceipt");
+      }
+      if (this.proofObject.owner !== this.appStore.user.username) {
+        return this.$t("ReceiptAssistant.ProofNotOwned");
+      }
+      return null;
+    },
     proofHasReceiptPredictionItems() {
       return this.receiptItems && this.receiptItems.length > 0;
     },
     finishedUploading() {
-      return this.totalNumberOfPricesToAdd === this.numberOfPricesAdded;
+      return (
+        this.totalNumberOfPricesToAdd ===
+        this.numberOfPricesAdded + this.numberOfPricesNotAdded
+      );
     },
     getUserDashboardUrl() {
       const dashboardTab =
@@ -288,12 +353,14 @@ export default {
       this.step = 2;
       // store the proof
       this.proofObject = proof;
+      // stop here if the proof can't be used (see proofNotAllowedMessage)
+      if (this.proofNotAllowedMessage) return;
       // load the receipt items
       this.loadingPredictions = true;
       this.loadProofWithReceiptItems((receiptItems) => {
         this.receiptItems = receiptItems;
         openPricesApi
-          .getPrices({ proof_id: this.proofObject.id })
+          .getPrices({ proof_id: this.proofObject.id, size: 100 })
           .then((data) => {
             this.proofPriceExistingList = data.items;
           })
@@ -349,6 +416,8 @@ export default {
       this.step = 3;
       this.totalNumberOfPricesToAdd = receiptItems.length;
       this.numberOfPricesAdded = 0;
+      this.numberOfPricesNotAdded = 0;
+      this.priceAddErrorMessages = [];
       for (let i = 0; i < receiptItems.length; i++) {
         const priceData = {
           ...receiptItems[i],
@@ -364,22 +433,25 @@ export default {
             receiptItems[i].product_name ||
             receiptItems[i]?.predicted_data?.product_name,
         };
-        if (receiptItems[i].price_id) {
-          openPricesApi
-            .updatePrice(receiptItems[i].price_id, priceData)
-            .then((price) => {
-              this.numberOfPricesAdded += 1;
-              this.updateOrAddReceiptItem(receiptItems[i].id, price.id);
-            });
-        } else {
-          openPricesApi
-            .createPrice(priceData, this.$route.path)
-            .then((price) => {
-              this.numberOfPricesAdded += 1;
-              this.updateOrAddReceiptItem(receiptItems[i].id, price.id);
-            });
-        }
+        openPricesApi
+          .createPrice(priceData, this.$route.path)
+          .then((price) => {
+            this.numberOfPricesAdded += 1;
+            this.updateOrAddReceiptItem(receiptItems[i].id, price.id);
+          })
+          .catch((error) => {
+            this.onPriceAddError(error);
+          });
       }
+    },
+    onPriceAddError(error) {
+      // count the failed price, and keep each distinct error message
+      this.numberOfPricesNotAdded += 1;
+      const message = error_utils.getApiErrorMessage(error);
+      if (!this.priceAddErrorMessages.includes(message)) {
+        this.priceAddErrorMessages.push(message);
+      }
+      console.log(error);
     },
     reloadPage() {
       window.location = window.location.pathname;

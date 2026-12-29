@@ -82,6 +82,7 @@
 			"TakePicture": "Take a picture",
 			"Gallery": "Device gallery",
 			"SelectFromGallery": "Select from device gallery",
+			"SelectPdf": "Select a PDF (max 10 pages)",
 			"RecentProof": "Recent proof",
 			"SelectRecentProof": "Select a recent proof"
 		},
@@ -437,6 +438,7 @@
 		"PriceCount": "{count} prices | {count} price | {count} prices",
 		"PriceAddedCount": "{count} prices added | {count} price added | {count} prices added",
 		"PriceAddProgress": "{numberOfPricesAdded} / {totalNumberOfPrices} prices added",
+		"PriceNotAddedCount": "{count} prices could not be added | {count} price could not be added | {count} prices could not be added",
 		"PriceToValidateCount": "{count} prices to validate | {count} price to validate | {count} prices to validate",
 		"PriceCreated": "Price created!",
 		"PriceMissing": "Price missing",
@@ -619,7 +621,8 @@
 			"PriceTagOther": "Price tag marked as other",
 			"NewPriceTag": "New price tag"
 		},
-		"OpenWithTheAssistant": "Open with the assistant"
+		"OpenWithTheAssistant": "Open with the assistant",
+		"ProofNotPriceTag": "This proof is not a price tag."
 	},
 	"Community": {
 		"JoinUs": "Join us!",
@@ -655,6 +658,7 @@
 		"ProductLanguage": "Product language",
 		"ProofNumberOfOutProofs": "Proof ({numberOfOutProofs}/{totalNumberOfProofs})",
 		"StoresWhereSold": "Stores where sold",
+		"SyncingProduct": "Syncing the product…",
 		"UseCropModeToAddImage": "To add a product image, enable crop mode below proof picture and draw a rectangle around the product.",
 		"ProductMissingPromoBanner": "Experiment: create this product using data from Open Prices"
 	},
@@ -861,10 +865,10 @@
 		"PriceAlreadyCreated": "Price already created",
 		"PriceAlreadyCreatedForItem": "Price already created for item",
 		"PriceReadyToBeAdded": "Price ready to be added",
+		"ProofNotOwned": "This receipt belongs to another user: only its owner can add prices.",
+		"ProofNotReceipt": "This proof is not a receipt.",
 		"ReceiptItems": "Receipt items",
 		"ReceiptItemsCheck": "Receipt items, check and fix",
-		"UploadOnlyNewPrices": "Upload only new prices ({nbPrices})",
-		"UploadOrUpdateAllValidPrices": "Upload or update all valid prices ({nbPrices})",
 		"WaitForExtraction": "Automatically extracting items from the receipt, please wait..."
 	},
 	"ReceiptCrop": {

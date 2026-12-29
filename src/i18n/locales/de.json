@@ -437,6 +437,7 @@
 		"PriceCount": "{count} Preise | {count} Preis | {count} Preise",
 		"PriceAddedCount": "{count} Preise hinzugefügt | {count} Preis hinzugefügt | {count} Preise hinzugefügt",
 		"PriceAddProgress": "{numberOfPricesAdded} / {totalNumberOfPrices} Preise hinzugefügt",
+		"PriceNotAddedCount": "{count} prices could not be added | {count} price could not be added | {count} prices could not be added",
 		"PriceToValidateCount": "{count} zu bestätigende Preise | {count} zu bestätigender Preis | {count} zu bestätigende Preise",
 		"PriceCreated": "Preis erstellt!",
 		"PriceMissing": "Preis fehlt",
@@ -510,7 +511,9 @@
 		"Start": "Start",
 		"Stats": "Statistiken",
 		"Status": "Status",
-		"SuggestedBarcode": "Vorgeschlagener Strichcode:",
+		"SuggestedBarcodeWithColon": "Suggested barcode:",
+		"SuggestedLocationsWithColon": "Suggested locations:",
+		"SuggestedWithColon": "Suggested:",
 		"Summary": "Zusammenfassung",
 		"TaglineOriginal": "Eine offene Gemeinschaftsdatenbank für Lebensmittelpreise",
 		"TaglineAlt1": "Eine offene öffentlich zugängliche Datenbank der Preise",
@@ -617,7 +620,8 @@
 			"PriceTagOther": "Preisschild als „Sonstiges“ gekennzeichnet",
 			"NewPriceTag": "Neues Preisschild"
 		},
-		"OpenWithTheAssistant": "Mit Assistent öffnen"
+		"OpenWithTheAssistant": "Mit Assistent öffnen",
+		"ProofNotPriceTag": "This proof is not a price tag."
 	},
 	"Community": {
 		"JoinUs": "Machen Sie mit!",
@@ -653,6 +657,7 @@
 		"ProductLanguage": "Produktsprache",
 		"ProofNumberOfOutProofs": "Beweis ({numberOfOutProofs}/{totalNumberOfProofs})",
 		"StoresWhereSold": "Geschäfte, in denen verkauft wurde",
+		"SyncingProduct": "Syncing the product…",
 		"UseCropModeToAddImage": "Um ein Produktbild hinzuzufügen, aktivieren Sie den Zuschneidemodus unterhalb des Korrekturabzugs und zeichnen Sie ein Rechteck um das Produkt.",
 		"ProductMissingPromoBanner": "Experiment: Erstellen Sie dieses Produkt unter Verwendung von Daten aus Open Prices"
 	},
@@ -784,6 +789,7 @@
 		"InvalidBarcodeLength": "Ungültige Strichcode-Länge",
 		"ProductBrandMissing": "Produktmarke fehlt",
 		"ProductCategoriesMissing": "Produktkategorien fehlen",
+		"ProductNameFromPrice": "Name taken from a contributed price: this product is not in Open Food Facts yet",
 		"ProductQuantityGram": "{0} g",
 		"ProductQuantityKilogram": "{0} kg",
 		"ProductQuantityLitre": "{0} l",
@@ -858,10 +864,10 @@
 		"PriceAlreadyCreated": "Preis bereits erstellt",
 		"PriceAlreadyCreatedForItem": "Preis bereits für Artikel erstellt",
 		"PriceReadyToBeAdded": "Preis kann hinzugefügt werden",
+		"ProofNotOwned": "This receipt belongs to another user: only its owner can add prices.",
+		"ProofNotReceipt": "This proof is not a receipt.",
 		"ReceiptItems": "Belegpositionen",
 		"ReceiptItemsCheck": "Belegpositionen prüfen und korrigieren",
-		"UploadOnlyNewPrices": "Nur neue Preise ({nbPrices}) hochladen",
-		"UploadOrUpdateAllValidPrices": "Alle gültigen Preise ({nbPrices}) hochladen oder aktualisieren",
 		"WaitForExtraction": "Artikel werden automatisch aus dem Kassenzettel extrahiert, bitte warten ..."
 	},
 	"ReceiptCrop": {

@@ -1,5 +1,63 @@
 # Changelog
 
+## [1.185.0](https://github.com/openfoodfacts/open-prices-frontend/compare/v1.184.1...v1.185.0) (2026-12-22)
+
+
+### Features
+
+* **Home:** show today's count of new contributors in the contributor card ([#2698](https://github.com/openfoodfacts/open-prices-frontend/issues/2698)) ([e06229e](https://github.com/openfoodfacts/open-prices-frontend/commit/e06229e238eb23623c2f1478650eb21359e333a5))
+* **Home:** show today's count of new locations in the location card ([#2697](https://github.com/openfoodfacts/open-prices-frontend/issues/2697)) ([2967896](https://github.com/openfoodfacts/open-prices-frontend/commit/2967896f3c360b79e9dd0cafce522111b9a9e5c1))
+
+
+### Bug Fixes
+
+* **CreateOffProduct:** wait for the new product to be synced, fallback to the selected project as its source ([#2653](https://github.com/openfoodfacts/open-prices-frontend/issues/2653)) ([7ca19e8](https://github.com/openfoodfacts/open-prices-frontend/commit/7ca19e83361c0922696826afd6ac26217662ab4f))
+
+
+### Technical
+
+* **API:** remove the unused processWithGemini method ([#2702](https://github.com/openfoodfacts/open-prices-frontend/issues/2702)) ([399b0b5](https://github.com/openfoodfacts/open-prices-frontend/commit/399b0b55c641659e8c329c6af89023a7944e20c7))
+* **Auto Author Assign:** replace pull_request_target with the pull_request + workflow_run pattern ([#2689](https://github.com/openfoodfacts/open-prices-frontend/issues/2689)) ([b0ff2b1](https://github.com/openfoodfacts/open-prices-frontend/commit/b0ff2b1383210a31e11512eed5d9b52da08c130a))
+* **Data:** update generated data from taxonomies ([#2674](https://github.com/openfoodfacts/open-prices-frontend/issues/2674)) ([adca6c9](https://github.com/openfoodfacts/open-prices-frontend/commit/adca6c91701a5319bab01f59aa485f96351d76fc))
+* **deps:** bump dompurify from 3.4.17 to 3.5.1 ([#2635](https://github.com/openfoodfacts/open-prices-frontend/issues/2635)) ([23e3979](https://github.com/openfoodfacts/open-prices-frontend/commit/23e3979b226ab76a28f0eef17f855808de8728c5))
+* **deps:** bump semver from 7.8.5 to 7.8.6 ([#2694](https://github.com/openfoodfacts/open-prices-frontend/issues/2694)) ([03e8215](https://github.com/openfoodfacts/open-prices-frontend/commit/03e82152e3b5cfb51504349c67c8ab7133c61a27))
+* **Home:** get today's counts from the new /stats/today endpoint, kept in the store for 5 minutes ([#2701](https://github.com/openfoodfacts/open-prices-frontend/issues/2701)) ([1f91aec](https://github.com/openfoodfacts/open-prices-frontend/commit/1f91aec4ce60cb5fe0eeff6e58e59043ecf85024))
+* **l10n:** New Crowdin translations to review and merge ([#2696](https://github.com/openfoodfacts/open-prices-frontend/issues/2696)) ([ff6f091](https://github.com/openfoodfacts/open-prices-frontend/commit/ff6f091e799c4142a6f2760274d4e8800a72c21e))
+* **Labeler:** rename the workflow file to label.yml (like the backend & most OFF repos) ([#2703](https://github.com/openfoodfacts/open-prices-frontend/issues/2703)) ([4e358e2](https://github.com/openfoodfacts/open-prices-frontend/commit/4e358e230ca5a2eba9a992b5ef2b224f5ee6f369))
+* **Labeler:** replace pull_request_target with the pull_request + workflow_run pattern ([#2688](https://github.com/openfoodfacts/open-prices-frontend/issues/2688)) ([549d1f5](https://github.com/openfoodfacts/open-prices-frontend/commit/549d1f57de32c4ab09bf6ebdfa2c8f8214de80cb))
+
+## [1.184.1](https://github.com/openfoodfacts/open-prices-frontend/compare/v1.184.0...v1.184.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* **Assistants:** load up to 100 existing prices of the proof (instead of 25) ([#2667](https://github.com/openfoodfacts/open-prices-frontend/issues/2667)) ([7a30c3e](https://github.com/openfoodfacts/open-prices-frontend/commit/7a30c3edb3c638a08d56530f2f65d2ce173ddd87))
+* **Assistants:** show the prices that could not be added (instead of a stuck progress bar) ([#2679](https://github.com/openfoodfacts/open-prices-frontend/issues/2679)) ([b12f703](https://github.com/openfoodfacts/open-prices-frontend/commit/b12f703b9d1c5317e8bc46097ebf68548c184a3c))
+* **CreateOffProduct:** stay on the form and show an error when the product update fails ([#2657](https://github.com/openfoodfacts/open-prices-frontend/issues/2657)) ([db99871](https://github.com/openfoodfacts/open-prices-frontend/commit/db99871968cc6194d9380a9a4723045731af65ca))
+* **Dialogs:** show an error when the action fails ([#2660](https://github.com/openfoodfacts/open-prices-frontend/issues/2660)) ([041da5b](https://github.com/openfoodfacts/open-prices-frontend/commit/041da5b2c949d80a3ffc49c7a85d5456007f8bed))
+* **HistoryCard:** hide empty source parentheses and remove duplicate user link ([#2675](https://github.com/openfoodfacts/open-prices-frontend/issues/2675)) ([e0b788d](https://github.com/openfoodfacts/open-prices-frontend/commit/e0b788d61e55b70eba1b2f0dc7f0a8f9ed67258f))
+* **Price Tag Assistant:** show a warning when the proof is not a price tag (and drop the receipt handling) ([#2678](https://github.com/openfoodfacts/open-prices-frontend/issues/2678)) ([4f5a079](https://github.com/openfoodfacts/open-prices-frontend/commit/4f5a079d20e69b13bafd5ed1da1c3dae39971daa))
+* **Price Tag Assistant:** show an error when a price tag creation or status update fails ([#2681](https://github.com/openfoodfacts/open-prices-frontend/issues/2681)) ([2702e5e](https://github.com/openfoodfacts/open-prices-frontend/commit/2702e5e4a7738e47d7d8df6fb30dcfd97c2dd62e))
+* **PriceAddValidate:** keep the price tag when its update fails ([#2659](https://github.com/openfoodfacts/open-prices-frontend/issues/2659)) ([d79217d](https://github.com/openfoodfacts/open-prices-frontend/commit/d79217d524a99d1bda2c1a55accb00132b0a968a))
+* **Receipt Assistant:** only create new prices (no more price update) ([#2665](https://github.com/openfoodfacts/open-prices-frontend/issues/2665)) ([ef84713](https://github.com/openfoodfacts/open-prices-frontend/commit/ef84713e61f7e1fdd0a2d9b809d2e5e843ccbcc9))
+* **Receipt Assistant:** show a warning when the proof is not a receipt, or belongs to another user ([#2677](https://github.com/openfoodfacts/open-prices-frontend/issues/2677)) ([42bbf8a](https://github.com/openfoodfacts/open-prices-frontend/commit/42bbf8a7cf4765d8f8708435f0a32ac7a8a32592))
+* **Receipt Assistant:** show the number of prices added in the upload progress bar ([#2666](https://github.com/openfoodfacts/open-prices-frontend/issues/2666)) ([54351b5](https://github.com/openfoodfacts/open-prices-frontend/commit/54351b5e65b7143ad1acf7ab9c44b3501d0a17b8))
+
+
+### Technical
+
+* **Contributing:** new 'Before you open a pull request' & 'AI usage' sections ([#2671](https://github.com/openfoodfacts/open-prices-frontend/issues/2671)) ([e2efc73](https://github.com/openfoodfacts/open-prices-frontend/commit/e2efc731860edbf7ef356a9b5491de6e72f69e0e))
+* **CreateOffProduct:** only use the prices API, sortable by product proof_count ([#2650](https://github.com/openfoodfacts/open-prices-frontend/issues/2650)) ([7787c69](https://github.com/openfoodfacts/open-prices-frontend/commit/7787c698996659e0b2af45ddd544acf7b3f1d8aa))
+* **CreateOffProduct:** show contributed names in the missing products grid ([#2649](https://github.com/openfoodfacts/open-prices-frontend/issues/2649)) ([6bcb889](https://github.com/openfoodfacts/open-prices-frontend/commit/6bcb889d459fcb37aeec937dae05237f446db7ba))
+* **Errors:** shared alertApiError helper ([#2658](https://github.com/openfoodfacts/open-prices-frontend/issues/2658)) ([795cce9](https://github.com/openfoodfacts/open-prices-frontend/commit/795cce96a22a4fe914aadd29f6d98a1fa46fbe86))
+* **GitHub:** PR template: Before / After screenshots table ([#2670](https://github.com/openfoodfacts/open-prices-frontend/issues/2670)) ([c46ed1a](https://github.com/openfoodfacts/open-prices-frontend/commit/c46ed1a20047fd0cac6c7ac6853bfb7cda38a565))
+* **l10n:** New Crowdin translations to review and merge ([#2604](https://github.com/openfoodfacts/open-prices-frontend/issues/2604)) ([e61ad43](https://github.com/openfoodfacts/open-prices-frontend/commit/e61ad43d64c867f33276bbc8060dbcbfa77751f4))
+* **l10n:** New Crowdin translations to review and merge ([#2682](https://github.com/openfoodfacts/open-prices-frontend/issues/2682)) ([90973bd](https://github.com/openfoodfacts/open-prices-frontend/commit/90973bd791e989625f66acc2e3c75f3c7f2f8bf2))
+* **Product Detail:** show contributed names for missing products ([#2628](https://github.com/openfoodfacts/open-prices-frontend/issues/2628)) ([d76638e](https://github.com/openfoodfacts/open-prices-frontend/commit/d76638e5236e19e158e77916ed200534120dcb4a))
+* **Products:** OFF image upload: send the drawn crop as JPEG (instead of the much bigger default PNG) ([#2656](https://github.com/openfoodfacts/open-prices-frontend/issues/2656)) ([e2e6b9f](https://github.com/openfoodfacts/open-prices-frontend/commit/e2e6b9f6decedbcf89fee5796b34351e60e06de1))
+* **README:** fix the project documentation & weekly meetings links (point to the docs site) ([#2676](https://github.com/openfoodfacts/open-prices-frontend/issues/2676)) ([9effa3a](https://github.com/openfoodfacts/open-prices-frontend/commit/9effa3a4c21f10f99623299c1c418c245b3a602e))
+* **SEO:** add robots.txt (disallow /api/ and /admin/, all on staging) ([#2685](https://github.com/openfoodfacts/open-prices-frontend/issues/2685)) ([efe53de](https://github.com/openfoodfacts/open-prices-frontend/commit/efe53dea02722bf9ca3500d629258c0112d143e8))
+
 ## [1.184.0](https://github.com/openfoodfacts/open-prices-frontend/compare/v1.183.0...v1.184.0) (2026-12-06)
 
 

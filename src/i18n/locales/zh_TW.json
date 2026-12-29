@@ -437,6 +437,7 @@
 		"PriceCount": "{count} prices | {count} price | {count} prices",
 		"PriceAddedCount": "{count} prices added | {count} price added | {count} prices added",
 		"PriceAddProgress": "{numberOfPricesAdded} / {totalNumberOfPrices} prices added",
+		"PriceNotAddedCount": "{count} prices could not be added | {count} price could not be added | {count} prices could not be added",
 		"PriceToValidateCount": "{count} prices to validate | {count} price to validate | {count} prices to validate",
 		"PriceCreated": "價格已建立！",
 		"PriceMissing": "缺少價格",
@@ -510,7 +511,9 @@
 		"Start": "開始",
 		"Stats": "統計數據",
 		"Status": "狀態",
-		"SuggestedBarcode": "建議條碼：",
+		"SuggestedBarcodeWithColon": "Suggested barcode:",
+		"SuggestedLocationsWithColon": "Suggested locations:",
+		"SuggestedWithColon": "Suggested:",
 		"Summary": "總覽",
 		"TaglineOriginal": "開放的群眾外包食品價格資料庫",
 		"TaglineAlt1": "開放的群眾外包價格資料庫",
@@ -617,7 +620,8 @@
 			"PriceTagOther": "價格標籤標記為其他",
 			"NewPriceTag": "New price tag"
 		},
-		"OpenWithTheAssistant": "Open with the assistant"
+		"OpenWithTheAssistant": "Open with the assistant",
+		"ProofNotPriceTag": "This proof is not a price tag."
 	},
 	"Community": {
 		"JoinUs": "Join us!",
@@ -653,6 +657,7 @@
 		"ProductLanguage": "Product language",
 		"ProofNumberOfOutProofs": "證明（{numberOfOutProofs}/{totalNumberOfProofs}）",
 		"StoresWhereSold": "銷售商店",
+		"SyncingProduct": "Syncing the product…",
 		"UseCropModeToAddImage": "若要新增產品圖片，請在校樣圖片下方啟用裁剪模式並在產品周圍繪製一個矩形。",
 		"ProductMissingPromoBanner": "實驗：使用 Open Prices 的資料建立此產品。"
 	},
@@ -784,6 +789,7 @@
 		"InvalidBarcodeLength": "Invalid barcode length",
 		"ProductBrandMissing": "缺少產品品牌",
 		"ProductCategoriesMissing": "缺少產品類別",
+		"ProductNameFromPrice": "Name taken from a contributed price: this product is not in Open Food Facts yet",
 		"ProductQuantityGram": "{0} 公克",
 		"ProductQuantityKilogram": "{0} 公斤",
 		"ProductQuantityLitre": "{0} 公升",
@@ -858,10 +864,10 @@
 		"PriceAlreadyCreated": "Price already created",
 		"PriceAlreadyCreatedForItem": "Price already created for item",
 		"PriceReadyToBeAdded": "Price ready to be added",
+		"ProofNotOwned": "This receipt belongs to another user: only its owner can add prices.",
+		"ProofNotReceipt": "This proof is not a receipt.",
 		"ReceiptItems": "收據項目",
 		"ReceiptItemsCheck": "Receipt items, check and fix",
-		"UploadOnlyNewPrices": "Upload only new prices ({nbPrices})",
-		"UploadOrUpdateAllValidPrices": "Upload or update all valid prices ({nbPrices})",
 		"WaitForExtraction": "Automatically extracting items from the receipt, please wait..."
 	},
 	"ReceiptCrop": {

@@ -67,6 +67,7 @@ import constants from "../constants.js";
 import openPricesApi, { OpenPricesApiError } from "../services/openPricesApi";
 import { useAppStore } from "../store.js";
 import date_utils from "../utils/date.js";
+import error_utils from "../utils/error.js";
 import geo_utils from "../utils/geo.js";
 import proof_utils from "../utils/proof.js";
 import utils from "../utils.js";
@@ -176,10 +177,10 @@ export default {
        * - update the price_tag (API)
        * - remove the price_tag (UI)
        */
-      this.productPriceForms[index].loading = true;
-      this.updatePriceTag(this.priceTagList[index].id, status).then(
-        // eslint-disable-next-line no-unused-vars
-        (priceTag) => {
+      const productPriceForm = this.productPriceForms[index];
+      productPriceForm.loading = true;
+      this.updatePriceTag(this.priceTagList[index].id, status)
+        .then(() => {
           this.productPriceForms.splice(index, 1);
           this.priceTagList.splice(index, 1);
           this.priceTagTotal -= 1;
@@ -187,8 +188,14 @@ export default {
           if (this.priceTagList.length === 1) {
             this.getPriceTags();
           }
-        },
-      );
+        })
+        .catch((error) => {
+          // keep the price_tag (UI)
+          error_utils.alertApiError(error);
+        })
+        .finally(() => {
+          productPriceForm.loading = false;
+        });
     },
     validatePriceTag(index) {
       /**
@@ -208,12 +215,7 @@ export default {
             this.priceTagAlreadyHandledMessage = true;
             this.removePriceTag(productPriceForm);
           } else {
-            alert(
-              error instanceof OpenPricesApiError
-                ? `Error: ${error.message}`
-                : this.$t("Common.ServerError"),
-            );
-            console.log(error);
+            error_utils.alertApiError(error);
           }
         })
         .finally(() => {
@@ -267,15 +269,10 @@ export default {
       this.productPriceForms.push(productPriceForm);
     },
     updatePriceTag(priceTagId, status, priceId) {
-      return openPricesApi
-        .updatePriceTag(priceTagId, { status: status, price_id: priceId })
-        .then((response) => {
-          // if response.status == 204
-          return response;
-        })
-        .catch((error) => {
-          console.log(error);
-        });
+      return openPricesApi.updatePriceTag(priceTagId, {
+        status: status,
+        price_id: priceId,
+      });
     },
     createPrice(productPriceData) {
       const priceData = {

@@ -17,28 +17,33 @@
     </v-col>
   </v-row>
   <v-row :dense="$vuetify.display.xs">
-    <v-col cols="6" sm="4" md="3" lg="2">
+    <v-col cols="6" sm="4" md="3">
       <StatCard
         :value="totalPriceCount"
         :subtitle="$t('Common.Prices')"
         :todayValue="todayPriceCount"
       />
     </v-col>
-    <v-col cols="6" sm="4" md="3" lg="2">
+    <v-col cols="6" sm="4" md="3">
       <StatCard
         :value="totalProofCount"
         :subtitle="$t('Common.Proofs')"
         :todayValue="todayProofCount"
       />
     </v-col>
-    <v-col cols="6" sm="4" md="3" lg="2">
+    <v-col cols="6" sm="4" md="3">
       <StatCard
         :value="totalLocationCount"
         :subtitle="$t('Common.Locations')"
+        :todayValue="todayLocationCount"
       />
     </v-col>
-    <v-col cols="6" sm="4" md="3" lg="2">
-      <StatCard :value="totalUserCount" :subtitle="$t('Common.Contributors')" />
+    <v-col cols="6" sm="4" md="3">
+      <StatCard
+        :value="totalUserCount"
+        :subtitle="$t('Common.Contributors')"
+        :todayValue="todayUserCount"
+      />
     </v-col>
   </v-row>
   <v-row>
@@ -116,7 +121,9 @@ export default {
       totalPriceCount: null,
       todayProofCount: 0,
       totalProofCount: null, // see getTotalStats
+      todayLocationCount: 0,
       totalLocationCount: null, // see getTotalStats
+      todayUserCount: 0,
       totalUserCount: null, // see getTotalStats
       loading: false,
       currentSurvey: null,
@@ -135,8 +142,7 @@ export default {
   },
   mounted() {
     this.getPrices();
-    this.getTodayPriceCount();
-    this.getTodayProofCount();
+    this.getTodayStats();
     this.getTotalStats();
     this.getCurrentSurvey();
     this.getCurrentChallenge();
@@ -169,28 +175,15 @@ export default {
           this.loading = false;
         });
     },
-    getTodayPriceCount() {
-      this.loading = true;
+    getTodayStats() {
+      // 1 call for the live counts of the day (since the user's local midnight)
       return openPricesApi
-        .getPrices({
-          created__gte: date_utils.currentLocalStartOfDay(),
-          size: 1,
-        })
+        .getTodayStats({ created__gte: date_utils.currentLocalStartOfDay() })
         .then((data) => {
-          this.todayPriceCount = data.total;
-        })
-        .finally(() => {
-          this.loading = false;
-        });
-    },
-    getTodayProofCount() {
-      return openPricesApi
-        .getProofs({
-          created__gte: date_utils.currentLocalStartOfDay(),
-          size: 1,
-        })
-        .then((data) => {
-          this.todayProofCount = data.total;
+          this.todayPriceCount = data.price_count;
+          this.todayProofCount = data.proof_count;
+          this.todayLocationCount = data.location_with_price_count;
+          this.todayUserCount = data.user_with_price_count;
         });
     },
     getTotalStats() {

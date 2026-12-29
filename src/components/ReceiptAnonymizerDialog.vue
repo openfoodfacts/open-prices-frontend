@@ -93,6 +93,7 @@
 import { defineAsyncComponent } from "vue";
 import constants from "../constants";
 import openPricesApi from "../services/openPricesApi";
+import error_utils from "../utils/error.js";
 import image_utils from "../utils/image.js";
 import proof_utils from "../utils/proof.js";
 import utils from "../utils.js";
@@ -236,6 +237,9 @@ export default {
         // eslint-disable-next-line no-unused-vars
         .then((response) => {
           this.$emit("done", this.draftProof);
+        })
+        .catch((error) => {
+          error_utils.alertApiError(error);
         })
         .finally(() => {
           this.loading = false;

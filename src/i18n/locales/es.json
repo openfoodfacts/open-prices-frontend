@@ -437,6 +437,7 @@
 		"PriceCount": "{count} precios | {count} precio | {count} precios",
 		"PriceAddedCount": "{count} precios añadidos | {count} precio añadido | {count} precios añadidos",
 		"PriceAddProgress": "{numberOfPricesAdded} / {totalNumberOfPrices} precios añadidos",
+		"PriceNotAddedCount": "{count} prices could not be added | {count} price could not be added | {count} prices could not be added",
 		"PriceToValidateCount": "{count} precios a validar | {count} precio a validar | {count} precios a validar",
 		"PriceCreated": "¡Precio creado!",
 		"PriceMissing": "Falta el precio",
@@ -510,7 +511,9 @@
 		"Start": "Empezar",
 		"Stats": "Estadísticas",
 		"Status": "Estado",
-		"SuggestedBarcode": "Código de barras sugerido:",
+		"SuggestedBarcodeWithColon": "Suggested barcode:",
+		"SuggestedLocationsWithColon": "Suggested locations:",
+		"SuggestedWithColon": "Suggested:",
 		"Summary": "Resumen",
 		"TaglineOriginal": "Una base de datos abierta y colaborativa de precios de alimentos",
 		"TaglineAlt1": "La base de datos abierta de precios de colaboración colectiva",
@@ -617,7 +620,8 @@
 			"PriceTagOther": "Etiqueta de precio marcada como otra",
 			"NewPriceTag": "Nueva etiqueta de precio"
 		},
-		"OpenWithTheAssistant": "Abrir con el asistente"
+		"OpenWithTheAssistant": "Abrir con el asistente",
+		"ProofNotPriceTag": "This proof is not a price tag."
 	},
 	"Community": {
 		"JoinUs": "¡Únete a nosotros!",
@@ -653,6 +657,7 @@
 		"ProductLanguage": "Idioma del producto",
 		"ProofNumberOfOutProofs": "Prueba ({numberOfOutProofs}/{totalNumberOfProofs})",
 		"StoresWhereSold": "Tiendas donde se vende",
+		"SyncingProduct": "Syncing the product…",
 		"UseCropModeToAddImage": "Para agregar una imagen de producto, habilite el modo de recorte debajo de la imagen de prueba y dibuje un rectángulo alrededor del producto.",
 		"ProductMissingPromoBanner": "Experimento: crea este producto utilizando datos de Open Prices"
 	},
@@ -784,6 +789,7 @@
 		"InvalidBarcodeLength": "Longitud de código de barras no válida",
 		"ProductBrandMissing": "Falta la marca del producto",
 		"ProductCategoriesMissing": "Faltan las categorías del producto",
+		"ProductNameFromPrice": "Name taken from a contributed price: this product is not in Open Food Facts yet",
 		"ProductQuantityGram": "{0} g",
 		"ProductQuantityKilogram": "{0} kilogramos",
 		"ProductQuantityLitre": "{0} L",
@@ -858,10 +864,10 @@
 		"PriceAlreadyCreated": "Precio ya creado",
 		"PriceAlreadyCreatedForItem": "Precio ya creado para el artículo",
 		"PriceReadyToBeAdded": "Precio listo para ser añadido",
+		"ProofNotOwned": "This receipt belongs to another user: only its owner can add prices.",
+		"ProofNotReceipt": "This proof is not a receipt.",
 		"ReceiptItems": "Artículos de recibo",
 		"ReceiptItemsCheck": "Artículos de recepción, verificación y corrección",
-		"UploadOnlyNewPrices": "Subir sólo precios nuevos ({nbPrices})",
-		"UploadOrUpdateAllValidPrices": "Subir o actualizar todos los precios válidos ({nbPrices})",
 		"WaitForExtraction": "Extrayendo automáticamente los artículos del recibo, por favor espere..."
 	},
 	"ReceiptCrop": {

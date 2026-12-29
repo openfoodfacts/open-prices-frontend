@@ -299,6 +299,7 @@
                   color="primary"
                   variant="flat"
                   type="submit"
+                  :loading="loading"
                   :disabled="
                     !productForm.flavor ||
                     (!productExists && !productForm.product_language)
@@ -398,12 +399,15 @@
       >
         <v-divider />
         <v-card-text>
-          <v-progress-circular
-            v-if="loading"
-            color="primary"
-            size="small"
-            indeterminate
-          />
+          <div v-if="loading">
+            <v-progress-circular
+              class="mr-2"
+              color="primary"
+              size="small"
+              indeterminate
+            />
+            <span>{{ $t("CreateOffProduct.SyncingProduct") }}</span>
+          </div>
           <v-row v-if="!loading">
             <v-col cols="12" sm="6" lg="4">
               <ProductCard :product="product" hidePriceAddLink />
@@ -434,6 +438,7 @@ import proof_utils from "../utils/proof.js";
 import price_utils from "../utils/price.js";
 import utils from "../utils";
 import data_utils from "../utils/data.js";
+import error_utils from "../utils/error.js";
 import geo_utils from "../utils/geo.js";
 import "vue-zoomable/dist/style.css";
 
@@ -652,17 +657,37 @@ export default {
         this.getProductPrices(product);
       });
     },
-    getProduct(callback) {
+    fetchProduct() {
       return openPricesApi
         .getProductByCode(this.productForm.product_code)
         .catch((error) => {
           if (error.status === 404)
             return { code: this.productForm.product_code, price_count: 0 }; // product not in Open Prices (yet)
           throw error;
+        });
+    },
+    getProduct(callback) {
+      return this.fetchProduct().then((product) => {
+        this.product = product;
+        if (callback) callback(product);
+      });
+    },
+    getCreatedProduct() {
+      // wait for the product to be synced from OFF (via Redis), to show its data & links
+      return utils
+        .pollUntil({
+          fetch: () => this.fetchProduct(),
+          isDone: (product) => !!product.source,
+          maxTries: 8,
+          interval: 2000,
         })
-        .then((product) => {
-          this.product = product;
-          if (callback) callback(product);
+        .then(({ data }) => {
+          // request failed: keep the product loaded at step 2 (same barcode)
+          const product = data || this.product;
+          // still not synced: use the selected flavor, so that the links point to the right project
+          this.product = product.source
+            ? product
+            : { ...product, source: this.productForm.flavor };
         });
     },
     getProductPrices(product) {
@@ -725,8 +750,10 @@ export default {
           if (this.productExists) {
             this.productForm.flavor = product.source;
             this.productForm.product_name = product.product_name;
-            this.productForm.quantity =
-              product.product_quantity + product.product_quantity_unit;
+            // missing quantity: "" (not sent), instead of null + null = 0
+            this.productForm.quantity = product.product_quantity
+              ? `${product.product_quantity}${product.product_quantity_unit || ""}`
+              : "";
             this.productForm.categories = product.categories_tags;
             this.productForm.brands = product.brands_tags;
             this.productForm.stores = null;
@@ -766,54 +793,67 @@ export default {
         });
     },
     createProduct() {
-      this.step = 3;
+      // stay on the form (step 2) until the product is updated
       this.loading = true;
       // create product
+      // only the product fields (the off-update endpoint refuses other keys)
+      const productFields = {
+        product_name: this.productForm.product_name,
+        brands: this.productForm.brands,
+        quantity: this.productForm.quantity,
+        categories: this.productForm.categories,
+        stores: this.productForm.stores,
+        countries: (this.productForm.countries || []).map((c) =>
+          c.toLowerCase(),
+        ),
+      };
+      // main language: for new products only
+      if (!this.productExists) {
+        productFields.lang = this.productForm.product_language;
+      }
+      // lists are joined with ","; empty fields are not sent (so not cleared in OFF)
+      const update_params = Object.fromEntries(
+        Object.entries(productFields)
+          .map(([key, value]) => [
+            key,
+            Array.isArray(value) ? value.join(",") : value,
+          ])
+          .filter(
+            ([, value]) =>
+              value !== null && value !== undefined && value !== "",
+          ),
+      );
       let inputData = {
         flavor: this.productForm.flavor,
         product_language_code: this.productForm.product_language,
-        update_params: {
-          ...this.productForm,
-          categories: this.productForm.categories.join(","),
-          stores: this.productForm.stores.join(","),
-          countries: this.productForm.countries
-            .map((c) => c.toLowerCase())
-            .join(","),
-        },
+        update_params,
       };
-      // not an OFF field: sent as "lang" (main language), for new products only
-      delete inputData.update_params.product_language;
-      if (!this.productExists) {
-        inputData.update_params.lang = this.productForm.product_language;
-      }
       openPricesApi
         .updateOffProduct(this.productForm.product_code, inputData)
-        .then(() => {
-          if (this.drawnImageSrc) {
-            const drawnImageBase64 = this.drawnImageSrc.split(";base64,")[1];
-            inputData = {
-              image_data_base64: drawnImageBase64,
-              flavor: this.productForm.flavor,
-              product_language_code: this.productForm.product_language,
-            };
-            openPricesApi
-              .updateOffProductImage(this.productForm.product_code, inputData)
-              .then(() => {
-                this.loading = false;
-                this.getProduct();
-              })
-              .catch((error) => {
-                console.log(error);
-                this.loading = false;
-              });
-          } else {
-            this.loading = false;
-            this.getProduct();
-          }
-        })
-        .catch((error) => {
-          console.log(error);
+        .then(
+          () =>
+            this.uploadProductImage().then(() => {
+              this.step = 3;
+              return this.getCreatedProduct();
+            }),
+          (error) => error_utils.alertApiError(error),
+        )
+        .finally(() => {
           this.loading = false;
+        });
+    },
+    uploadProductImage() {
+      if (!this.drawnImageSrc) return Promise.resolve();
+      const inputData = {
+        image_data_base64: this.drawnImageSrc.split(";base64,")[1],
+        flavor: this.productForm.flavor,
+        product_language_code: this.productForm.product_language,
+      };
+      return openPricesApi
+        .updateOffProductImage(this.productForm.product_code, inputData)
+        .catch((error) => {
+          // the product is already updated: still go to the last step
+          error_utils.alertApiError(error);
         });
     },
     loadPriceTags(priceId) {

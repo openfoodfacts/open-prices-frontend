@@ -41,6 +41,12 @@ jobs:
           yarn build-staging
         if: matrix.env == 'open-prices-net'
 
+      # public/robots.txt is for prod: staging should not be crawled at all
+      - name: Disallow all crawling (staging)
+        run: |
+          printf 'User-agent: *\nDisallow: /\n' > dist/robots.txt
+        if: matrix.env == 'open-prices-net'
+
       - name: Build (prod)
         run: |
           yarn build-prod

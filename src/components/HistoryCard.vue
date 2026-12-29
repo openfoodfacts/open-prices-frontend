@@ -9,17 +9,16 @@
               getRelativeDateTimeFormatted(history.history_date)
             }})</span
           >
-          <span> - </span>
-          <router-link :to="getUserDetailUrl">{{
-            history.history_user_id
-          }}</router-link>
+          <span v-if="history.history_user_id">
+            <span> - </span>
+            <router-link :to="getUserDetailUrl(history.history_user_id)">{{
+              history.history_user_id
+            }}</router-link>
+          </span>
           <span v-if="history.history_change_reason">
             <span> - </span>
             <span>{{ history.history_change_reason }}</span>
           </span>
-          <router-link :to="getUserDetailUrl">{{
-            history.history_user_id
-          }}</router-link>
           <ul v-if="history.changes" class="ml-4">
             <li v-for="change in history.changes" :key="change.field">
               <span>{{ change.field }}: </span>
@@ -37,8 +36,10 @@
             }})</span
           >
           <span> - </span>
-          <router-link :to="getUserDetailUrl">{{ object.owner }}</router-link>
-          <span> ({{ object.source }})</span>
+          <router-link :to="getUserDetailUrl(object.owner)">{{
+            object.owner
+          }}</router-link>
+          <span v-if="object.source"> ({{ object.source }})</span>
           <span v-if="object.owner_comment">
             <span> - </span>
             <span>{{ object.owner_comment }}</span>
@@ -80,9 +81,6 @@ export default {
         return this.$t("Common.History");
       }
     },
-    getUserDetailUrl() {
-      return `/users/${this.object.owner}`;
-    },
   },
   mounted() {
     this.getObjectHistory();
@@ -100,6 +98,9 @@ export default {
         .catch((error) => {
           console.error("Error fetching full history:", error);
         });
+    },
+    getUserDetailUrl(username) {
+      return `/users/${username}`;
     },
     getDateTimeFormatted(dateTimeString) {
       return date_utils.offDateTime(dateTimeString);

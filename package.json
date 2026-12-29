@@ -1,6 +1,6 @@
 {
   "name": "open-prices",
-  "version": "1.184.0",
+  "version": "1.185.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -40,6 +40,7 @@
     "leaflet": "^1.9.4",
     "pinia": "^2.3.1",
     "pinia-plugin-persistedstate": "^4.7.1",
+    "tapirscan": "2.0.1",
     "universal-cookie": "^7.2.2",
     "vega": "^6.4.0",
     "vega-embed": "^7.1.0",

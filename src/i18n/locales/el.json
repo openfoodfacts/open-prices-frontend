@@ -437,6 +437,7 @@
 		"PriceCount": "{count} τιμές | {count} τιμή | {count} τιμές",
 		"PriceAddedCount": "{count} προστέθηκαν τιμές | {count} προστέθηκε τιμή | {count} προστέθηκαν τιμές",
 		"PriceAddProgress": "{numberOfPricesAdded} / {totalNumberOfPrices} τιμές που προστέθηκαν",
+		"PriceNotAddedCount": "{count} prices could not be added | {count} price could not be added | {count} prices could not be added",
 		"PriceToValidateCount": "{count} τιμές προς επικύρωση | {count} τιμή προς επικύρωση | {count} τιμές προς επικύρωση",
 		"PriceCreated": "Η τιμή δημιουργήθηκε!",
 		"PriceMissing": "Λείπει η τιμή",
@@ -510,7 +511,9 @@
 		"Start": "Έναρξη",
 		"Stats": "Στατιστικά",
 		"Status": "Κατάσταση",
-		"SuggestedBarcode": "Προτεινόμενος γραμμωτός κώδικας:",
+		"SuggestedBarcodeWithColon": "Suggested barcode:",
+		"SuggestedLocationsWithColon": "Suggested locations:",
+		"SuggestedWithColon": "Suggested:",
 		"Summary": "Σύνοψη",
 		"TaglineOriginal": "Μια ανοιχτή βάση δεδομένων με πληροφορίες για τις τιμές των τροφίμων, μέσω crowdsourcing",
 		"TaglineAlt1": "Η ανοιχτή βάση δεδομένων τιμών μέσω crowdsourcing",
@@ -617,7 +620,8 @@
 			"PriceTagOther": "Η ετικέτα τιμής έχει επισημανθεί ως άλλη",
 			"NewPriceTag": "Νέα τιμή"
 		},
-		"OpenWithTheAssistant": "Άνοιγμα με τον βοηθό"
+		"OpenWithTheAssistant": "Άνοιγμα με τον βοηθό",
+		"ProofNotPriceTag": "This proof is not a price tag."
 	},
 	"Community": {
 		"JoinUs": "Ελάτε μαζί μας!",
@@ -653,6 +657,7 @@
 		"ProductLanguage": "Γλώσσα προϊόντος",
 		"ProofNumberOfOutProofs": "Απόδειξη ({numberOfOutProofs}/{totalNumberOfProofs})",
 		"StoresWhereSold": "Καταστήματα όπου πωλούνται",
+		"SyncingProduct": "Syncing the product…",
 		"UseCropModeToAddImage": "Για να προσθέσετε μια εικόνα προϊόντος, ενεργοποιήστε τη λειτουργία περικοπής κάτω από την εικόνα δοκιμίου και σχεδιάστε ένα ορθογώνιο γύρω από το προϊόν.",
 		"ProductMissingPromoBanner": "Πείραμα: δημιουργήστε αυτό το προϊόν χρησιμοποιώντας δεδομένα από τις τιμές ανοίγματος"
 	},
@@ -784,6 +789,7 @@
 		"InvalidBarcodeLength": "Μη έγκυρο μήκος γραμμωτού κώδικα (barcode)",
 		"ProductBrandMissing": "Λείπει η επωνυμία προϊόντος",
 		"ProductCategoriesMissing": "Λείπουν κατηγορίες προϊόντων",
+		"ProductNameFromPrice": "Name taken from a contributed price: this product is not in Open Food Facts yet",
 		"ProductQuantityGram": "{0} γρ.",
 		"ProductQuantityKilogram": "{0} κιλά",
 		"ProductQuantityLitre": "{0} Λ",
@@ -858,10 +864,10 @@
 		"PriceAlreadyCreated": "Η τιμή έχει ήδη δημιουργηθεί",
 		"PriceAlreadyCreatedForItem": "Η τιμή έχει ήδη δημιουργηθεί για το στοιχείο",
 		"PriceReadyToBeAdded": "Τιμή έτοιμη για προσθήκη",
+		"ProofNotOwned": "This receipt belongs to another user: only its owner can add prices.",
+		"ProofNotReceipt": "This proof is not a receipt.",
 		"ReceiptItems": "Στοιχεία απόδειξης",
 		"ReceiptItemsCheck": "Στοιχεία παραλαβής, έλεγχος και διόρθωση",
-		"UploadOnlyNewPrices": "Μεταφόρτωση μόνο νέων τιμών ({nbPrices})",
-		"UploadOrUpdateAllValidPrices": "Μεταφόρτωση ή ενημέρωση όλων των έγκυρων τιμών ({nbPrices})",
 		"WaitForExtraction": "Αυτόματη εξαγωγή στοιχείων από την απόδειξη, παρακαλώ περιμένετε..."
 	},
 	"ReceiptCrop": {

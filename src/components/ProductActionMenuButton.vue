@@ -11,11 +11,6 @@
           {{ $t("Common.Product") }}
         </v-list-subheader>
         <v-divider />
-        <PriceAddLink
-          v-if="!hidePriceAddLink"
-          :productCode="product.code"
-          display="list-item"
-        />
         <ShareLink :overrideUrl="getShareLinkUrl" display="list-item" />
         <v-list-item
           :slim="true"
@@ -41,9 +36,6 @@ import constants from "../constants";
 
 export default {
   components: {
-    PriceAddLink: defineAsyncComponent(
-      () => import("../components/PriceAddLink.vue"),
-    ),
     ShareLink: defineAsyncComponent(
       () => import("../components/ShareLink.vue"),
     ),
@@ -55,10 +47,6 @@ export default {
     product: {
       type: Object,
       default: null,
-    },
-    hidePriceAddLink: {
-      type: Boolean,
-      default: false,
     },
     style: {
       type: String,

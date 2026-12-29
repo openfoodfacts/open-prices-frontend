@@ -559,24 +559,6 @@ export default {
     // .then((response) => response.json())
   },
 
-  processWithGemini(labels) {
-    const endpointWithParams = `/proofs/process-with-gemini`;
-    const formData = new FormData();
-
-    labels.forEach((label) => {
-      formData.append("files", label.blob);
-    });
-
-    return fetchOpenPrices(
-      endpointWithParams,
-      {
-        method: "POST",
-        body: formData,
-      },
-      true,
-    ).then((response) => response.json());
-  },
-
   getPriceTags(params = {}) {
     const defaultParams = { page: 1, size: 10 }; // order_by default ?
     const endpointWithParams = `/price-tags?${buildURLParams({ ...defaultParams, ...params })}`;
@@ -834,6 +816,27 @@ export default {
       .then((data) => {
         if (data && data.updated) {
           store.setTotalStats(data);
+        }
+        return data;
+      });
+  },
+
+  getTodayStats(params = {}) {
+    // live counts since params.created__gte (default: the start of the UTC day)
+    // kept in the store for a few minutes (see TODAY_STATS_CACHE_MINUTES)
+    const store = useAppStore();
+    const todayStats = store.getValidTodayStats(params.created__gte);
+    if (todayStats) {
+      return Promise.resolve(todayStats);
+    }
+    const endpointWithParams = `/stats/today?${buildURLParams(params)}`;
+    return fetchOpenPrices(endpointWithParams, {
+      method: "GET",
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        if (data && data.created__gte) {
+          store.setTodayStats(data);
         }
         return data;
       });
