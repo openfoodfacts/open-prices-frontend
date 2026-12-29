@@ -1,5 +1,33 @@
 # Changelog
 
+## [1.186.0](https://github.com/openfoodfacts/open-prices-frontend/compare/v1.185.0...v1.186.0) (2026-12-29)
+
+
+### Features
+
+* **Barcode Scanner:** add Tapirscan barcode scanner (better alternative to html5-scanner) ([#2495](https://github.com/openfoodfacts/open-prices-frontend/issues/2495)) ([5184306](https://github.com/openfoodfacts/open-prices-frontend/commit/51843067915ce0c993d48ac2d2f201eb2f80036b))
+* **Proofs:** upload: allow selecting a PDF ([#2712](https://github.com/openfoodfacts/open-prices-frontend/issues/2712)) ([c9de477](https://github.com/openfoodfacts/open-prices-frontend/commit/c9de477020c9ab1f97589909d7be818106c0700f))
+
+
+### Bug Fixes
+
+* **Contribution assistant:** "Not an error" resets the price tag status instead of deleting it ([#2720](https://github.com/openfoodfacts/open-prices-frontend/issues/2720)) ([643e2b2](https://github.com/openfoodfacts/open-prices-frontend/commit/643e2b2c15efeb16fabb0a93b458242f0cbb6aa0))
+* **Menus:** harmonize the action menu icons (Open Food Facts icon, Share color) ([#2654](https://github.com/openfoodfacts/open-prices-frontend/issues/2654)) ([0c5fa6c](https://github.com/openfoodfacts/open-prices-frontend/commit/0c5fa6c8f7fc34b434200ad308d3e5c04af91656))
+* **Menus:** remove "Add prices" from the product & category menus (it led to the deprecated single price page) ([#2710](https://github.com/openfoodfacts/open-prices-frontend/issues/2710)) ([c46bbbb](https://github.com/openfoodfacts/open-prices-frontend/commit/c46bbbbe47efec4ea562d7f8918c71a6669f9b57))
+* **Products:** add/edit OFF product: only send the filled product fields ([#2707](https://github.com/openfoodfacts/open-prices-frontend/issues/2707)) ([2a8bf04](https://github.com/openfoodfacts/open-prices-frontend/commit/2a8bf040e02bf95aa6fd881d3e218d4dcaabe07a))
+* **Proof Upload:** don't stay stuck when an upload is refused ([#2719](https://github.com/openfoodfacts/open-prices-frontend/issues/2719)) ([9c0f9b3](https://github.com/openfoodfacts/open-prices-frontend/commit/9c0f9b33982e8204954f81cf1f238ee01ab7d72d))
+* **Proofs:** upload: send the original picture if the browser can't compress it (ex: HEIC) ([#2711](https://github.com/openfoodfacts/open-prices-frontend/issues/2711)) ([d124a22](https://github.com/openfoodfacts/open-prices-frontend/commit/d124a2275a905473e9348c5657877c08c6849a37))
+
+
+### Technical
+
+* **AGENTS:** revert the AI disclosure guidelines ([#2615](https://github.com/openfoodfacts/open-prices-frontend/issues/2615)) (needs discussion) ([#2709](https://github.com/openfoodfacts/open-prices-frontend/issues/2709)) ([f654562](https://github.com/openfoodfacts/open-prices-frontend/commit/f654562bac9fb885964a306ca79350fb2b48fa00))
+* **Barcode Scanner:** only scan inside a centred box with Tapirscan ([#2717](https://github.com/openfoodfacts/open-prices-frontend/issues/2717)) ([16397be](https://github.com/openfoodfacts/open-prices-frontend/commit/16397beccdcbadc5638468d94c914f9e6583bc0e))
+* **Barcode scanner:** split the scanner utils into one file per library ([#2716](https://github.com/openfoodfacts/open-prices-frontend/issues/2716)) ([d9d1b51](https://github.com/openfoodfacts/open-prices-frontend/commit/d9d1b517343174b8778a06f5710ac3a8052bd0ee))
+* **Data:** update generated data from taxonomies ([#2708](https://github.com/openfoodfacts/open-prices-frontend/issues/2708)) ([4453553](https://github.com/openfoodfacts/open-prices-frontend/commit/445355372debdb1b5d922c1aa99ffb7ca05b4c7e))
+* **l10n:** New Crowdin translations to review and merge ([#2706](https://github.com/openfoodfacts/open-prices-frontend/issues/2706)) ([69d3202](https://github.com/openfoodfacts/open-prices-frontend/commit/69d32021f0bdf634b8bf403264ebc1af0bff04e8))
+* Update AGENTS.md with AI disclosure guidelines ([#2615](https://github.com/openfoodfacts/open-prices-frontend/issues/2615)) ([baa2ce5](https://github.com/openfoodfacts/open-prices-frontend/commit/baa2ce55af18e2c49aa52beaf8d238ade3cf9984))
+
 ## [1.185.0](https://github.com/openfoodfacts/open-prices-frontend/compare/v1.184.1...v1.185.0) (2026-12-22)
 
 
