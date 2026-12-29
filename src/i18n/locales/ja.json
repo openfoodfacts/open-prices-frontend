@@ -125,6 +125,7 @@
 		"Htlm5-qrcode": {
 			"Text": "{url}によって提供"
 		},
+		"NotSupported": "This barcode scanner is not supported by your browser. You can choose another one in the settings.",
 		"SimilarBarcodes": "類似のバーコード",
 		"SimilarBarcodesExplanation": "これらの製品は、検出されたバーコードに近いバーコードを持っています。 もしかすると、そのうちの一つがお探しの製品かもしれません"
 	},
