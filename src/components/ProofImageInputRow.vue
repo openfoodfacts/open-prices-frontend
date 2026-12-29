@@ -91,7 +91,7 @@
             ref="proofGallery"
             v-model="proofImageList"
             class="d-none overflow-hidden"
-            accept="image/*, .heic"
+            accept="image/*, .heic, .heif"
             :multiple="multiple"
             :loading="loading"
             @click:clear="clearProof"
@@ -111,13 +111,32 @@
         >
           <v-card class="d-flex flex-column" height="100%">
             <v-card-text class="flex-grow-1 pa-2">
-              <v-img :src="proofImagePreview" max-height="200px" />
+              <!-- the browser can't display this file (ex: HEIC) -->
+              <div
+                v-if="proofImagePreviewErrorList.includes(proofImagePreview)"
+                class="text-center text-medium-emphasis py-4"
+                data-name="proof-image-preview-fallback"
+              >
+                <v-icon size="64" :icon="PROOF_ICON" />
+                <div class="text-body-2 text-break">
+                  {{ getProofImage(index)?.name }}
+                </div>
+              </div>
+              <v-img
+                v-else
+                :src="proofImagePreview"
+                max-height="200px"
+                @error="proofImagePreviewErrorList.push(proofImagePreview)"
+              />
             </v-card-text>
             <v-divider />
             <v-card-actions>
               <v-spacer />
               <v-btn
-                v-if="typeReceiptOnly"
+                v-if="
+                  typeReceiptOnly &&
+                  !proofImagePreviewErrorList.includes(proofImagePreview)
+                "
                 color="info"
                 variant="outlined"
                 prepend-icon="mdi-crop"
@@ -220,6 +239,7 @@ export default {
       // data
       proofImageList: [],
       proofImagePreviewList: [],
+      proofImagePreviewErrorList: [], // previews that the browser can't display
       userRecentProofsDialog: false,
       showReceiptCropDialog: false,
       loading: false,
@@ -263,6 +283,7 @@ export default {
         if (!Array.isArray(newProofImageList)) {
           newProofImageList = [newProofImageList];
         }
+        this.proofImagePreviewErrorList = [];
         this.proofImagePreviewList = newProofImageList.map((proofImage) =>
           this.getLocalProofUrl(proofImage),
         );
@@ -299,6 +320,11 @@ export default {
       this.proofImageList = [];
       this.proofImagePreviewList = [];
       this.proofImageForm.proof_id = null;
+    },
+    getProofImage(index) {
+      return Array.isArray(this.proofImageList)
+        ? this.proofImageList[index]
+        : this.proofImageList;
     },
     getLocalProofUrl(blob) {
       if (blob.image_thumb_path) {
