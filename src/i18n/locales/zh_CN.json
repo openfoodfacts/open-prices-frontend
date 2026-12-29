@@ -82,6 +82,7 @@
 			"TakePicture": "请拍照",
 			"Gallery": "设备图库",
 			"SelectFromGallery": "从设备库中选择",
+			"SelectPdf": "Select a PDF (max 10 pages)",
 			"RecentProof": "最近的证明",
 			"SelectRecentProof": "选择最近的证明"
 		},
