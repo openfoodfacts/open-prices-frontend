@@ -33,10 +33,7 @@
       </span>
     </v-col>
     <v-col v-if="!hideActionMenuButton" cols="1">
-      <ProductActionMenuButton
-        :product="product"
-        :hidePriceAddLink="hidePriceAddLink"
-      />
+      <ProductActionMenuButton :product="product" />
     </v-col>
   </v-row>
 </template>
@@ -105,10 +102,6 @@ export default {
       default: true,
     },
     hideActionMenuButton: {
-      type: Boolean,
-      default: false,
-    },
-    hidePriceAddLink: {
       type: Boolean,
       default: false,
     },
