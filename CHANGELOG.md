@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.186.1](https://github.com/openfoodfacts/open-prices-frontend/compare/v1.186.0...v1.186.1) (2026-12-29)
+
+
+### Bug Fixes
+
+* **Barcode Scanner:** show an error when the chosen Off Barcode Scanner is not supported ([#2721](https://github.com/openfoodfacts/open-prices-frontend/issues/2721)) ([23bddf2](https://github.com/openfoodfacts/open-prices-frontend/commit/23bddf2e2fac67955a1bbd447471eb30ac35e7ae))
+
 ## [1.186.0](https://github.com/openfoodfacts/open-prices-frontend/compare/v1.185.0...v1.186.0) (2026-12-29)
 
 
