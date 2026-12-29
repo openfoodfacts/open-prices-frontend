@@ -125,6 +125,7 @@
 		"Htlm5-qrcode": {
 			"Text": "drevet af {url}"
 		},
+		"NotSupported": "This barcode scanner is not supported by your browser. You can choose another one in the settings.",
 		"SimilarBarcodes": "Lignende stregkoder",
 		"SimilarBarcodesExplanation": "Disse produkter har stregkoder, der minder om den registrerede stregkode. Måske er en af dem det produkt, du leder efter?"
 	},
