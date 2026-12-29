@@ -82,6 +82,7 @@
 			"TakePicture": "Uslikaj",
 			"Gallery": "Galerija uređaja",
 			"SelectFromGallery": "Odaberite iz galerije uređaja",
+			"SelectPdf": "Select a PDF (max 10 pages)",
 			"RecentProof": "Nedavni dokaz",
 			"SelectRecentProof": "Odaberite nedavni dokaz"
 		},
