@@ -125,6 +125,7 @@
 		"Htlm5-qrcode": {
 			"Text": "poháněno {url}"
 		},
+		"NotSupported": "This barcode scanner is not supported by your browser. You can choose another one in the settings.",
 		"SimilarBarcodes": "Podobné čárové kódy",
 		"SimilarBarcodesExplanation": "Tyto produkty mají čárové kódy, které jsou blízko zjištěného čárového kódu. Možná je jeden z nich produkt, který hledáte?"
 	},
