@@ -80,4 +80,17 @@ describe("Proof upload", () => {
     cy.contains("button", "Crop").should("not.exist");
     uploadAndCheckOriginalFileSent("receipt.heic");
   });
+
+  it("sends PDFs as is", () => {
+    cy.contains("button", "Select a picture").click();
+    cy.contains("Select a PDF (max 10 pages)").should("be.visible");
+    cy.get("body").type("{esc}");
+    selectFile(2, "receipt.pdf", "application/pdf");
+    cy.get('[data-name="proof-image-preview-fallback"]').contains(
+      "receipt.pdf",
+    );
+    cy.contains("button", "Anonymize").should("be.visible");
+    cy.contains("button", "Crop").should("not.exist");
+    uploadAndCheckOriginalFileSent("receipt.pdf");
+  });
 });
