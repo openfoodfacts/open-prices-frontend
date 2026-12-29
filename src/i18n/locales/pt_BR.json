@@ -125,6 +125,7 @@
 		"Htlm5-qrcode": {
 			"Text": "distribuído por {url}"
 		},
+		"NotSupported": "This barcode scanner is not supported by your browser. You can choose another one in the settings.",
 		"SimilarBarcodes": "Códigos de barras semelhantes",
 		"SimilarBarcodesExplanation": "Esses produtos têm códigos de barras semelhantes ao código de barras detectado. Talvez um deles seja o produto que você está procurando?"
 	},
