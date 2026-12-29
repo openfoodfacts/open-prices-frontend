@@ -34,7 +34,15 @@
 
         <v-tabs-window v-model="currentDisplay" disabled>
           <v-tabs-window-item value="scan">
-            <template v-if="usesCameraScanner">
+            <v-alert
+              v-if="barcodeScannerNotSupported"
+              type="error"
+              variant="outlined"
+              density="compact"
+              class="mb-2"
+              :text="$t('BarcodeScanner.NotSupported')"
+            />
+            <template v-else-if="usesCameraScanner">
               <v-alert
                 v-if="scannerError"
                 type="error"
@@ -236,6 +244,7 @@ export default {
         "https://github.com/openfoodfacts/openfoodfacts-webcomponents",
       BARCODE_SCANNER_NAME: "openfoodfacts-webcomponents",
       barcodeScannerLibrary: null, // see mounted
+      barcodeScannerNotSupported: false, // see mounted
     };
   },
   computed: {
@@ -318,10 +327,15 @@ export default {
     // init library (the qrcodeScannerActive watcher starts the scanner)
     barcode_scanner_utils
       .getBarcodeScannerLibrary(this.appStore.user.barcode_scanner_library)
-      .then((barcodeScannerLibrary) => {
-        if (this.isUnmounted) return;
-        this.barcodeScannerLibrary = barcodeScannerLibrary;
-      });
+      .then((barcodeScannerLibrary) =>
+        barcode_scanner_utils
+          .isBarcodeScannerLibrarySupported(barcodeScannerLibrary)
+          .then((supported) => {
+            if (this.isUnmounted) return;
+            this.barcodeScannerNotSupported = !supported;
+            this.barcodeScannerLibrary = barcodeScannerLibrary;
+          }),
+      );
   },
   beforeUnmount() {
     this.isUnmounted = true;
