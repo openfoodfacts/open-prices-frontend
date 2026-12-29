@@ -82,6 +82,7 @@
 			"TakePicture": "Fotografuoti",
 			"Gallery": "Device gallery",
 			"SelectFromGallery": "Pasirinkti iš prietaisų galerijos",
+			"SelectPdf": "Select a PDF (max 10 pages)",
 			"RecentProof": "Recent proof",
 			"SelectRecentProof": "Select a recent proof"
 		},
