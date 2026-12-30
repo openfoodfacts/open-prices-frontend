@@ -504,7 +504,7 @@
 		"SHOP_IMPORT": "Shop import",
 		"SignInOFFAccount": "Sign in with your {url} credentials",
 		"SignedIn": "Signed in!",
-		"SignIn": "가입하기",
+		"SignIn": "로그인",
 		"SignOut": "로그아웃",
 		"SideMenu": "Side menu",
 		"Share": "공유하기",
@@ -523,9 +523,9 @@
 		"TaglineAlt3": "Prices should be free",
 		"Text": "텍스트",
 		"Thanks": "Thanks",
-		"Theme": "주제",
-		"ThemeLight": "밝게",
-		"ThemeDark": "어둡게",
+		"Theme": "테마",
+		"ThemeLight": "라이트 테마",
+		"ThemeDark": "다크 테마",
 		"TopContributors": "Top contributors",
 		"TopLocations": "Top locations",
 		"TopProducts": "Top products",
@@ -674,7 +674,7 @@
 	"Header": {
 		"Dashboard": "Dashboard",
 		"Settings": "설정",
-		"SignIn": "가입하기",
+		"SignIn": "로그인",
 		"SignOut": "로그아웃"
 	},
 	"Theme": {
@@ -884,7 +884,7 @@
 			"Title": "정보"
 		},
 		"Add": {
-			"Title": "추가하기"
+			"Title": "추가"
 		},
 		"AddPrice": {
 			"Title": "가격 추가"
@@ -1005,7 +1005,7 @@
 			"Title": "설정"
 		},
 		"SignIn": {
-			"Title": "가입하기"
+			"Title": "로그인"
 		},
 		"Stats": {
 			"Title": "Stats"
@@ -1058,9 +1058,9 @@
 		"Title": "공유하기"
 	},
 	"SignIn": {
-		"Button": "가입하기",
-		"Password": "암호",
-		"Title": "가입하기",
+		"Button": "로그인",
+		"Password": "비밀번호",
+		"Title": "로그인",
 		"SignInOFFAccount": "Sign in with your {url} account",
 		"SignInWithOpenFoodFactsAuth": "Sign in with {off_name} auth",
 		"UsernameLabel": "Username",
