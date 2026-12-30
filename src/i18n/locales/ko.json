@@ -214,8 +214,8 @@
 		"BrandTotal": "{count} brands | {count} brand | {count} brands",
 		"Price": "가격",
 		"Prices": "물가",
-		"PRODUCT": "생성물",
-		"Product": "생성물",
+		"PRODUCT": "제품",
+		"Product": "제품",
 		"ProductName": "제품 이름",
 		"Products": "제품",
 		"Proof": "증거",
@@ -647,7 +647,7 @@
 	"CreateOffProduct": {
 		"SelectUnknownProduct": "Select unknown product",
 		"SelectUnknownProductGuide": "Or select an unknown product to add",
-		"CountriesWhereSold": "판매의 나라",
+		"CountriesWhereSold": "판매 국가",
 		"CreateNewProduct": "새로운 제품을 만드세요",
 		"CreateProduct": "제품 만들기",
 		"EnableCropMode": "자르기 모드 활성화",
@@ -971,7 +971,7 @@
 			"Title": "Experiments"
 		},
 		"Home": {
-			"Title": "홈",
+			"Title": "메인 화면",
 			"Help": "{op_name} is a project to collect and share prices of products around the world. It's a publicly available dataset that can be used for research, analysis, and more!"
 		},
 		"Dashboard": {
