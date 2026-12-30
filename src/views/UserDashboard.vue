@@ -338,8 +338,35 @@ export default {
       this.getUserPrices();
       this.getUserProofCount();
     },
+    normalizePriceTab(tab) {
+      return Object.prototype.hasOwnProperty.call(
+        this.priceCountRequestIds,
+        tab,
+      )
+        ? tab
+        : "all";
+    },
+    setUserPriceCount(tab, value, today = false) {
+      if (today) {
+        if (tab === "consumption") {
+          this.userTodayConsumptionPriceCount = value;
+        } else if (tab === "community") {
+          this.userTodayCommunityPriceCount = value;
+        } else {
+          this.userTodayPriceCount = value;
+        }
+      } else {
+        if (tab === "consumption") {
+          this.userConsumptionPriceCount = value;
+        } else if (tab === "community") {
+          this.userCommunityPriceCount = value;
+        } else {
+          this.userPriceCount = value;
+        }
+      }
+    },
     getUserPrices() {
-      const tab = this.currentTab || "all";
+      const tab = this.normalizePriceTab(this.currentTab);
       const totalRequestId = ++this.priceCountRequestIds[tab].total;
       this.loading = true;
       const params = { ...this.getPriceParams, size: 25 };
@@ -348,19 +375,13 @@ export default {
         .then((data) => {
           if (tab === "consumption") {
             this.userConsumptionPriceList = data.items;
-            if (totalRequestId === this.priceCountRequestIds[tab].total) {
-              this.userConsumptionPriceCount = data.total;
-            }
           } else if (tab === "community") {
             this.userCommunityPriceList = data.items;
-            if (totalRequestId === this.priceCountRequestIds[tab].total) {
-              this.userCommunityPriceCount = data.total;
-            }
           } else {
             this.userPriceList = data.items;
-            if (totalRequestId === this.priceCountRequestIds[tab].total) {
-              this.userPriceCount = data.total;
-            }
+          }
+          if (totalRequestId === this.priceCountRequestIds[tab].total) {
+            this.setUserPriceCount(tab, data.total, false);
           }
           // check if the user added a price today
           if (
@@ -379,7 +400,7 @@ export default {
       tab = this.currentTab,
       showLoading = true,
     ) {
-      const targetTab = tab || "all";
+      const targetTab = this.normalizePriceTab(tab);
       const countType = today ? "today" : "total";
       const requestId = ++this.priceCountRequestIds[targetTab][countType];
       if (showLoading) {
@@ -401,23 +422,17 @@ export default {
           ) {
             return;
           }
-          if (today) {
-            if (targetTab === "consumption") {
-              this.userTodayConsumptionPriceCount = data.total;
-            } else if (targetTab === "community") {
-              this.userTodayCommunityPriceCount = data.total;
-            } else {
-              this.userTodayPriceCount = data.total;
-            }
-          } else {
-            if (targetTab === "consumption") {
-              this.userConsumptionPriceCount = data.total;
-            } else if (targetTab === "community") {
-              this.userCommunityPriceCount = data.total;
-            } else {
-              this.userPriceCount = data.total;
-            }
+          this.setUserPriceCount(targetTab, data.total, today);
+        })
+        .catch((error) => {
+          if (
+            !showLoading &&
+            requestId === this.priceCountRequestIds[targetTab][countType]
+          ) {
+            this.setUserPriceCount(targetTab, today ? 0 : null, today);
+            return;
           }
+          throw error;
         })
         .finally(() => {
           if (showLoading) {

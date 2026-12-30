@@ -196,7 +196,11 @@ export default {
             this.totalPriceCount = data.total;
           }
         })
-        .catch(() => {});
+        .catch(() => {
+          if (requestId === this.priceTotalRequestId) {
+            this.totalPriceCount = null;
+          }
+        });
     },
     removePrice(priceId) {
       const index = this.latestPriceList.findIndex(

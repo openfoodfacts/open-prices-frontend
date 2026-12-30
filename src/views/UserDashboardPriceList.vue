@@ -121,6 +121,8 @@ export default {
       priceTotal: null,
       pricePage: 0,
       priceTotalRequestId: 0,
+      priceListVersion: 0,
+      priceListExhausted: false,
       priceLocationList: [],
       loading: false,
       // display
@@ -203,26 +205,31 @@ export default {
   },
   methods: {
     initPriceList() {
+      this.priceListVersion += 1;
       this.priceTotalRequestId += 1;
       this.priceList = [];
       this.priceTotal = null;
       this.pricePage = 0;
+      this.priceListExhausted = false;
       this.priceLocationList = [];
       this.getPrices();
     },
     getPrices() {
-      if (this.priceTotal != null && this.priceList.length >= this.priceTotal)
+      if (
+        this.priceListExhausted ||
+        (this.priceTotal != null && this.priceList.length >= this.priceTotal)
+      )
         return;
+      const listVersion = this.priceListVersion;
       const requestId = ++this.priceTotalRequestId;
       this.loading = true;
       this.pricePage += 1;
       return openPricesApi
         .getPrices(this.getPricesParams)
         .then((data) => {
+          if (listVersion !== this.priceListVersion) return;
           if (!data.items?.length) {
-            if (requestId === this.priceTotalRequestId) {
-              this.priceTotal = this.priceList.length;
-            }
+            this.priceListExhausted = true;
             return;
           }
           this.priceList.push(...data.items);
@@ -236,7 +243,9 @@ export default {
           });
         })
         .finally(() => {
-          this.loading = false;
+          if (listVersion === this.priceListVersion) {
+            this.loading = false;
+          }
         });
     },
     refreshPriceTotal() {
@@ -248,7 +257,11 @@ export default {
             this.priceTotal = data.total;
           }
         })
-        .catch(() => {});
+        .catch(() => {
+          if (requestId === this.priceTotalRequestId) {
+            this.priceTotal = null;
+          }
+        });
     },
     updateFilterList(newFilterList) {
       this.$router.push({
@@ -311,6 +324,12 @@ export default {
       const index = this.priceList.findIndex((price) => price.id === priceId);
       if (index !== -1) {
         this.priceList.splice(index, 1);
+        this.priceLocationList = [];
+        this.priceList.forEach((price) => {
+          if (price.location) {
+            utils.addObjectToArray(this.priceLocationList, price.location);
+          }
+        });
         this.refreshPriceTotal();
       }
     },

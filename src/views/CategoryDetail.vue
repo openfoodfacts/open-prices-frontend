@@ -173,6 +173,8 @@ export default {
       categoryPriceTotal: null,
       categoryPricePage: 0,
       categoryPriceTotalRequestId: 0,
+      categoryPriceListVersion: 0,
+      categoryPriceListExhausted: false,
       priceLoading: false,
     };
   },
@@ -304,10 +306,12 @@ export default {
       this.getCategoryProducts();
     },
     initPrices() {
+      this.categoryPriceListVersion += 1;
       this.categoryPriceTotalRequestId += 1;
       this.categoryPriceList = [];
       this.categoryPriceTotal = null;
       this.categoryPricePage = 0;
+      this.categoryPriceListExhausted = false;
       this.getCategoryPrices();
     },
     getCategoryProducts() {
@@ -331,20 +335,21 @@ export default {
     },
     getCategoryPrices() {
       if (
-        this.categoryPriceTotal != null &&
-        this.categoryPriceList.length >= this.categoryPriceTotal
+        this.categoryPriceListExhausted ||
+        (this.categoryPriceTotal != null &&
+          this.categoryPriceList.length >= this.categoryPriceTotal)
       )
         return;
+      const listVersion = this.categoryPriceListVersion;
       const requestId = ++this.categoryPriceTotalRequestId;
       this.priceLoading = true;
       this.categoryPricePage += 1;
       return openPricesApi
         .getPrices(this.getPricesParams)
         .then((data) => {
+          if (listVersion !== this.categoryPriceListVersion) return;
           if (!data.items?.length) {
-            if (requestId === this.categoryPriceTotalRequestId) {
-              this.categoryPriceTotal = this.categoryPriceList.length;
-            }
+            this.categoryPriceListExhausted = true;
             return;
           }
           this.categoryPriceList.push(...data.items);
@@ -353,7 +358,9 @@ export default {
           }
         })
         .finally(() => {
-          this.priceLoading = false;
+          if (listVersion === this.categoryPriceListVersion) {
+            this.priceLoading = false;
+          }
         });
     },
     refreshCategoryPriceTotal() {
@@ -368,7 +375,11 @@ export default {
             this.categoryPriceTotal = data.total;
           }
         })
-        .catch(() => {});
+        .catch(() => {
+          if (requestId === this.categoryPriceTotalRequestId) {
+            this.categoryPriceTotal = null;
+          }
+        });
     },
     updateFilterList(newFilterList) {
       this.$router.push({

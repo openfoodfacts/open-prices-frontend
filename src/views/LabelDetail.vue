@@ -168,6 +168,8 @@ export default {
       labelPriceTotal: null,
       labelPricePage: 0,
       labelPriceTotalRequestId: 0,
+      labelPriceListVersion: 0,
+      labelPriceListExhausted: false,
       priceLoading: false,
     };
   },
@@ -299,10 +301,12 @@ export default {
       this.getLabelProducts();
     },
     initPrices() {
+      this.labelPriceListVersion += 1;
       this.labelPriceTotalRequestId += 1;
       this.labelPriceList = [];
       this.labelPriceTotal = null;
       this.labelPricePage = 0;
+      this.labelPriceListExhausted = false;
       this.getLabelPrices();
     },
     getLabelProducts() {
@@ -326,20 +330,21 @@ export default {
     },
     getLabelPrices() {
       if (
-        this.labelPriceTotal != null &&
-        this.labelPriceList.length >= this.labelPriceTotal
+        this.labelPriceListExhausted ||
+        (this.labelPriceTotal != null &&
+          this.labelPriceList.length >= this.labelPriceTotal)
       )
         return;
+      const listVersion = this.labelPriceListVersion;
       const requestId = ++this.labelPriceTotalRequestId;
       this.priceLoading = true;
       this.labelPricePage += 1;
       return openPricesApi
         .getPrices(this.getPricesParams)
         .then((data) => {
+          if (listVersion !== this.labelPriceListVersion) return;
           if (!data.items?.length) {
-            if (requestId === this.labelPriceTotalRequestId) {
-              this.labelPriceTotal = this.labelPriceList.length;
-            }
+            this.labelPriceListExhausted = true;
             return;
           }
           this.labelPriceList.push(...data.items);
@@ -348,7 +353,9 @@ export default {
           }
         })
         .finally(() => {
-          this.priceLoading = false;
+          if (listVersion === this.labelPriceListVersion) {
+            this.priceLoading = false;
+          }
         });
     },
     refreshLabelPriceTotal() {
@@ -363,7 +370,11 @@ export default {
             this.labelPriceTotal = data.total;
           }
         })
-        .catch(() => {});
+        .catch(() => {
+          if (requestId === this.labelPriceTotalRequestId) {
+            this.labelPriceTotal = null;
+          }
+        });
     },
     updateFilterList(newFilterList) {
       this.$router.push({

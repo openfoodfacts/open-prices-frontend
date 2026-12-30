@@ -397,7 +397,14 @@ export default {
             this.challenge.numberOfContributions = data.price__count;
           }
         })
-        .catch(() => {});
+        .catch(() => {
+          if (
+            priceStatsRequestId === this.priceStatsRequestId &&
+            this.challenge
+          ) {
+            this.challenge.numberOfContributions = null;
+          }
+        });
 
       if (includeUserStats && this.username) {
         const userPriceStatsRequestId = ++this.userPriceStatsRequestId;
@@ -412,7 +419,14 @@ export default {
               this.challenge.userContributions = data.price__count;
             }
           })
-          .catch(() => {});
+          .catch(() => {
+            if (
+              userPriceStatsRequestId === this.userPriceStatsRequestId &&
+              this.challenge
+            ) {
+              this.challenge.userContributions = null;
+            }
+          });
       }
     },
     removePrice(priceId) {

@@ -829,6 +829,7 @@ export default {
     if (todayStats) {
       return Promise.resolve(todayStats);
     }
+    const todayVersion = store.stats?.todayVersion || 0;
     const endpointWithParams = `/stats/today?${buildURLParams(params)}`;
     return fetchOpenPrices(endpointWithParams, {
       method: "GET",
@@ -836,7 +837,7 @@ export default {
       .then((response) => response.json())
       .then((data) => {
         if (data && data.created__gte) {
-          store.setTodayStats(data);
+          store.setTodayStats(data, todayVersion);
         }
         return data;
       });
