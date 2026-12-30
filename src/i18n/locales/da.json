@@ -82,7 +82,7 @@
 			"TakePicture": "Tag et billede",
 			"Gallery": "Enhedsgalleri",
 			"SelectFromGallery": "Vælg fra din enheds galleri",
-			"SelectPdf": "Select a PDF (max 10 pages)",
+			"SelectPdf": "Vælg en PDF (maks. 10 sider)",
 			"RecentProof": "Nyligt bevis",
 			"SelectRecentProof": "Vælg et nyligt bevis"
 		},
@@ -125,7 +125,7 @@
 		"Htlm5-qrcode": {
 			"Text": "drevet af {url}"
 		},
-		"NotSupported": "This barcode scanner is not supported by your browser. You can choose another one in the settings.",
+		"NotSupported": "Denne stregkodescanner understøttes ikke af din browser. Du kan vælge en anden i indstillingerne.",
 		"SimilarBarcodes": "Lignende stregkoder",
 		"SimilarBarcodesExplanation": "Disse produkter har stregkoder, der minder om den registrerede stregkode. Måske er en af dem det produkt, du leder efter?"
 	},
@@ -439,7 +439,7 @@
 		"PriceCount": "{count} priser | {count} pris | {count} priser",
 		"PriceAddedCount": "{count} tilføjede priser | {count} pris tilføjet | {count} priser tilføjet",
 		"PriceAddProgress": "{numberOfPricesAdded} / {totalNumberOfPrices} priser tilføjet",
-		"PriceNotAddedCount": "{count} prices could not be added | {count} price could not be added | {count} prices could not be added",
+		"PriceNotAddedCount": "{count} priser kunne ikke tilføjes | {count} prisen kunne ikke tilføjes | {count} priser kunne ikke tilføjes",
 		"PriceToValidateCount": "{count} priser at validere | {count} pris at validere | {count} priser skal valideres",
 		"PriceCreated": "Pris oprettet!",
 		"PriceMissing": "Pris mangler",
@@ -513,9 +513,9 @@
 		"Start": "Start",
 		"Stats": "Statistik",
 		"Status": "Status",
-		"SuggestedBarcodeWithColon": "Suggested barcode:",
-		"SuggestedLocationsWithColon": "Suggested locations:",
-		"SuggestedWithColon": "Suggested:",
+		"SuggestedBarcodeWithColon": "Foreslået stregkode:",
+		"SuggestedLocationsWithColon": "Foreslåede steder:",
+		"SuggestedWithColon": "Foreslået:",
 		"Summary": "Oversigt",
 		"TaglineOriginal": "En åben crowdsourced database over fødevarepriser",
 		"TaglineAlt1": "Den åbne crowdsourcede database over priser",
@@ -623,7 +623,7 @@
 			"NewPriceTag": "Nyt prisskilt"
 		},
 		"OpenWithTheAssistant": "Åbn med assistenten",
-		"ProofNotPriceTag": "This proof is not a price tag."
+		"ProofNotPriceTag": "Dette bevis er ikke en pris."
 	},
 	"Community": {
 		"JoinUs": "Vær med!",
@@ -659,7 +659,7 @@
 		"ProductLanguage": "Produktsprog",
 		"ProofNumberOfOutProofs": "Bevis ({numberOfOutProofs}/{totalNumberOfProofs})",
 		"StoresWhereSold": "Butikker hvor der blev solgt",
-		"SyncingProduct": "Syncing the product…",
+		"SyncingProduct": "Synkroniserer produktet…",
 		"UseCropModeToAddImage": "For at tilføje et produktbillede skal du aktivere beskæringstilstand under korrekturbilledet og tegne et rektangel omkring produktet.",
 		"ProductMissingPromoBanner": "Eksperiment: Opret dette produkt ved hjælp af data fra Åbne Priser"
 	},
@@ -791,7 +791,7 @@
 		"InvalidBarcodeLength": "Ugyldig stregkodelængde",
 		"ProductBrandMissing": "Produktmærke mangler",
 		"ProductCategoriesMissing": "Produktkategorier mangler",
-		"ProductNameFromPrice": "Name taken from a contributed price: this product is not in Open Food Facts yet",
+		"ProductNameFromPrice": "Navn taget fra en bidraget pris: dette produkt er endnu ikke i Open Food Facts",
 		"ProductQuantityGram": "{0} g",
 		"ProductQuantityKilogram": "{0} kg",
 		"ProductQuantityLitre": "{0} L",
@@ -866,8 +866,8 @@
 		"PriceAlreadyCreated": "Prisen er allerede oprettet",
 		"PriceAlreadyCreatedForItem": "Prisen er allerede oprettet for varen",
 		"PriceReadyToBeAdded": "Pris klar til at blive tilføjet",
-		"ProofNotOwned": "This receipt belongs to another user: only its owner can add prices.",
-		"ProofNotReceipt": "This proof is not a receipt.",
+		"ProofNotOwned": "Denne kvittering tilhører en anden bruger: kun dens ejer kan tilføje priser.",
+		"ProofNotReceipt": "Dette bevis er ikke en kvittering.",
 		"ReceiptItems": "Kvitteringsartikler",
 		"ReceiptItemsCheck": "Kvittering for varer, tjek og reparer",
 		"WaitForExtraction": "Udtrækker automatisk varer fra kvitteringen, vent venligst..."
