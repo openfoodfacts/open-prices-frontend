@@ -82,14 +82,14 @@
 			"TakePicture": "画像を撮る",
 			"Gallery": "デバイスギャラリー",
 			"SelectFromGallery": "デバイスギャラリーから選択",
-			"SelectPdf": "Select a PDF (max 10 pages)",
+			"SelectPdf": "PDFを選択（最大10ページ）",
 			"RecentProof": "最近の証拠",
 			"SelectRecentProof": "最近の証拠を選択してください"
 		},
 		"ProductInfo": {
-			"CategoryHelpText": "This list is a selection of categories for products sold without barcode: raw & bulk food (fruits, vegetables, meats...) from Open Food Facts, and a few non-food categories (fuels, tickets...) from Open Products Facts.",
+			"CategoryHelpText": "このリストは、バーコードなしで販売されている製品のカテゴリーを抜粋したものです。Open Food Factsの生鮮・量り売り食品（果物、野菜、肉など）と、Open Products Factsの一部の非食品カテゴリー（燃料、チケットなど）が含まれます。",
 			"CategoryLabel": "カテゴリー",
-			"CategoryNotFound": "No category found. Missing? Let us know {url}!",
+			"CategoryNotFound": "カテゴリーが見つかりません。お探しのカテゴリーがありませんか？ {url}からお知らせください！",
 			"OriginLabel": "起源",
 			"ProductBarcode": "製品バーコード",
 			"Scan": "スキャン",
@@ -107,7 +107,7 @@
 		},
 		"CategoryPricePer": {
 			"PerKg": "1kgあたりの価格",
-			"PerLiter": "Price per liter",
+			"PerLiter": "1リットルあたりの価格",
 			"PerUnit": "単位あたりの価格"
 		},
 		"Title": "単一の価格を追加する",
@@ -121,11 +121,11 @@
 		}
 	},
 	"BarcodeScanner": {
-		"CameraError": "The camera could not be started: {error}",
+		"CameraError": "カメラを起動できませんでした：{error}",
 		"Htlm5-qrcode": {
 			"Text": "{url}によって提供"
 		},
-		"NotSupported": "This barcode scanner is not supported by your browser. You can choose another one in the settings.",
+		"NotSupported": "このバーコードスキャナーはお使いのブラウザでは対応していません。設定から別のスキャナーを選択できます。",
 		"SimilarBarcodes": "類似のバーコード",
 		"SimilarBarcodesExplanation": "これらの製品は、検出されたバーコードに近いバーコードを持っています。 もしかすると、そのうちの一つがお探しの製品かもしれません"
 	},
@@ -135,7 +135,7 @@
 	},
 	"Challenge": {
 		"Title": "コミュニティチャレンジ",
-		"Subtitle": "Join other food price enthusiasts in gathering information about {challenge_title}. {challenge_subtitle}",
+		"Subtitle": "食品価格に関心のある仲間と一緒に、{challenge_title}に関する情報を集めましょう。{challenge_subtitle}",
 		"StepTakePictures": {
 			"Title": "店内の値札の写真を撮る",
 			"line1": "写真には1つまたは複数の値札を含めることができます。バーコードは読み取り可能なものでなければなりません。例：",
@@ -150,11 +150,11 @@
 			"line4": "これは共同作業です。写真を送信しなかった場合でも、検証することで他の人を助けることができます。"
 		},
 		"StepCategories": {
-			"Title": "Add products to the categories",
-			"line1": "Many products belong to the challenge categories but are not yet categorized as such in {name}, so their prices don't count towards the challenge.",
-			"line2": "Hunger Games is a game where you confirm the categories our robots have guessed for products. Answering the questions for the challenge categories will add the missing products.",
-			"line3": "Questions are grouped by sub-category, so the game will first show you a list of sub-categories to choose from.",
-			"line4": "Pick a category to start playing!"
+			"Title": "製品をカテゴリーに追加する",
+			"line1": "チャレンジ対象のカテゴリーに属しているのに、{name}でまだそのように分類されていない製品が多くあります。それらの製品の価格はチャレンジにカウントされません。",
+			"line2": "Hunger Gamesは、ロボットが推測した製品のカテゴリーを確認するゲームです。チャレンジ対象カテゴリーの質問に回答すると、不足している製品が追加されます。",
+			"line3": "質問はサブカテゴリーごとにまとめられているため、ゲームでは最初に選択するサブカテゴリーの一覧が表示されます。",
+			"line4": "カテゴリーを選んでゲームを始めましょう！"
 		},
 		"PicturesAddedByYou": "あなたが追加した写真",
 		"Prices": "{challenge_title} 価格",
@@ -198,10 +198,10 @@
 		"Added": "追加した",
 		"AdditionalInfo": "追加情報",
 		"All": "全て",
-		"Badge": "Badge",
-		"Badges": "Badges",
-		"BadgeCount": "{count} badges | {count} badge | {count} badges",
-		"BadgeAchievementDate": "Achievement date",
+		"Badge": "バッジ",
+		"Badges": "バッジ",
+		"BadgeCount": "{count}個のバッジ | {count}個のバッジ | {count}個のバッジ",
+		"BadgeAchievementDate": "獲得日",
 		"Barcode": "バーコード",
 		"Barcodes": "バーコード",
 		"BarcodeScan": "バーコードをスキャンする",
@@ -232,7 +232,7 @@
 		"ChallengeCount": "{count} 課題 | {count} 課題 | {count} 課題",
 		"City": "市",
 		"Cities": "都市",
-		"CityCount": "{count} cities | {count} city | {count} cities",
+		"CityCount": "{count}都市 | {count}都市 | {count}都市",
 		"Chart": "チャート",
 		"Clear": "クリア",
 		"Close": "閉じる",
@@ -240,9 +240,9 @@
 		"Community": "コミュニティ",
 		"CommunityPrices": "コミュニティ価格",
 		"CommunityProofs": "コミュニティの証明",
-		"Congratulations": "Congratulations",
-		"CongratulationsFirstPriceInLocation": "Congratulations, you're the first contributor to upload a price in this location!",
-		"CongratulationsFirstProofInLocation": "Congratulations, you're the first contributor to upload a proof in this location!",
+		"Congratulations": "おめでとうございます",
+		"CongratulationsFirstPriceInLocation": "おめでとうございます！この場所で最初に価格を投稿したコントリビューターになりました。",
+		"CongratulationsFirstProofInLocation": "おめでとうございます！この場所で最初に証拠画像を投稿したコントリビューターになりました。",
 		"Consumption": "消費",
 		"ConsumptionPrices": "消費価格",
 		"ConsumptionProofs": "消費証明",
@@ -251,7 +251,7 @@
 		"Contributions": "貢献",
 		"Confirm": "確定",
 		"Count": "カウント",
-		"CountToday": "+{count} today",
+		"CountToday": "本日 +{count}",
 		"Country": "国",
 		"Countries": "国",
 		"CountryCount": "{count} か国 | {count} か国 | {count} か国",
@@ -265,7 +265,7 @@
 		"Dashboard": "ダッシュボード",
 		"DisplayNoun": "画面",
 		"DisplayVerb": "画面",
-		"Displays": "Displays",
+		"Displays": "表示回数",
 		"DisplayList": "リスト",
 		"DisplayPriceList": "リスト",
 		"DisplayTable": "テーブル",
@@ -273,13 +273,13 @@
 		"DisplayPriceMap": "地図",
 		"DisplayPriceChart": "チャート",
 		"Done": "完了",
-		"EndingSoon": "Ending soon",
+		"EndingSoon": "まもなく終了",
 		"Error": "エラー",
 		"Experiment": "実験",
 		"Experiments": "実験",
 		"Explore": "探検する",
 		"FromPriceTag": "値札から",
-		"FromPriceTags": "From price tags",
+		"FromPriceTags": "プライスタグから",
 		"FromReceipt": "領収書から",
 		"GoToProof": "証明へ進む",
 		"Join": "参加する",
@@ -298,7 +298,7 @@
 		"LocationFindShop": "お店の場所を探す",
 		"LocationMissing": "場所が見つかりません",
 		"LocationSearchByName": "名前と都市で検索",
-		"LocationsCompare": "Compare 2 locations",
+		"LocationsCompare": "2つの場所を比較",
 		"Date": "日付",
 		"DateMissing": "日付がありません",
 		"DateProofHelpText": "写真の日付。",
@@ -325,31 +325,31 @@
 		"ExamplesWithColonAndValue": "例: {value}",
 		"Edit": "編集",
 		"End": "終わり",
-		"ErrorServer": "Error: server error",
-		"Favorite": "Favorite",
-		"FavoritesAdd": "Add to favorites",
-		"FavoritesRemove": "Remove from favorites",
+		"ErrorServer": "エラー：サーバーエラー",
+		"Favorite": "お気に入り",
+		"FavoritesAdd": "お気に入りに追加",
+		"FavoritesRemove": "お気に入りから削除",
 		"FieldIsRequired": "このフィールドは必須です",
 		"FilterNoun": "フィルタ",
 		"FilterVerb": "フィルタ",
-		"Filters": "Filters",
+		"Filters": "フィルター",
 		"FilterChallengesShowAllStatus": "すべてのチャレンジを表示",
 		"FilterWithPriceCount": "価格付き",
 		"FilterWithLocationCount": "場所付き",
 		"FilterProductWithPriceCount": "価格付き",
 		"FilterProductWithPriceCountHide": "価格付きの商品を非表示にする",
-		"FilterProductWithPriceOwner": "Show only products with my prices",
+		"FilterProductWithPriceOwner": "自分の価格がある製品のみ表示",
 		"FilterProductWithoutPriceCount": "価格なし",
 		"FilterPriceMoreThan30DaysHide": "30日以上経過した価格を非表示にする",
 		"FilterProofWithPriceCountHide": "価格の証明を隠す",
-		"FilterPriceTagWithProofOwner": "Show only prices from my proofs",
-		"FilterPriceTagWithTagPredictionBarcodeValid": "Show only prices with a valid barcode",
-		"FilterPriceTagWithTagPredictionProductExists": "Show only prices with a valid product",
-		"FilterPriceTagWithTagPredictionCategoryTagValid": "Show only prices with a valid category tag",
-		"FilterPriceTagWithTagInvalidInclude": "Include prices flagged as invalid (AI)",
+		"FilterPriceTagWithProofOwner": "自分の証拠画像に紐づく価格のみ表示",
+		"FilterPriceTagWithTagPredictionBarcodeValid": "有効なバーコードがある価格のみ表示",
+		"FilterPriceTagWithTagPredictionProductExists": "有効な製品がある価格のみ表示",
+		"FilterPriceTagWithTagPredictionCategoryTagValid": "有効なカテゴリータグがある価格のみ表示",
+		"FilterPriceTagWithTagInvalidInclude": "無効と判定された価格も含める（AI）",
 		"FilterLocationWithPriceCountHide": "価格付きの場所を非表示にする",
 		"FilterUserWithPriceCountHide": "価格付きの貢献者を非表示にする",
-		"FilterFlagShowClosed": "Include closed reports",
+		"FilterFlagShowClosed": "クローズされた通報も含める",
 		"Fix": "修理",
 		"FAQ": "FAQ",
 		"FrequentlyAskedQuestions": "よくある質問",
@@ -358,8 +358,8 @@
 		"Help": "ヘルプ",
 		"Here": "ここ",
 		"History": "履歴",
-		"HistoryPrice": "Price history",
-		"HistoryProof": "Proof history",
+		"HistoryPrice": "価格履歴",
+		"HistoryProof": "証拠画像の履歴",
 		"Image": "画像",
 		"ImageSelect": "画像を選択",
 		"ImageSelectMultiple": "画像を選択",
@@ -399,11 +399,11 @@
 		"Online": "オンライン",
 		"Open": "開ける",
 		"OpenWithTheAssistant": "アシスタントで開く",
-		"OrderNoun": "Order",
-		"OrderVerb": "Order",
-		"Orders": "Orders",
-		"OrderFlagCreatedDESC": "Report date",
-		"OrderFlagReasonASC": "Report reason",
+		"OrderNoun": "並び順",
+		"OrderVerb": "並び順",
+		"Orders": "並び順",
+		"OrderFlagCreatedDESC": "通報日",
+		"OrderFlagReasonASC": "通報理由",
 		"OrderNameASC": "名前",
 		"OrderLocationCountDESC": "場所数",
 		"OrderProductUniqueScansDESC": "スキャンの数:",
@@ -434,19 +434,19 @@
 		"PicturesAddedByYou": "あなたが追加した写真",
 		"PRICE_TAG": "値札",
 		"PriceTags": "値札",
-		"PriceTagsBoundingBoxesDisplay": "Display price tag bounding boxes",
-		"PriceTagsBoundingBoxesHide": "Hide price tag bounding boxes",
+		"PriceTagsBoundingBoxesDisplay": "プライスタグのバウンディングボックスを表示",
+		"PriceTagsBoundingBoxesHide": "プライスタグのバウンディングボックスを非表示",
 		"PriceCount": "{count} 価格 | {count} 価格 | {count} 価格",
 		"PriceAddedCount": "{count} 価格を追加しました | {count} 価格を追加しました | {count} 価格を追加しました",
 		"PriceAddProgress": "{numberOfPricesAdded} / {totalNumberOfPrices} 件の価格が追加されました",
-		"PriceNotAddedCount": "{count} prices could not be added | {count} price could not be added | {count} prices could not be added",
+		"PriceNotAddedCount": "{count}件の価格を追加できませんでした | {count}件の価格を追加できませんでした | {count}件の価格を追加できませんでした",
 		"PriceToValidateCount": "{count} 検証する価格 | {count} 検証する価格 | {count} 検証する価格",
 		"PriceCreated": "価格を作成しました！",
 		"PriceMissing": "価格がありません",
 		"PricePerMissing": "紛失品1個あたりの価格",
-		"PriceDiscountInvalid": "Discounted price is higher than full price",
+		"PriceDiscountInvalid": "割引価格が通常価格より高くなっています",
 		"PriceAlreadyUploaded": "価格はすでにアップロードされています",
-		"PriceTagAlreadyHandled": "Price tag already handled",
+		"PriceTagAlreadyHandled": "このプライスタグは処理済みです",
 		"PriceReadyToBeUploaded": "価格はアップロード準備完了です",
 		"PricesAlreadyUploaded": "価格はすでにアップロードされています",
 		"PricesAll": "すべての価格",
@@ -458,7 +458,7 @@
 		"Private": "非公開",
 		"Privacy": "プライバシー",
 		"ProductCount": "{count} 製品 | {count} 製品 | {count} 製品",
-		"ProductCreated": "Product created!",
+		"ProductCreated": "製品を作成しました！",
 		"ProductsCreated": "作成された製品",
 		"ProductFind": "製品を探す",
 		"ProductMissing": "商品が見つかりません",
@@ -490,7 +490,7 @@
 		"Recent": "最近の",
 		"Re-open": "再開",
 		"ReportProblem": "問題を報告する",
-		"ReportCount": "{count} reports | {count} report | {count} reports",
+		"ReportCount": "{count}件の通報 | {count}件の通報 | {count}件の通報",
 		"Reset": "リセット",
 		"Resolved": "解決済み",
 		"Reuses": "再利用",
@@ -499,10 +499,10 @@
 		"Search": "検索",
 		"Select": "選択",
 		"Send": "送信",
-		"ServerError": "Error: server error",
+		"ServerError": "エラー：サーバーエラー",
 		"Settings": "設定",
 		"SHOP_IMPORT": "ショップインポート",
-		"SignInOFFAccount": "Sign in with your {url} credentials",
+		"SignInOFFAccount": "{url}の認証情報でログイン",
 		"SignedIn": "サインインしました！",
 		"SignIn": "サインイン",
 		"SignOut": "サインアウト",
@@ -513,9 +513,9 @@
 		"Start": "開始",
 		"Stats": "統計",
 		"Status": "状態",
-		"SuggestedBarcodeWithColon": "Suggested barcode:",
-		"SuggestedLocationsWithColon": "Suggested locations:",
-		"SuggestedWithColon": "Suggested:",
+		"SuggestedBarcodeWithColon": "候補のバーコード：",
+		"SuggestedLocationsWithColon": "候補の場所：",
+		"SuggestedWithColon": "候補：",
 		"Summary": "サマリー",
 		"TaglineOriginal": "食品価格のオープンクラウドソースデータベース",
 		"TaglineAlt1": "オープンクラウドソーシング価格データベース",
@@ -573,7 +573,7 @@
 		"WithoutAPrice": "価格なしで",
 		"Year": "年",
 		"Years": "年",
-		"YearCount": "{count} years | {count} year | {count} years",
+		"YearCount": "{count}年 | {count}年 | {count}年",
 		"Yes": "はい",
 		"No": "いいえ",
 		"Food": "食べ物",
@@ -581,7 +581,7 @@
 		"Beauty": "美しさ"
 	},
 	"CountryFilter": {
-		"Search": "Search a country"
+		"Search": "国名を検索"
 	},
 	"ContributionAssistant": {
 		"Steps": {
@@ -623,18 +623,18 @@
 			"NewPriceTag": "新しい値札"
 		},
 		"OpenWithTheAssistant": "アシスタントで開く",
-		"ProofNotPriceTag": "This proof is not a price tag."
+		"ProofNotPriceTag": "この証拠画像はプライスタグではありません。"
 	},
 	"Community": {
 		"JoinUs": "参加しませんか！",
 		"HowToUseTheData": "データを活用する"
 	},
 	"Contribute": {
-		"OtherWaysToContribute": "Other ways to contribute",
-		"FidelityCardGDPRRequest": "You have a fidelity card? You can {gdpr_request_link}",
-		"GDPRRequestLink": "make a GDPR request and upload the list of prices",
-		"ParticipateInChallenges": "Participate in one of our challenges",
-		"LearnMoreAboutCommunity": "Learn more about the Open Prices project and its community",
+		"OtherWaysToContribute": "その他の貢献方法",
+		"FidelityCardGDPRRequest": "ポイントカードをお持ちですか？{gdpr_request_link}ことができます。",
+		"GDPRRequestLink": "GDPRリクエストを行って価格リストをアップロードする",
+		"ParticipateInChallenges": "チャレンジに参加する",
+		"LearnMoreAboutCommunity": "Open Pricesプロジェクトとそのコミュニティについて詳しく見る",
 		"ContributeToOFF": "Open Food Facts に貢献する"
 	},
 	"ChangeCurrencyDialog": {
@@ -653,13 +653,13 @@
 		"EnableCropMode": "クロップモードを有効にする",
 		"Flavor": "製品を作成するプロジェクトを選択します",
 		"NextProof": "次の証明",
-		"OtherLanguages": "Other languages",
+		"OtherLanguages": "その他の言語",
 		"PreviousProof": "以前の証明",
 		"ProductAlreadyExists": "製品はすでに存在します",
 		"ProductLanguage": "製品言語",
 		"ProofNumberOfOutProofs": "証明 ({numberOfOutProofs}/{totalNumberOfProofs})",
 		"StoresWhereSold": "販売店舗",
-		"SyncingProduct": "Syncing the product…",
+		"SyncingProduct": "製品を同期中…",
 		"UseCropModeToAddImage": "製品画像を追加するには、プルーフ写真の下の切り抜きモードを有効にし、製品の周囲に四角形を描きます。",
 		"ProductMissingPromoBanner": "実験: オープン価格のデータを使用してこの製品を作成します"
 	},
@@ -707,28 +707,28 @@
 		"PoweredBy": {
 			"text": "{url}によって提供"
 		},
-		"FavoriteLocations": "No favorite locations | Favorite location {favoriteLocationNumber} | Favorite locations {favoriteLocationNumber}",
+		"FavoriteLocations": "お気に入りの場所なし | お気に入りの場所 {favoriteLocationNumber} | お気に入りの場所 {favoriteLocationNumber}",
 		"RecentLocations": "最近の場所なし | 最近の場所 {recentLocationNumber}| 最近の場所 {recentLocationNumber}",
 		"Result": "結果 {resultNumber} | 結果 {resultNumber}",
 		"SearchByName": "名前と都市でショップを検索",
-		"SearchError": "The location search failed. Please check your connection and try again.",
+		"SearchError": "場所の検索に失敗しました。接続を確認して、もう一度お試しください。",
 		"Title": "ショップの場所を探す",
 		"Warning": "現在、お店を見つけるための検索エンジンの精度はあまり高くありません。{newline}結果を絞り込むために、迷わず通り名を追加してください。{newline}例: カルフール シティ 15e パリ ;セインズベリーズ カムデン ロンドン"
 	},
 	"NearbyPriceFilter": {
-		"ActiveButton": "Nearby ({radius} km)",
-		"Button": "Nearby",
-		"ChooseLocation": "Choose a location",
-		"CurrentPosition": "Current position",
-		"GeolocationFailed": "Your position could not be retrieved. Check the browser location permission or choose a location instead.",
-		"GeolocationUnsupported": "Location is not supported by this browser. Choose a location instead.",
-		"LocationSourceHelp": "The selected place is used only for its coordinates. Price addresses come from the Open Prices location data enriched from OpenStreetMap.",
-		"MissingCoordinates": "This place has no usable coordinates.",
-		"Radius": "Radius",
+		"ActiveButton": "近く（{radius} km）",
+		"Button": "近く",
+		"ChooseLocation": "場所を選択",
+		"CurrentPosition": "現在地",
+		"GeolocationFailed": "現在地を取得できませんでした。ブラウザの位置情報の許可を確認するか、別の場所を選択してください。",
+		"GeolocationUnsupported": "このブラウザは位置情報に対応していません。代わりに場所を選択してください。",
+		"LocationSourceHelp": "選択した場所は座標にのみ使用されます。価格の住所は、OpenStreetMapのデータで拡充されたOpen Pricesの場所データから取得されます。",
+		"MissingCoordinates": "この場所には利用可能な座標がありません。",
+		"Radius": "半径",
 		"RadiusValue": "{radius} km",
-		"SelectedLocation": "Selected location",
-		"Title": "Prices near a location",
-		"UseCurrentPosition": "Use my position"
+		"SelectedLocation": "選択した場所",
+		"Title": "指定した場所の近くの価格",
+		"UseCurrentPosition": "現在地を使う"
 	},
 	"NotFound": {
 		"Subtitle": "要求されたページは存在しないようです...",
@@ -791,7 +791,7 @@
 		"InvalidBarcodeLength": "バーコードの長さが無効です",
 		"ProductBrandMissing": "製品ブランドがありません",
 		"ProductCategoriesMissing": "製品カテゴリがありません",
-		"ProductNameFromPrice": "Name taken from a contributed price: this product is not in Open Food Facts yet",
+		"ProductNameFromPrice": "投稿された価格から取得した名前です。この製品はまだOpen Food Factsに登録されていません",
 		"ProductQuantityGram": "{0} グラム",
 		"ProductQuantityKilogram": "{0}kg",
 		"ProductQuantityLitre": "{0} / L",
@@ -817,7 +817,7 @@
 		"ReceiptAIWarning": "AI がレシートに基づいて価格を抽出します。",
 		"PromoProofPriceTagAddMultiple": "複数の値札（同じ店舗の場所と日付）をアップロードするには、ここをクリックしてください。",
 		"PromoReceiptAssistant": "実験: 新しいレシート アシスタントを試して、レシートから価格を自動的に抽出してみましょう。",
-		"ProofUploadProgressWarning": "Do not close this tab or refresh the page while your pictures are uploading!"
+		"ProofUploadProgressWarning": "写真をアップロードしている間は、このタブを閉じたりページを更新したりしないでください！"
 	},
 	"ProofCard": {
 		"Proof": "証拠",
@@ -851,14 +851,14 @@
 		"Success": "校正編集しました！"
 	},
 	"ReceiptAnonymize": {
-		"Title": "Anonymize a receipt",
+		"Title": "レシートを匿名化",
 		"Save": "保存",
-		"EditRedactBoxes": "Edit & redact boxes",
-		"EnableBoxDrawMode": "Enable box draw mode",
-		"EnableBoxRemoveMode": "Enable box remove mode",
-		"WaitingForReceiptUpload": "Waiting for receipt upload...",
-		"WaitingForAnonymizationPrediction": "Waiting for anonymization prediction...",
-		"Anonymize": "Anonymize"
+		"EditRedactBoxes": "ボックスの編集と墨消し",
+		"EnableBoxDrawMode": "ボックス描画モードを有効にする",
+		"EnableBoxRemoveMode": "ボックス削除モードを有効にする",
+		"WaitingForReceiptUpload": "レシートのアップロードを待機中...",
+		"WaitingForAnonymizationPrediction": "匿名化の予測を待機中...",
+		"Anonymize": "匿名化"
 	},
 	"ReceiptAssistant": {
 		"AddNewItem": "新しいアイテムを追加",
@@ -866,14 +866,14 @@
 		"PriceAlreadyCreated": "価格はすでに作成されています",
 		"PriceAlreadyCreatedForItem": "商品の価格はすでに作成されています",
 		"PriceReadyToBeAdded": "価格を追加する準備ができました",
-		"ProofNotOwned": "This receipt belongs to another user: only its owner can add prices.",
-		"ProofNotReceipt": "This proof is not a receipt.",
+		"ProofNotOwned": "このレシートは別のユーザーのものです。価格を追加できるのは所有者だけです。",
+		"ProofNotReceipt": "この証拠画像はレシートではありません。",
 		"ReceiptItems": "領収書項目",
 		"ReceiptItemsCheck": "領収書の項目、確認と修正",
 		"WaitForExtraction": "領収書から項目を自動的に抽出しています。お待ちください..."
 	},
 	"ReceiptCrop": {
-		"Title": "Crop a receipt"
+		"Title": "レシートを切り抜く"
 	},
 	"Reuses": {
 		"AlertNew": "再利用が見つかりませんか？お知らせください {url}!",
@@ -917,10 +917,10 @@
 			"Title": "証明書（値札）を追加する"
 		},
 		"CompareLocations": {
-			"Title": "Compare 2 locations"
+			"Title": "2つの場所を比較"
 		},
 		"Badges": {
-			"Title": "Badges"
+			"Title": "バッジ"
 		},
 		"Explore": {
 			"Title": "探検する"
@@ -972,7 +972,7 @@
 		},
 		"Home": {
 			"Title": "ホーム",
-			"Help": "{op_name} is a project to collect and share prices of products around the world. It's a publicly available dataset that can be used for research, analysis, and more!"
+			"Help": "{op_name}は、世界中の製品の価格を収集して共有するプロジェクトです。誰でも利用できる公開データセットで、研究や分析などに活用できます！"
 		},
 		"Dashboard": {
 			"Title": "ダッシュボード"
@@ -1036,14 +1036,14 @@
 		},
 		"Challenges": {
 			"Title": "課題",
-			"Help": "Challenges are a way for the community to focus their efforts and gather prices of specific products. They usually last a month, and contributors are ranked by their contribution.\n\nCheck the ongoing challenges below to participate, or visit the past challenges data."
+			"Help": "チャレンジは、コミュニティが力を合わせて特定の製品の価格を集めるための取り組みです。通常は1か月間実施され、コントリビューターはコントリビューションの多さで順位付けされます。\n\n下の開催中のチャレンジを確認して参加するか、過去のチャレンジのデータをご覧ください。"
 		},
 		"CommunityChallenge": {
 			"Title": "コミュニティチャレンジ"
 		},
 		"Validate": {
 			"Title": "検証",
-			"Help": "After a few seconds, price tags information is automatically extracted from uploaded pictures, but help is still needed to validate its accuracy. This is done as a community effort.\n\nFor each price tag shown, check that the price, barcode or category are correct, fix them if needed and confirm. When you confirm a price, it's added to the public database and shared with the community.\n\nUnreadable or invalid prices can be marked as errors. If you're unsure, you can ignore the price and let another contributor have a go at it."
+			"Help": "数秒後、アップロードされた写真からプライスタグの情報が自動的に抽出されますが、その正確さを確認する作業には依然として人手が必要です。この確認はコミュニティの力で行われています。\n\n表示された各プライスタグについて、価格、バーコード、カテゴリーが正しいかを確認し、必要に応じて修正して確定してください。価格を確定すると、公開データベースに追加され、コミュニティと共有されます。\n\n読み取れない価格や無効な価格は、エラーとしてマークできます。判断に迷う場合は、その価格を無視して、別のコントリビューターに任せてもかまいません。"
 		},
 		"ValidatePrices": {
 			"Title": "価格を検証する"
@@ -1062,7 +1062,7 @@
 		"Password": "パスワード",
 		"Title": "サインイン",
 		"SignInOFFAccount": "Google アカウントでログイン",
-		"SignInWithOpenFoodFactsAuth": "Sign in with {off_name} auth",
+		"SignInWithOpenFoodFactsAuth": "{off_name}の認証でログイン",
 		"UsernameLabel": "ユーザー名",
 		"WrongCredentials": "エラー: 資格情報が間違っています"
 	},
@@ -1092,8 +1092,8 @@
 		"LastUpdated": "最終更新日: {date}"
 	},
 	"Surveys": {
-		"HelpFeatures": "Help us build the next features in {op_name}!",
-		"SurveyGamification": "Take our 1-minute gamification survey."
+		"HelpFeatures": "{op_name}の次の機能づくりにご協力ください！",
+		"SurveyGamification": "ゲーミフィケーションに関する1分間のアンケートにご回答ください。"
 	},
 	"UserDashboard": {
 		"LatestPrices": "最新価格",
@@ -1122,7 +1122,7 @@
 		"CountryLabel": "国",
 		"CurrencyLabel": "通貨",
 		"BarcodeScanner": "バーコードスキャナー",
-		"BarcodeScannerLibrary": "Barcode scanner library",
+		"BarcodeScannerLibrary": "バーコードスキャナーライブラリ",
 		"DefaultMode": "デフォルトモード",
 		"FavoriteCurrencies": "お気に入りの通貨",
 		"CurrencyRequired": "少なくとも 1 つの通貨が必要です",
