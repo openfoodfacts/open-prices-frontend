@@ -251,9 +251,20 @@
             <div class="text-body-2">
               {{ $t("Common.Categories") }}
             </div>
+            <v-alert
+              v-if="categorySuggestionsError"
+              class="mb-2"
+              density="compact"
+              type="error"
+              variant="tonal"
+            >
+              {{ $t("CreateOffProduct.CategorySuggestionsError") }}
+            </v-alert>
             <v-combobox
+              data-name="category-suggestions"
               v-model="productForm.categories"
-              :items="suggestedCategories"
+              :items="categorySuggestions"
+              :loading="categorySuggestionsLoading"
               density="compact"
               variant="outlined"
               chips
@@ -261,6 +272,11 @@
               closable-chips
               multiple
             >
+              <template #no-data>
+                <v-list-item>
+                  {{ $t("CreateOffProduct.NoCategorySuggestions") }}
+                </v-list-item>
+              </template>
               <template #chip="{ props, item }">
                 <v-chip v-bind="props">
                   <strong>{{ item.raw }}</strong>
@@ -483,7 +499,11 @@ export default {
       shownProof: null,
       boundingBoxesFromServer: null,
       proofImageSrc: null,
-      suggestedCategories: [],
+      challengeCategories: [],
+      taxonomyCategorySuggestions: [],
+      categorySuggestionsLoading: false,
+      categorySuggestionsError: false,
+      categorySuggestionRequestId: 0,
       drawnImageSrc: null,
       imageEditMode: false,
       productExists: false,
@@ -495,6 +515,14 @@ export default {
   },
   computed: {
     ...mapStores(useAppStore),
+    categorySuggestions() {
+      return Array.from(
+        new Set([
+          ...this.challengeCategories,
+          ...this.taxonomyCategorySuggestions,
+        ]),
+      );
+    },
     currentOrder() {
       // ignore unknown orders (e.g. the former "-proof_count")
       const orderKeys = constants.PRODUCT_CREATE_ORDER_LIST.map((o) => o.key);
@@ -569,6 +597,9 @@ export default {
     },
   },
   watch: {
+    "productForm.flavor"() {
+      this.getCategorySuggestions(this.productForm.flavor);
+    },
     $route(newRoute, oldRoute) {
       // only called when query changes to avoid having an API call when the path changes
       if (
@@ -782,13 +813,45 @@ export default {
       return openPricesApi
         .getChallenges({ order_by: "-created" })
         .then((data) => {
-          const challenges = data.items;
-          const challengeCategories = challenges.map(
-            (challenge) => challenge.categories,
-          ); // Array of arrays
-          this.suggestedCategories = Array.from(
-            new Set(challengeCategories.flat()),
-          ); // unique categories
+          this.challengeCategories = Array.from(
+            new Set(
+              data.items.flatMap((challenge) => challenge.categories || []),
+            ),
+          );
+        });
+    },
+    getCategorySuggestions(flavor) {
+      const requestId = ++this.categorySuggestionRequestId;
+      this.taxonomyCategorySuggestions = [];
+      this.categorySuggestionsError = false;
+
+      if (!flavor) {
+        this.categorySuggestionsLoading = false;
+        return Promise.resolve();
+      }
+
+      this.categorySuggestionsLoading = true;
+      return data_utils
+        .getLocaleCategoryTags(this.appStore.getUserLanguage)
+        .then((module) => {
+          if (requestId !== this.categorySuggestionRequestId) return;
+          const categories = Array.isArray(module.default)
+            ? module.default
+            : [];
+          this.taxonomyCategorySuggestions = categories
+            .filter((category) => category.source === flavor)
+            .map((category) => category.name);
+        })
+        .catch((error) => {
+          if (requestId !== this.categorySuggestionRequestId) return;
+          console.error(error);
+          this.taxonomyCategorySuggestions = [];
+          this.categorySuggestionsError = true;
+        })
+        .finally(() => {
+          if (requestId === this.categorySuggestionRequestId) {
+            this.categorySuggestionsLoading = false;
+          }
         });
     },
     createProduct() {
