@@ -260,9 +260,23 @@
             >
               {{ $t("CreateOffProduct.CategorySuggestionsError") }}
             </v-alert>
+            <v-alert
+              v-if="
+                !categorySuggestionsLoading &&
+                !categorySuggestionsError &&
+                !categorySuggestions.length
+              "
+              class="mb-2"
+              data-name="category-suggestions-empty"
+              density="compact"
+              type="info"
+              variant="tonal"
+            >
+              {{ $t("CreateOffProduct.NoCategorySuggestions") }}
+            </v-alert>
             <v-combobox
-              data-name="category-suggestions"
               v-model="productForm.categories"
+              data-name="category-suggestions"
               :items="categorySuggestions"
               :loading="categorySuggestionsLoading"
               density="compact"
