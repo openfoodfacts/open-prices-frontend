@@ -58,7 +58,7 @@
   <v-row :dense="$vuetify.display.xs">
     <v-col
       v-for="price in latestPriceList"
-      :key="price"
+      :key="price.id"
       cols="12"
       sm="6"
       md="4"
@@ -92,7 +92,7 @@
 <script>
 import { defineAsyncComponent } from "vue";
 import { mapStores } from "pinia";
-import { useAppStore } from "../store";
+import { useAppStore, usePricesStore } from "../store";
 import openPricesApi from "../services/openPricesApi";
 import constants from "../constants";
 import date_utils from "../utils/date.js";
@@ -117,6 +117,8 @@ export default {
       APP_HOME_ICONS: constants.APP_HOME_ICONS,
       // data
       latestPriceList: [],
+      priceTotalRequestId: 0,
+      todayStatsRequestId: 0,
       todayPriceCount: 0,
       totalPriceCount: null,
       todayProofCount: 0,
@@ -131,13 +133,20 @@ export default {
     };
   },
   computed: {
-    ...mapStores(useAppStore),
+    ...mapStores(useAppStore, usePricesStore),
     username() {
       return this.appStore.user.username;
     },
     getApiSize() {
       if (!this.$vuetify.display.smAndUp) return 5;
       return 25;
+    },
+  },
+  watch: {
+    "pricesStore.lastDeletedPriceId"(priceId) {
+      if (priceId != null) {
+        this.removePrice(priceId);
+      }
     },
   },
   mounted() {
@@ -164,22 +173,52 @@ export default {
         });
     },
     getPrices() {
+      const requestId = ++this.priceTotalRequestId;
       this.loading = true;
       return openPricesApi
         .getPrices({ size: this.getApiSize })
         .then((data) => {
           this.latestPriceList = data.items;
-          this.totalPriceCount = data.total;
+          if (requestId === this.priceTotalRequestId) {
+            this.totalPriceCount = data.total;
+          }
         })
         .finally(() => {
           this.loading = false;
         });
     },
+    refreshPriceTotal() {
+      const requestId = ++this.priceTotalRequestId;
+      return openPricesApi
+        .getPrices({ size: 1 })
+        .then((data) => {
+          if (requestId === this.priceTotalRequestId && data?.total != null) {
+            this.totalPriceCount = data.total;
+          }
+        })
+        .catch(() => {
+          if (requestId === this.priceTotalRequestId) {
+            this.totalPriceCount = null;
+          }
+        });
+    },
+    removePrice(priceId) {
+      const index = this.latestPriceList.findIndex(
+        (price) => price.id === priceId,
+      );
+      if (index === -1) return;
+      this.latestPriceList.splice(index, 1);
+      this.refreshPriceTotal();
+      this.appStore.clearTodayStats();
+      this.getTodayStats().catch(() => {});
+    },
     getTodayStats() {
+      const requestId = ++this.todayStatsRequestId;
       // 1 call for the live counts of the day (since the user's local midnight)
       return openPricesApi
         .getTodayStats({ created__gte: date_utils.currentLocalStartOfDay() })
         .then((data) => {
+          if (requestId !== this.todayStatsRequestId) return;
           this.todayPriceCount = data.price_count;
           this.todayProofCount = data.proof_count;
           this.todayLocationCount = data.location_with_price_count;

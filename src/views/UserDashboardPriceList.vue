@@ -40,7 +40,7 @@
       <v-row class="mt-0 mb-1" :dense="$vuetify.display.xs">
         <v-col
           v-for="price in priceList"
-          :key="price"
+          :key="price.id"
           cols="12"
           sm="6"
           md="4"
@@ -77,7 +77,7 @@
 <script>
 import { defineAsyncComponent } from "vue";
 import { mapStores } from "pinia";
-import { useAppStore } from "../store";
+import { useAppStore, usePricesStore } from "../store";
 import openPricesApi from "../services/openPricesApi";
 import constants from "../constants";
 import date_utils from "../utils/date.js";
@@ -120,6 +120,9 @@ export default {
       priceList: [],
       priceTotal: null,
       pricePage: 0,
+      priceTotalRequestId: 0,
+      priceListVersion: 0,
+      priceListExhausted: false,
       priceLocationList: [],
       loading: false,
       // display
@@ -127,7 +130,7 @@ export default {
     };
   },
   computed: {
-    ...mapStores(useAppStore),
+    ...mapStores(useAppStore, usePricesStore),
     currentOrder() {
       return (
         this.$route.query[constants.ORDER_PARAM] ||
@@ -172,6 +175,11 @@ export default {
     },
   },
   watch: {
+    "pricesStore.lastDeletedPriceId"(priceId) {
+      if (priceId != null) {
+        this.removePrice(priceId);
+      }
+    },
     $route(newRoute, oldRoute) {
       // only called when query changes to avoid having an API call when the path changes
       if (
@@ -197,23 +205,37 @@ export default {
   },
   methods: {
     initPriceList() {
+      this.priceListVersion += 1;
+      this.priceTotalRequestId += 1;
       this.priceList = [];
       this.priceTotal = null;
       this.pricePage = 0;
+      this.priceListExhausted = false;
       this.priceLocationList = [];
       this.getPrices();
     },
     getPrices() {
-      if (this.priceTotal != null && this.priceList.length >= this.priceTotal)
+      if (
+        this.priceListExhausted ||
+        (this.priceTotal != null && this.priceList.length >= this.priceTotal)
+      )
         return;
+      const listVersion = this.priceListVersion;
+      const requestId = ++this.priceTotalRequestId;
       this.loading = true;
       this.pricePage += 1;
       return openPricesApi
         .getPrices(this.getPricesParams)
         .then((data) => {
-          if (!data.items) return;
+          if (listVersion !== this.priceListVersion) return;
+          if (requestId === this.priceTotalRequestId && data?.total != null) {
+            this.priceTotal = data.total;
+          }
+          if (!data.items?.length) {
+            this.priceListExhausted = true;
+            return;
+          }
           this.priceList.push(...data.items);
-          this.priceTotal = data.total;
           data.items.forEach((price) => {
             if (price.location) {
               utils.addObjectToArray(this.priceLocationList, price.location);
@@ -221,7 +243,24 @@ export default {
           });
         })
         .finally(() => {
-          this.loading = false;
+          if (listVersion === this.priceListVersion) {
+            this.loading = false;
+          }
+        });
+    },
+    refreshPriceTotal() {
+      const requestId = ++this.priceTotalRequestId;
+      return openPricesApi
+        .getPrices({ ...this.getPricesParams, page: 1, size: 1 })
+        .then((data) => {
+          if (requestId === this.priceTotalRequestId && data?.total != null) {
+            this.priceTotal = data.total;
+          }
+        })
+        .catch(() => {
+          if (requestId === this.priceTotalRequestId) {
+            this.priceTotal = null;
+          }
         });
     },
     updateFilterList(newFilterList) {
@@ -280,6 +319,19 @@ export default {
         },
       });
       // this.initPriceList() will NOT be called in watch $route
+    },
+    removePrice(priceId) {
+      const index = this.priceList.findIndex((price) => price.id === priceId);
+      if (index !== -1) {
+        this.priceList.splice(index, 1);
+        this.priceLocationList = [];
+        this.priceList.forEach((price) => {
+          if (price.location) {
+            utils.addObjectToArray(this.priceLocationList, price.location);
+          }
+        });
+        this.refreshPriceTotal();
+      }
     },
     // eslint-disable-next-line no-unused-vars
     handleScroll(event) {

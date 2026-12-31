@@ -101,7 +101,7 @@
       <v-row class="mt-0" :dense="$vuetify.display.xs">
         <v-col
           v-for="price in categoryPriceList"
-          :key="price"
+          :key="price.id"
           cols="12"
           sm="6"
           md="4"
@@ -127,6 +127,8 @@
 
 <script>
 import { defineAsyncComponent } from "vue";
+import { mapStores } from "pinia";
+import { usePricesStore } from "../store";
 import constants from "../constants";
 import openPricesApi from "../services/openPricesApi";
 import date_utils from "../utils/date.js";
@@ -170,10 +172,14 @@ export default {
       categoryPriceList: [],
       categoryPriceTotal: null,
       categoryPricePage: 0,
+      categoryPriceTotalRequestId: 0,
+      categoryPriceListVersion: 0,
+      categoryPriceListExhausted: false,
       priceLoading: false,
     };
   },
   computed: {
+    ...mapStores(usePricesStore),
     currentTab: {
       get() {
         return (
@@ -252,6 +258,11 @@ export default {
     },
   },
   watch: {
+    "pricesStore.lastDeletedPriceId"(priceId) {
+      if (priceId != null) {
+        this.removePrice(priceId);
+      }
+    },
     $route(newRoute, oldRoute) {
       if (
         oldRoute &&
@@ -295,9 +306,12 @@ export default {
       this.getCategoryProducts();
     },
     initPrices() {
+      this.categoryPriceListVersion += 1;
+      this.categoryPriceTotalRequestId += 1;
       this.categoryPriceList = [];
       this.categoryPriceTotal = null;
       this.categoryPricePage = 0;
+      this.categoryPriceListExhausted = false;
       this.getCategoryPrices();
     },
     getCategoryProducts() {
@@ -321,21 +335,53 @@ export default {
     },
     getCategoryPrices() {
       if (
-        this.categoryPriceTotal != null &&
-        this.categoryPriceList.length >= this.categoryPriceTotal
+        this.categoryPriceListExhausted ||
+        (this.categoryPriceTotal != null &&
+          this.categoryPriceList.length >= this.categoryPriceTotal)
       )
         return;
+      const listVersion = this.categoryPriceListVersion;
+      const requestId = ++this.categoryPriceTotalRequestId;
       this.priceLoading = true;
       this.categoryPricePage += 1;
       return openPricesApi
         .getPrices(this.getPricesParams)
         .then((data) => {
-          if (!data.items) return;
+          if (listVersion !== this.categoryPriceListVersion) return;
+          if (
+            requestId === this.categoryPriceTotalRequestId &&
+            data?.total != null
+          ) {
+            this.categoryPriceTotal = data.total;
+          }
+          if (!data.items?.length) {
+            this.categoryPriceListExhausted = true;
+            return;
+          }
           this.categoryPriceList.push(...data.items);
-          this.categoryPriceTotal = data.total;
         })
         .finally(() => {
-          this.priceLoading = false;
+          if (listVersion === this.categoryPriceListVersion) {
+            this.priceLoading = false;
+          }
+        });
+    },
+    refreshCategoryPriceTotal() {
+      const requestId = ++this.categoryPriceTotalRequestId;
+      return openPricesApi
+        .getPrices({ ...this.getPricesParams, page: 1, size: 1 })
+        .then((data) => {
+          if (
+            requestId === this.categoryPriceTotalRequestId &&
+            data?.total != null
+          ) {
+            this.categoryPriceTotal = data.total;
+          }
+        })
+        .catch(() => {
+          if (requestId === this.categoryPriceTotalRequestId) {
+            this.categoryPriceTotal = null;
+          }
         });
     },
     updateFilterList(newFilterList) {
@@ -379,6 +425,15 @@ export default {
         ),
       });
       // this.initPrices() will be called in watch $route
+    },
+    removePrice(priceId) {
+      const index = this.categoryPriceList.findIndex(
+        (price) => price.id === priceId,
+      );
+      if (index !== -1) {
+        this.categoryPriceList.splice(index, 1);
+        this.refreshCategoryPriceTotal();
+      }
     },
     // eslint-disable-next-line no-unused-vars
     handleScroll(event) {

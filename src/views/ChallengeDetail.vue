@@ -210,7 +210,7 @@
     </v-col>
     <v-col
       v-for="price in displayedPriceList"
-      :key="price"
+      :key="price.id"
       cols="12"
       sm="6"
       md="4"
@@ -245,7 +245,7 @@
 <script>
 import { defineAsyncComponent } from "vue";
 import { mapStores } from "pinia";
-import { useAppStore } from "../store";
+import { useAppStore, usePricesStore } from "../store";
 import openPricesApi from "../services/openPricesApi";
 
 export default {
@@ -284,10 +284,12 @@ export default {
       loading: false,
       challenge: null,
       helpPanel: 0,
+      priceStatsRequestId: 0,
+      userPriceStatsRequestId: 0,
     };
   },
   computed: {
-    ...mapStores(useAppStore),
+    ...mapStores(useAppStore, usePricesStore),
     username() {
       return this.appStore.user.username;
     },
@@ -304,6 +306,13 @@ export default {
     },
     displayedPriceList() {
       return this.challenge?.latestContributions.slice(0, 10) || [];
+    },
+  },
+  watch: {
+    "pricesStore.lastDeletedPriceId"(priceId) {
+      if (priceId != null) {
+        this.removePrice(priceId);
+      }
     },
   },
   mounted() {
@@ -334,11 +343,17 @@ export default {
         });
     },
     getStats() {
+      const priceStatsRequestId = ++this.priceStatsRequestId;
       this.loading = true;
       openPricesApi
         .getPriceStats(this.defaultParams)
         .then((data) => {
-          this.challenge.numberOfContributions = data.price__count;
+          if (
+            priceStatsRequestId === this.priceStatsRequestId &&
+            this.challenge
+          ) {
+            this.challenge.numberOfContributions = data.price__count;
+          }
         })
         .finally(() => {
           this.loading = false;
@@ -351,10 +366,16 @@ export default {
         });
 
       if (this.username) {
+        const userPriceStatsRequestId = ++this.userPriceStatsRequestId;
         openPricesApi
           .getPriceStats({ ...this.defaultParams, owner: this.username })
           .then((data) => {
-            this.challenge.userContributions = data.price__count;
+            if (
+              userPriceStatsRequestId === this.userPriceStatsRequestId &&
+              this.challenge
+            ) {
+              this.challenge.userContributions = data.price__count;
+            }
           });
         openPricesApi
           .getProofs({ ...this.defaultParams, owner: this.username, size: 1 })
@@ -362,6 +383,63 @@ export default {
             this.challenge.userProofContributions = data.total;
           });
       }
+    },
+    refreshPriceStats(includeUserStats = false) {
+      const priceStatsRequestId = ++this.priceStatsRequestId;
+      openPricesApi
+        .getPriceStats(this.defaultParams)
+        .then((data) => {
+          if (
+            priceStatsRequestId === this.priceStatsRequestId &&
+            this.challenge &&
+            data?.price__count != null
+          ) {
+            this.challenge.numberOfContributions = data.price__count;
+          }
+        })
+        .catch(() => {
+          if (
+            priceStatsRequestId === this.priceStatsRequestId &&
+            this.challenge
+          ) {
+            this.challenge.numberOfContributions = null;
+          }
+        });
+
+      if (includeUserStats && this.username) {
+        const userPriceStatsRequestId = ++this.userPriceStatsRequestId;
+        openPricesApi
+          .getPriceStats({ ...this.defaultParams, owner: this.username })
+          .then((data) => {
+            if (
+              userPriceStatsRequestId === this.userPriceStatsRequestId &&
+              this.challenge &&
+              data?.price__count != null
+            ) {
+              this.challenge.userContributions = data.price__count;
+            }
+          })
+          .catch(() => {
+            if (
+              userPriceStatsRequestId === this.userPriceStatsRequestId &&
+              this.challenge
+            ) {
+              this.challenge.userContributions = null;
+            }
+          });
+      }
+    },
+    removePrice(priceId) {
+      if (!this.challenge?.latestContributions) return;
+      const index = this.challenge.latestContributions.findIndex(
+        (price) => price.id === priceId,
+      );
+      if (index === -1) return;
+      const [removedPrice] = this.challenge.latestContributions.splice(
+        index,
+        1,
+      );
+      this.refreshPriceStats(removedPrice.owner === this.username);
     },
     getLatestPrices() {
       openPricesApi

@@ -63,7 +63,7 @@
 <script>
 import { defineAsyncComponent } from "vue";
 import { mapStores } from "pinia";
-import { useAppStore } from "../store";
+import { useAppStore, usePricesStore } from "../store";
 import openPricesApi from "../services/openPricesApi";
 import error_utils from "../utils/error.js";
 
@@ -89,7 +89,7 @@ export default {
     };
   },
   computed: {
-    ...mapStores(useAppStore),
+    ...mapStores(useAppStore, usePricesStore),
     username() {
       return this.appStore.user.username;
     },
@@ -114,7 +114,7 @@ export default {
         // eslint-disable-next-line no-unused-vars
         .then((response) => {
           // if response.status == 204
-          this.removePriceCard();
+          this.pricesStore.removePrice(this.price.id);
           this.$emit("delete");
           this.close();
         })
@@ -124,9 +124,6 @@ export default {
         .finally(() => {
           this.loading = false;
         });
-    },
-    removePriceCard() {
-      document.getElementById(`price_${this.price.id}`)?.remove();
     },
     close() {
       this.$emit("close");

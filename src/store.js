@@ -36,6 +36,7 @@ export const useAppStore = defineStore("app", {
     stats: {
       total: null, // see openPricesApi.getStats
       today: null, // see openPricesApi.getTodayStats
+      todayVersion: 0,
     },
   }),
   getters: {
@@ -188,15 +189,40 @@ export const useAppStore = defineStore("app", {
     setTotalStats(totalStats) {
       this.stats = { ...this.stats, total: totalStats };
     },
-    setTodayStats(todayStats) {
+    setTodayStats(todayStats, expectedVersion = null) {
+      const currentVersion = this.stats?.todayVersion || 0;
+      if (expectedVersion != null && expectedVersion !== currentVersion) {
+        return;
+      }
       this.stats = {
         ...this.stats,
         today: { ...todayStats, fetched_at: Date.now() },
+        todayVersion: currentVersion,
+      };
+    },
+    clearTodayStats() {
+      this.stats = {
+        ...this.stats,
+        today: null,
+        todayVersion: (this.stats?.todayVersion || 0) + 1,
       };
     },
   },
   // pinia-plugin-persistedstate
   persist: {
     storage: localStorage,
+  },
+});
+
+export const usePricesStore = defineStore("prices", {
+  state: () => ({
+    lastDeletedPriceId: null,
+    deleteSuccessMessage: false,
+  }),
+  actions: {
+    removePrice(priceId) {
+      this.lastDeletedPriceId = priceId;
+      this.deleteSuccessMessage = true;
+    },
   },
 });

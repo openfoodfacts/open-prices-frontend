@@ -52,7 +52,7 @@
       <v-row :dense="$vuetify.display.xs">
         <v-col
           v-for="price in displayedPriceList"
-          :key="price"
+          :key="price.id"
           cols="12"
           sm="6"
           md="4"
@@ -107,7 +107,7 @@
       <v-row :dense="$vuetify.display.xs">
         <v-col
           v-for="price in displayedPriceList"
-          :key="price"
+          :key="price.id"
           cols="12"
           sm="6"
           md="4"
@@ -162,7 +162,7 @@
       <v-row :dense="$vuetify.display.xs">
         <v-col
           v-for="price in displayedPriceList"
-          :key="price"
+          :key="price.id"
           cols="12"
           sm="6"
           md="4"
@@ -199,7 +199,7 @@
 <script>
 import { defineAsyncComponent } from "vue";
 import { mapStores } from "pinia";
-import { useAppStore } from "../store";
+import { useAppStore, usePricesStore } from "../store";
 import openPricesApi from "../services/openPricesApi";
 import constants from "../constants";
 import date_utils from "../utils/date.js";
@@ -234,6 +234,11 @@ export default {
       userCommunityProofCount: null,
       userTodayCommunityProofCount: 0,
       userCommunityPriceList: [],
+      priceCountRequestIds: {
+        all: { total: 0, today: 0 },
+        consumption: { total: 0, today: 0 },
+        community: { total: 0, today: 0 },
+      },
       loading: false,
       // config
       currentTab: null, // see mounted  // 'all' | 'consumption' | 'community'
@@ -241,7 +246,7 @@ export default {
     };
   },
   computed: {
-    ...mapStores(useAppStore),
+    ...mapStores(useAppStore, usePricesStore),
     username() {
       return this.appStore.user.username;
     },
@@ -293,6 +298,11 @@ export default {
     },
   },
   watch: {
+    "pricesStore.lastDeletedPriceId"(priceId) {
+      if (priceId != null) {
+        this.removePrice(priceId);
+      }
+    },
     // eslint-disable-next-line no-unused-vars
     currentTab(newTab, oldTab) {
       this.$router.push({ query: { [constants.TAB_PARAM]: newTab } });
@@ -328,64 +338,126 @@ export default {
       this.getUserPrices();
       this.getUserProofCount();
     },
+    normalizePriceTab(tab) {
+      return Object.prototype.hasOwnProperty.call(
+        this.priceCountRequestIds,
+        tab,
+      )
+        ? tab
+        : "all";
+    },
+    setUserPriceCount(tab, value, today = false) {
+      if (today) {
+        if (tab === "consumption") {
+          this.userTodayConsumptionPriceCount = value;
+        } else if (tab === "community") {
+          this.userTodayCommunityPriceCount = value;
+        } else {
+          this.userTodayPriceCount = value;
+        }
+      } else {
+        if (tab === "consumption") {
+          this.userConsumptionPriceCount = value;
+        } else if (tab === "community") {
+          this.userCommunityPriceCount = value;
+        } else {
+          this.userPriceCount = value;
+        }
+      }
+    },
     getUserPrices() {
+      const tab = this.normalizePriceTab(this.currentTab);
+      const totalRequestId = ++this.priceCountRequestIds[tab].total;
       this.loading = true;
       const params = { ...this.getPriceParams, size: 25 };
       return openPricesApi
         .getPrices(params)
         .then((data) => {
-          if (this.currentTab === "consumption") {
+          if (tab === "consumption") {
             this.userConsumptionPriceList = data.items;
-            this.userConsumptionPriceCount = data.total;
-          } else if (this.currentTab === "community") {
+          } else if (tab === "community") {
             this.userCommunityPriceList = data.items;
-            this.userCommunityPriceCount = data.total;
           } else {
             this.userPriceList = data.items;
-            this.userPriceCount = data.total;
+          }
+          if (totalRequestId === this.priceCountRequestIds[tab].total) {
+            this.setUserPriceCount(tab, data.total, false);
           }
           // check if the user added a price today
           if (
             data.items.length &&
             data.items[0].created > date_utils.currentLocalStartOfDay()
           ) {
-            this.getUserPriceCount(true);
+            this.getUserPriceCount(true, tab);
           }
         })
         .finally(() => {
           this.loading = false;
         });
     },
-    getUserPriceCount(today = false) {
-      this.loading = true;
-      const params = { ...this.getPriceParams, size: 1 };
+    getUserPriceCount(
+      today = false,
+      tab = this.currentTab,
+      showLoading = true,
+    ) {
+      const targetTab = this.normalizePriceTab(tab);
+      const countType = today ? "today" : "total";
+      const requestId = ++this.priceCountRequestIds[targetTab][countType];
+      if (showLoading) {
+        this.loading = true;
+      }
+      const params = { owner: this.username, size: 1 };
+      if (targetTab !== "all") {
+        params.kind = targetTab.toUpperCase();
+      }
       if (today) {
         params.created__gte = date_utils.currentLocalStartOfDay();
       }
       return openPricesApi
         .getPrices(params)
         .then((data) => {
-          if (today) {
-            if (this.currentTab === "consumption") {
-              this.userTodayConsumptionPriceCount = data.total;
-            } else if (this.currentTab === "community") {
-              this.userTodayCommunityPriceCount = data.total;
-            } else {
-              this.userTodayPriceCount = data.total;
-            }
-          } else {
-            if (this.currentTab === "consumption") {
-              this.userConsumptionPriceCount = data.total;
-            } else if (this.currentTab === "community") {
-              this.userCommunityPriceCount = data.total;
-            } else {
-              this.userPriceCount = data.total;
-            }
+          if (
+            requestId !== this.priceCountRequestIds[targetTab][countType] ||
+            data?.total == null
+          ) {
+            return;
           }
+          this.setUserPriceCount(targetTab, data.total, today);
+        })
+        .catch((error) => {
+          if (
+            !showLoading &&
+            requestId === this.priceCountRequestIds[targetTab][countType]
+          ) {
+            this.setUserPriceCount(targetTab, today ? 0 : null, today);
+            return;
+          }
+          throw error;
         })
         .finally(() => {
-          this.loading = false;
+          if (showLoading) {
+            this.loading = false;
+          }
         });
+    },
+    removePrice(priceId) {
+      const todayStartMs = new Date(
+        date_utils.currentLocalStartOfDay(),
+      ).getTime();
+      const targets = [
+        ["all", "userPriceList"],
+        ["consumption", "userConsumptionPriceList"],
+        ["community", "userCommunityPriceList"],
+      ];
+      targets.forEach(([tabKey, listKey]) => {
+        const index = this[listKey].findIndex((price) => price.id === priceId);
+        if (index === -1) return;
+        const [removedPrice] = this[listKey].splice(index, 1);
+        this.getUserPriceCount(false, tabKey, false).catch(() => {});
+        if (new Date(removedPrice.created).getTime() >= todayStartMs) {
+          this.getUserPriceCount(true, tabKey, false).catch(() => {});
+        }
+      });
     },
     getUserProofCount(today = false) {
       this.loading = true;

@@ -96,7 +96,7 @@
       <v-row class="mt-0" :dense="$vuetify.display.xs">
         <v-col
           v-for="price in labelPriceList"
-          :key="price"
+          :key="price.id"
           cols="12"
           sm="6"
           md="4"
@@ -122,6 +122,8 @@
 
 <script>
 import { defineAsyncComponent } from "vue";
+import { mapStores } from "pinia";
+import { usePricesStore } from "../store";
 import constants from "../constants";
 import openPricesApi from "../services/openPricesApi";
 import date_utils from "../utils/date.js";
@@ -165,10 +167,14 @@ export default {
       labelPriceList: [],
       labelPriceTotal: null,
       labelPricePage: 0,
+      labelPriceTotalRequestId: 0,
+      labelPriceListVersion: 0,
+      labelPriceListExhausted: false,
       priceLoading: false,
     };
   },
   computed: {
+    ...mapStores(usePricesStore),
     currentTab: {
       get() {
         return (
@@ -247,6 +253,11 @@ export default {
     },
   },
   watch: {
+    "pricesStore.lastDeletedPriceId"(priceId) {
+      if (priceId != null) {
+        this.removePrice(priceId);
+      }
+    },
     $route(newRoute, oldRoute) {
       if (
         oldRoute &&
@@ -290,9 +301,12 @@ export default {
       this.getLabelProducts();
     },
     initPrices() {
+      this.labelPriceListVersion += 1;
+      this.labelPriceTotalRequestId += 1;
       this.labelPriceList = [];
       this.labelPriceTotal = null;
       this.labelPricePage = 0;
+      this.labelPriceListExhausted = false;
       this.getLabelPrices();
     },
     getLabelProducts() {
@@ -316,21 +330,53 @@ export default {
     },
     getLabelPrices() {
       if (
-        this.labelPriceTotal != null &&
-        this.labelPriceList.length >= this.labelPriceTotal
+        this.labelPriceListExhausted ||
+        (this.labelPriceTotal != null &&
+          this.labelPriceList.length >= this.labelPriceTotal)
       )
         return;
+      const listVersion = this.labelPriceListVersion;
+      const requestId = ++this.labelPriceTotalRequestId;
       this.priceLoading = true;
       this.labelPricePage += 1;
       return openPricesApi
         .getPrices(this.getPricesParams)
         .then((data) => {
-          if (!data.items) return;
+          if (listVersion !== this.labelPriceListVersion) return;
+          if (
+            requestId === this.labelPriceTotalRequestId &&
+            data?.total != null
+          ) {
+            this.labelPriceTotal = data.total;
+          }
+          if (!data.items?.length) {
+            this.labelPriceListExhausted = true;
+            return;
+          }
           this.labelPriceList.push(...data.items);
-          this.labelPriceTotal = data.total;
         })
         .finally(() => {
-          this.priceLoading = false;
+          if (listVersion === this.labelPriceListVersion) {
+            this.priceLoading = false;
+          }
+        });
+    },
+    refreshLabelPriceTotal() {
+      const requestId = ++this.labelPriceTotalRequestId;
+      return openPricesApi
+        .getPrices({ ...this.getPricesParams, page: 1, size: 1 })
+        .then((data) => {
+          if (
+            requestId === this.labelPriceTotalRequestId &&
+            data?.total != null
+          ) {
+            this.labelPriceTotal = data.total;
+          }
+        })
+        .catch(() => {
+          if (requestId === this.labelPriceTotalRequestId) {
+            this.labelPriceTotal = null;
+          }
         });
     },
     updateFilterList(newFilterList) {
@@ -374,6 +420,15 @@ export default {
         ),
       });
       // this.initPrices() will be called in watch $route
+    },
+    removePrice(priceId) {
+      const index = this.labelPriceList.findIndex(
+        (price) => price.id === priceId,
+      );
+      if (index !== -1) {
+        this.labelPriceList.splice(index, 1);
+        this.refreshLabelPriceTotal();
+      }
     },
     // eslint-disable-next-line no-unused-vars
     handleScroll(event) {
