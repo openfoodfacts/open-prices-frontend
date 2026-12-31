@@ -307,6 +307,7 @@ export default {
         if (!Array.isArray(newProofImageList)) {
           newProofImageList = [newProofImageList];
         }
+        this.revokeAllPreviewUrls();
         this.proofImagePreviewErrorList = [];
         this.proofImagePreviewList = newProofImageList.map((proofImage) =>
           this.getLocalProofUrl(proofImage),
@@ -315,6 +316,9 @@ export default {
       },
       // deep: true
     },
+  },
+  beforeUnmount() {
+    this.revokeAllPreviewUrls();
   },
   methods: {
     anonymizeReceipt() {
@@ -336,11 +340,13 @@ export default {
         this.clearProof();
       } else {
         this.proofImageList.splice(index, 1);
-        this.proofImagePreviewList.splice(index, 1);
+        const [removedUrl] = this.proofImagePreviewList.splice(index, 1);
+        this.revokePreviewUrl(removedUrl);
         this.$emit("proofList", this.proofImageList);
       }
     },
     clearProof() {
+      this.revokeAllPreviewUrls();
       this.proofImageList = [];
       this.proofImagePreviewList = [];
       this.proofImageForm.proof_id = null;
@@ -370,6 +376,14 @@ export default {
         return proof_utils.getImageFullUrl(blob.image_thumb_path);
       }
       return URL.createObjectURL(blob);
+    },
+    revokePreviewUrl(url) {
+      if (typeof url === "string" && url.startsWith("blob:")) {
+        URL.revokeObjectURL(url);
+      }
+    },
+    revokeAllPreviewUrls() {
+      this.proofImagePreviewList.forEach((url) => this.revokePreviewUrl(url));
     },
   },
 };
