@@ -1,6 +1,16 @@
 name: Linting & e2e tests (disabled)
 
-on: push
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   lint-and-test:
@@ -8,17 +18,20 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
-      # Install npm dependencies, cache them correctly
-      - name: Cypress run
-        uses: cypress-io/github-action@v7.4.10
+      - name: Setup Node.js
+        uses: actions/setup-node@v7.1.0
         with:
-          # just perform install
-          runTests: false
+          node-version: 20
+          cache: "yarn"
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
       - name: Lint with ESLint
         run: yarn lint
       - name: Check formatting with Prettier
         if: success() || failure()
         run: yarn format:check
+      - name: Build with Vite
+        run: yarn build
       # Disabled? tests are not up to date...
       # - name: Run e2e tests
       #   uses: cypress-io/github-action@v6
