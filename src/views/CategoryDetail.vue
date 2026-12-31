@@ -348,14 +348,17 @@ export default {
         .getPrices(this.getPricesParams)
         .then((data) => {
           if (listVersion !== this.categoryPriceListVersion) return;
+          if (
+            requestId === this.categoryPriceTotalRequestId &&
+            data?.total != null
+          ) {
+            this.categoryPriceTotal = data.total;
+          }
           if (!data.items?.length) {
             this.categoryPriceListExhausted = true;
             return;
           }
           this.categoryPriceList.push(...data.items);
-          if (requestId === this.categoryPriceTotalRequestId) {
-            this.categoryPriceTotal = data.total;
-          }
         })
         .finally(() => {
           if (listVersion === this.categoryPriceListVersion) {

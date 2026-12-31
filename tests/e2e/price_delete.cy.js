@@ -163,4 +163,150 @@ describe("Price deletion", () => {
     cy.contains("Price deleted!").should("be.visible");
     cy.contains("Price not found").should("be.visible");
   });
+
+  it("applies zero total when the initial prices response is empty", () => {
+    cy.intercept("GET", "**/api/v1/prices?*", {
+      body: {
+        items: [],
+        total: 0,
+        page: 1,
+        size: 25,
+        pages: 0,
+      },
+    }).as("emptyPrices");
+
+    visitAsUser("/prices");
+    cy.wait("@emptyPrices");
+    cy.get('[data-name="price-card"]').should("have.length", 0);
+    cy.contains(".v-chip", "0 prices").should("be.visible");
+  });
+
+  it("invalidates the displayed total when count reconciliation fails after deletion", () => {
+    let failRefresh = false;
+    cy.fixture("prices.json").then((pricesFixture) => {
+      cy.intercept("GET", "**/api/v1/prices?*", (req) => {
+        if (req.query.size === "1" && failRefresh) {
+          req.reply({
+            statusCode: 500,
+            body: { detail: "Server error" },
+          });
+          return;
+        }
+        req.reply({
+          body: {
+            ...pricesFixture,
+            items: [pricesFixture.items[0]],
+            total: 1,
+          },
+        });
+      }).as("prices");
+    });
+    cy.intercept("DELETE", "**/api/v1/prices/759?*", (req) => {
+      failRefresh = true;
+      req.reply({
+        statusCode: 204,
+        body: "",
+      });
+    }).as("deletePrice");
+
+    visitAsUser("/prices");
+    cy.wait("@prices");
+    cy.contains(".v-chip", "1 / 1").should("be.visible");
+
+    cy.get("#price_759").find(".mdi-dots-vertical").closest("button").click();
+    cy.contains(".v-list-item", "Delete").click({ scrollBehavior: false });
+    cy.get(".v-dialog").contains("button", "Delete").click();
+
+    cy.wait("@deletePrice");
+    cy.wait("@prices");
+    cy.get("#price_759").should("not.exist");
+    cy.contains(".v-chip", "0 / 1").should("not.exist");
+    cy.contains(".v-chip", "1 prices").should("not.exist");
+  });
+
+  it("prevents a pending pre-deletion today stats request from overwriting the refreshed cache on Home", () => {
+    let statsCallCount = 0;
+
+    cy.fixture("prices.json").then((pricesFixture) => {
+      cy.intercept("GET", "**/api/v1/prices?*", (req) => {
+        if (req.query.size === "1") {
+          req.reply({
+            body: {
+              ...pricesFixture,
+              items: [pricesFixture.items[0]],
+              total: 9,
+            },
+          });
+          return;
+        }
+        req.reply({
+          body: {
+            ...pricesFixture,
+            items: [pricesFixture.items[0]],
+            total: 10,
+          },
+        });
+      }).as("prices");
+    });
+    cy.intercept("GET", "**/api/v1/challenges*", {
+      body: { items: [], total: 0 },
+    }).as("challenges");
+    cy.intercept("GET", "**/api/v1/stats*", {
+      body: {
+        price_count: 10,
+        proof_count: 5,
+        location_with_price_count: 3,
+        user_with_price_count: 2,
+        updated: "2026-12-31T00:00:00Z",
+      },
+    }).as("totalStats");
+    cy.intercept("GET", "**/api/v1/stats/today?*", (req) => {
+      statsCallCount += 1;
+      const createdGte = req.query.created__gte || "2026-12-31T00:00:00.000Z";
+      if (statsCallCount === 1) {
+        req.reply({
+          delay: 2500,
+          body: {
+            price_count: 5,
+            proof_count: 2,
+            location_with_price_count: 1,
+            user_with_price_count: 1,
+            created__gte: createdGte,
+          },
+        });
+        return;
+      }
+      req.reply({
+        body: {
+          price_count: 4,
+          proof_count: 2,
+          location_with_price_count: 1,
+          user_with_price_count: 1,
+          created__gte: createdGte,
+        },
+      });
+    }).as("todayStats");
+    cy.intercept("DELETE", "**/api/v1/prices/759?*", {
+      statusCode: 204,
+      body: "",
+    }).as("deletePrice");
+
+    visitAsUser("/");
+    cy.wait("@prices");
+    cy.get("#price_759").find(".mdi-dots-vertical").closest("button").click();
+    cy.contains(".v-list-item", "Delete").click({ scrollBehavior: false });
+    cy.get(".v-dialog").contains("button", "Delete").click();
+
+    cy.wait("@deletePrice");
+    cy.wait("@todayStats");
+    cy.wait("@todayStats");
+    cy.contains(".v-card", "Prices").contains("+4").should("be.visible");
+    cy.contains(".v-card", "Prices").contains("+5").should("not.exist");
+    cy.get('a[href="/prices"]').first().click();
+    cy.location("pathname").should("eq", "/prices");
+    cy.go("back");
+    cy.location("pathname").should("eq", "/");
+    cy.contains(".v-card", "Prices").contains("+4").should("be.visible");
+    cy.contains(".v-card", "Prices").contains("+5").should("not.exist");
+  });
 });

@@ -349,6 +349,9 @@ export default {
         .getPrices(this.getPricesParams)
         .then((data) => {
           if (listVersion !== this.priceListVersion) return;
+          if (requestId === this.priceTotalRequestId && data?.total != null) {
+            this.priceTotal = data.total;
+          }
           if (!data.items?.length) {
             this.priceListExhausted = true;
             return;
@@ -356,9 +359,6 @@ export default {
           this.priceList.push(...data.items);
           if (!this.productIsCategory && !this.namedPrice) {
             this.namedPrice = price_utils.findPriceWithProductName(data.items);
-          }
-          if (requestId === this.priceTotalRequestId) {
-            this.priceTotal = data.total;
           }
           data.items.forEach((price) => {
             if (price.location) {

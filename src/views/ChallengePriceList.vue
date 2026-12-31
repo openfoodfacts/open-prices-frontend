@@ -190,14 +190,14 @@ export default {
         .getPrices(this.getPricesParams)
         .then((data) => {
           if (listVersion !== this.priceListVersion) return;
+          if (requestId === this.priceTotalRequestId && data?.total != null) {
+            this.priceTotal = data.total;
+          }
           if (!data.items?.length) {
             this.priceListExhausted = true;
             return;
           }
           this.priceList.push(...data.items);
-          if (requestId === this.priceTotalRequestId) {
-            this.priceTotal = data.total;
-          }
         })
         .finally(() => {
           if (listVersion === this.priceListVersion) {
