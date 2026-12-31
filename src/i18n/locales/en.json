@@ -647,6 +647,8 @@
 	"CreateOffProduct": {
 		"SelectUnknownProduct": "Select unknown product",
 		"SelectUnknownProductGuide": "Or select an unknown product to add",
+		"CategorySuggestionsError": "Category suggestions could not be loaded. You can still add categories manually.",
+		"NoCategorySuggestions": "No suggestions available. You can still add a category manually.",
 		"CountriesWhereSold": "Countries where sold",
 		"CreateNewProduct": "Create a new product",
 		"CreateProduct": "Create product",
