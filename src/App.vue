@@ -10,12 +10,14 @@
     </v-main>
 
     <Footer />
+
+    <GlobalToastSnackbar />
   </v-app>
 </template>
 
 <script>
 import { useTheme } from "vuetify";
-import { defineComponent } from "vue";
+import { defineAsyncComponent, defineComponent } from "vue";
 import Header from "./components/Header.vue";
 import Footer from "./components/Footer.vue";
 import Breadcrumbs from "./components/Breadcrumbs.vue";
@@ -27,6 +29,9 @@ export default defineComponent({
     Header,
     Footer,
     Breadcrumbs,
+    GlobalToastSnackbar: defineAsyncComponent(
+      () => import("./components/GlobalToastSnackbar.vue"),
+    ),
   },
   data() {
     return {

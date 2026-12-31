@@ -5,6 +5,12 @@
     </v-col>
   </v-row>
 
+  <v-row v-if="error && !loading" class="mt-0">
+    <v-col>
+      <ErrorBanner :error="error" @retry="getBadges" />
+    </v-col>
+  </v-row>
+
   <v-row class="mt-0" :dense="$vuetify.display.xs">
     <v-col
       v-for="userBadge in userBadgeList"
@@ -43,6 +49,9 @@ export default {
     BadgeCard: defineAsyncComponent(
       () => import("../components/BadgeCard.vue"),
     ),
+    ErrorBanner: defineAsyncComponent(
+      () => import("../components/ErrorBanner.vue"),
+    ),
   },
   data() {
     return {
@@ -52,6 +61,7 @@ export default {
       userBadgeTotal: null,
       userBadgePage: 0,
       loading: false,
+      error: null,
     };
   },
   computed: {
@@ -82,6 +92,7 @@ export default {
       )
         return;
       this.loading = true;
+      this.error = null;
       this.userBadgePage += 1;
       openPricesApi
         .getUserBadges(this.username, this.getUserBadgesParams)
@@ -90,13 +101,22 @@ export default {
           this.userBadgeList.push(...data.items);
           this.userBadgeTotal = data.total;
         })
+        .catch((error) => {
+          this.userBadgePage -= 1;
+          this.error = error;
+          console.error(error);
+        })
         .finally(() => {
           this.loading = false;
         });
     },
     // eslint-disable-next-line no-unused-vars
     handleScroll(event) {
-      if (utils.getDocumentScrollPercentage() > 90) {
+      if (
+        !this.loading &&
+        !this.error &&
+        utils.getDocumentScrollPercentage() > 90
+      ) {
         this.getBadges();
       }
     },

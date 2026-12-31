@@ -22,6 +22,57 @@
             </template>
           </v-col>
         </v-row>
+        <ErrorBanner
+          v-if="draftUploadError"
+          class="mb-3"
+          :error="draftUploadError"
+          :loading="loading"
+          @retry="finalizeDraftProof(receiptDraftProof)"
+        />
+        <v-alert
+          v-if="failedProofList.length"
+          type="error"
+          variant="tonal"
+          border="start"
+          role="alert"
+          data-name="proof-upload-failed-alert"
+          class="mb-3"
+        >
+          <div class="text-subtitle-2 font-weight-bold mb-2">
+            {{ $t("ProofAdd.ProofUploadFailedTitle") }}
+          </div>
+          <div
+            v-for="(failedItem, index) in failedProofList"
+            :key="`${failedItem.file.name}-${index}`"
+            class="d-flex flex-column flex-sm-row align-start align-sm-center justify-space-between ga-2 mb-2"
+            data-name="proof-upload-failed-item"
+          >
+            <div>
+              <div class="text-body-2 font-weight-medium">
+                {{
+                  $t("ProofAdd.ProofUploadFailedItem", {
+                    filename: failedItem.file.name,
+                  })
+                }}
+              </div>
+              <div class="text-caption">
+                {{ getUploadErrorMessage(failedItem.error) }}
+              </div>
+            </div>
+            <v-btn
+              color="error"
+              variant="outlined"
+              size="small"
+              prepend-icon="mdi-refresh"
+              class="bg-surface flex-shrink-0"
+              :loading="failedItem.retrying"
+              data-name="proof-upload-retry-btn"
+              @click="retryFailedProof(index)"
+            >
+              {{ $t("Common.Retry") }}
+            </v-btn>
+          </div>
+        </v-alert>
         <ProofTypeInputRow
           :class="showTopAlertOrBanner ? 'mt-0' : ''"
           :proofTypeForm="proofForm"
@@ -140,6 +191,58 @@
   </v-card>
 
   <v-sheet v-else>
+    <v-alert
+      v-if="failedProofList.length && proofObjectList.length"
+      type="success"
+      variant="outlined"
+      density="compact"
+      class="mb-3"
+      :text="$t('Common.ProofUploadedCount', { count: proofObjectList.length })"
+    />
+    <v-alert
+      v-if="failedProofList.length"
+      type="error"
+      variant="tonal"
+      border="start"
+      role="alert"
+      data-name="proof-upload-failed-alert"
+      class="mb-3"
+    >
+      <div class="text-subtitle-2 font-weight-bold mb-2">
+        {{ $t("ProofAdd.ProofUploadFailedTitle") }}
+      </div>
+      <div
+        v-for="(failedItem, index) in failedProofList"
+        :key="`${failedItem.file.name}-${index}`"
+        class="d-flex flex-column flex-sm-row align-start align-sm-center justify-space-between ga-2 mb-2"
+        data-name="proof-upload-failed-item"
+      >
+        <div>
+          <div class="text-body-2 font-weight-medium">
+            {{
+              $t("ProofAdd.ProofUploadFailedItem", {
+                filename: failedItem.file.name,
+              })
+            }}
+          </div>
+          <div class="text-caption">
+            {{ getUploadErrorMessage(failedItem.error) }}
+          </div>
+        </div>
+        <v-btn
+          color="error"
+          variant="outlined"
+          size="small"
+          prepend-icon="mdi-refresh"
+          class="bg-surface flex-shrink-0"
+          :loading="failedItem.retrying"
+          data-name="proof-upload-retry-btn"
+          @click="retryFailedProof(index)"
+        >
+          {{ $t("Common.Retry") }}
+        </v-btn>
+      </div>
+    </v-alert>
     <ProofCard
       v-for="(proofObject, index) in proofObjectList"
       :key="index"
@@ -177,11 +280,15 @@ import { useAppStore } from "../store";
 import openPricesApi from "../services/openPricesApi";
 import constants from "../constants";
 import date_utils from "../utils/date.js";
+import error_utils from "../utils/error.js";
 import image_utils from "../utils/image.js";
 import proof_utils from "../utils/proof.js";
 
 export default {
   components: {
+    ErrorBanner: defineAsyncComponent(
+      () => import("../components/ErrorBanner.vue"),
+    ),
     ProofPriceTagAddMultiplePromoBanner: defineAsyncComponent(
       () => import("../components/ProofPriceTagAddMultiplePromoBanner.vue"),
     ),
@@ -266,6 +373,8 @@ export default {
       proofSuccessMessage: false,
       proofImageList: [], // images to upload
       proofObjectList: [], // images uploaded
+      failedProofList: [], // { file, error, retrying }
+      draftUploadError: null,
       loading: false,
       receiptDraftProof: null,
       showReceiptAnonymizeDialog: false,
@@ -428,8 +537,13 @@ export default {
           });
       }
     },
+    getUploadErrorMessage(error) {
+      return error_utils.getApiErrorMessage(error);
+    },
     uploadProofList() {
       this.step = 2;
+      this.failedProofList = [];
+      this.draftUploadError = null;
       if (this.receiptDraftProof) {
         this.finalizeDraftProof(this.receiptDraftProof);
         return;
@@ -445,22 +559,48 @@ export default {
                 }
               })
               .catch((error) => {
-                alert(`Error (${proofImage.name}): ${error.message}`);
-                console.log(error);
+                this.failedProofList.push({
+                  file: proofImage,
+                  error,
+                  retrying: false,
+                });
+                console.error(error);
               }),
           );
         }, Promise.resolve())
         .then(() => {
           this.loading = false;
           if (this.proofObjectList.length === 0) {
-            // all uploads failed: back to the form
+            // all uploads failed: back to the form with inline per-photo error & retry
             this.step = 1;
           } else if (this.proofObjectList.length < this.proofImageList.length) {
-            // some uploads failed: continue with the others
-            // (all uploaded: see the proofObjectList watcher)
+            // some uploads failed: keep card mounted on step 3 with inline retry for failed photos
+            // (all uploaded: see the proofObjectList watcher which emits done)
             this.step = 3;
-            this.$emit("done", this.proofObjectList.length);
           }
+        });
+    },
+    retryFailedProof(index) {
+      const failedItem = this.failedProofList[index];
+      if (!failedItem || failedItem.retrying) return;
+      failedItem.retrying = true;
+      this.uploadProof(failedItem.file)
+        .then((data) => {
+          if (data.id) {
+            this.failedProofList.splice(index, 1);
+            this.proofObjectList = this.proofObjectList.concat(data);
+            if (this.step === 1 && this.failedProofList.length === 0) {
+              this.step = 3;
+            }
+          }
+        })
+        .catch((error) => {
+          failedItem.error = error;
+          failedItem.retrying = false;
+          console.error(error);
+        })
+        .finally(() => {
+          this.loading = false;
         });
     },
     uploadProof(proofImage) {
@@ -477,6 +617,7 @@ export default {
     },
     finalizeDraftProof(proofDraft) {
       this.loading = true;
+      this.draftUploadError = null;
       openPricesApi
         .finalizeDraftProof(proofDraft.id, this.proofForm, this.$route.path)
         .then((data) => {
@@ -484,8 +625,8 @@ export default {
           this.proofObjectList = this.proofObjectList.concat(data);
         })
         .catch((error) => {
-          alert(`Error: ${error.message}`);
-          console.log(error);
+          this.draftUploadError = error;
+          console.error(error);
           this.loading = false;
           this.step = 1; // back to the form (the draft is kept)
         });

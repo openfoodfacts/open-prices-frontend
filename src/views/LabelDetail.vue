@@ -58,6 +58,12 @@
         </v-col>
       </v-row>
 
+      <v-row v-if="productError && !productLoading">
+        <v-col cols="12">
+          <ErrorBanner :error="productError" @retry="getLabelProducts" />
+        </v-col>
+      </v-row>
+
       <v-row v-if="productLoading">
         <v-col align="center">
           <v-progress-circular indeterminate :size="30" />
@@ -111,6 +117,12 @@
         </v-col>
       </v-row>
 
+      <v-row v-if="priceError && !priceLoading">
+        <v-col cols="12">
+          <ErrorBanner :error="priceError" @retry="getLabelPrices" />
+        </v-col>
+      </v-row>
+
       <v-row v-if="priceLoading">
         <v-col align="center">
           <v-progress-circular indeterminate :size="30" />
@@ -151,6 +163,9 @@ export default {
     PriceCard: defineAsyncComponent(
       () => import("../components/PriceCard.vue"),
     ),
+    ErrorBanner: defineAsyncComponent(
+      () => import("../components/ErrorBanner.vue"),
+    ),
   },
   data() {
     return {
@@ -162,10 +177,12 @@ export default {
       labelProductTotal: null,
       labelProductPage: 0,
       productLoading: false,
+      productError: null,
       labelPriceList: [],
       labelPriceTotal: null,
       labelPricePage: 0,
       priceLoading: false,
+      priceError: null,
     };
   },
   computed: {
@@ -287,12 +304,14 @@ export default {
       this.labelProductList = [];
       this.labelProductTotal = null;
       this.labelProductPage = 0;
+      this.productError = null;
       this.getLabelProducts();
     },
     initPrices() {
       this.labelPriceList = [];
       this.labelPriceTotal = null;
       this.labelPricePage = 0;
+      this.priceError = null;
       this.getLabelPrices();
     },
     getLabelProducts() {
@@ -302,6 +321,7 @@ export default {
       )
         return;
       this.productLoading = true;
+      this.productError = null;
       this.labelProductPage += 1;
       return openPricesApi
         .getProducts(this.getProductsParams)
@@ -309,6 +329,10 @@ export default {
           if (!data.items) return;
           this.labelProductList.push(...data.items);
           this.labelProductTotal = data.total;
+        })
+        .catch((error) => {
+          this.labelProductPage -= 1;
+          this.productError = error;
         })
         .finally(() => {
           this.productLoading = false;
@@ -321,6 +345,7 @@ export default {
       )
         return;
       this.priceLoading = true;
+      this.priceError = null;
       this.labelPricePage += 1;
       return openPricesApi
         .getPrices(this.getPricesParams)
@@ -328,6 +353,10 @@ export default {
           if (!data.items) return;
           this.labelPriceList.push(...data.items);
           this.labelPriceTotal = data.total;
+        })
+        .catch((error) => {
+          this.labelPricePage -= 1;
+          this.priceError = error;
         })
         .finally(() => {
           this.priceLoading = false;
@@ -379,9 +408,13 @@ export default {
     handleScroll(event) {
       if (utils.getDocumentScrollPercentage() > 90) {
         if (this.currentTab === "prices") {
-          this.getLabelPrices();
+          if (!this.priceLoading && !this.priceError) {
+            this.getLabelPrices();
+          }
         } else {
-          this.getLabelProducts();
+          if (!this.productLoading && !this.productError) {
+            this.getLabelProducts();
+          }
         }
       }
     },

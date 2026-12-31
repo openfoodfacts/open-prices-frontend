@@ -21,6 +21,12 @@
     </v-col>
   </v-row>
 
+  <v-row v-if="error && !loading" class="mt-0">
+    <v-col>
+      <ErrorBanner :error="error" @retry="getCountries" />
+    </v-col>
+  </v-row>
+
   <v-row class="mt-0" :dense="$vuetify.display.xs">
     <v-col
       v-for="country in countryList"
@@ -71,6 +77,9 @@ export default {
     CountryCard: defineAsyncComponent(
       () => import("../components/CountryCard.vue"),
     ),
+    ErrorBanner: defineAsyncComponent(
+      () => import("../components/ErrorBanner.vue"),
+    ),
   },
   data() {
     return {
@@ -78,6 +87,7 @@ export default {
       countryList: [],
       countryTotal: null,
       loading: false,
+      error: null,
     };
   },
   computed: {
@@ -112,6 +122,7 @@ export default {
     },
     getCountries() {
       this.loading = true;
+      this.error = null;
       return openPricesApi
         .getCountries()
         .then((data) => {
@@ -134,6 +145,10 @@ export default {
             data.reverse();
           }
           this.countryList = data;
+        })
+        .catch((error) => {
+          this.error = error;
+          console.error(error);
         })
         .finally(() => {
           this.loading = false;

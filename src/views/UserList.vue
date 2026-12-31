@@ -21,6 +21,12 @@
     </v-col>
   </v-row>
 
+  <v-row v-if="error && !loading" class="mt-0">
+    <v-col>
+      <ErrorBanner :error="error" @retry="getUsers" />
+    </v-col>
+  </v-row>
+
   <v-row class="mt-0" :dense="$vuetify.display.xs">
     <v-col v-for="user in userList" :key="user" cols="12" sm="6" md="4" xl="3">
       <UserCard :user="user" height="100%" />
@@ -55,6 +61,9 @@ export default {
     OrderMenu: defineAsyncComponent(
       () => import("../components/OrderMenu.vue"),
     ),
+    ErrorBanner: defineAsyncComponent(
+      () => import("../components/ErrorBanner.vue"),
+    ),
   },
   data() {
     return {
@@ -63,6 +72,7 @@ export default {
       userTotal: null,
       userPage: 0,
       loading: false,
+      error: null,
     };
   },
   computed: {
@@ -114,6 +124,7 @@ export default {
       if (this.userTotal != null && this.userList.length >= this.userTotal)
         return;
       this.loading = true;
+      this.error = null;
       this.userPage += 1;
       return openPricesApi
         .getUsers(this.getUsersParams)
@@ -121,6 +132,11 @@ export default {
           if (!data.items) return;
           this.userList.push(...data.items);
           this.userTotal = data.total;
+        })
+        .catch((error) => {
+          this.userPage -= 1;
+          this.error = error;
+          console.error(error);
         })
         .finally(() => {
           this.loading = false;
@@ -148,7 +164,11 @@ export default {
     },
     // eslint-disable-next-line no-unused-vars
     handleScroll(event) {
-      if (utils.getDocumentScrollPercentage() > 90) {
+      if (
+        !this.loading &&
+        !this.error &&
+        utils.getDocumentScrollPercentage() > 90
+      ) {
         this.getUsers();
       }
     },

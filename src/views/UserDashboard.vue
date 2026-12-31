@@ -1,4 +1,10 @@
 <template>
+  <v-row v-if="error && !loading">
+    <v-col cols="12">
+      <ErrorBanner :error="error" @retry="retryLoad" />
+    </v-col>
+  </v-row>
+
   <v-row v-if="user">
     <v-col cols="12" sm="6">
       <UserCard :user="user" readonly />
@@ -214,6 +220,9 @@ export default {
     PriceCard: defineAsyncComponent(
       () => import("../components/PriceCard.vue"),
     ),
+    ErrorBanner: defineAsyncComponent(
+      () => import("../components/ErrorBanner.vue"),
+    ),
   },
   data() {
     return {
@@ -235,6 +244,7 @@ export default {
       userTodayCommunityProofCount: 0,
       userCommunityPriceList: [],
       loading: false,
+      error: null,
       // config
       currentTab: null, // see mounted  // 'all' | 'consumption' | 'community'
       tabItems: constants.USER_DASHBOARD_TAB_LIST,
@@ -313,18 +323,30 @@ export default {
     this.initTabData();
   },
   methods: {
+    retryLoad() {
+      this.error = null;
+      if (!this.user) {
+        this.getUser();
+      }
+      this.initTabData();
+    },
     getUser() {
       this.loading = true;
+      this.error = null;
       return openPricesApi
         .getUserById(this.username)
         .then((data) => {
           this.user = data;
+        })
+        .catch((error) => {
+          this.error = error;
         })
         .finally(() => {
           this.loading = false;
         });
     },
     initTabData() {
+      this.error = null;
       this.getUserPrices();
       this.getUserProofCount();
     },
@@ -351,6 +373,9 @@ export default {
           ) {
             this.getUserPriceCount(true);
           }
+        })
+        .catch((error) => {
+          this.error = error;
         })
         .finally(() => {
           this.loading = false;
@@ -382,6 +407,9 @@ export default {
               this.userPriceCount = data.total;
             }
           }
+        })
+        .catch((error) => {
+          this.error = error;
         })
         .finally(() => {
           this.loading = false;
@@ -420,6 +448,9 @@ export default {
               this.getUserProofCount(true);
             }
           }
+        })
+        .catch((error) => {
+          this.error = error;
         })
         .finally(() => {
           this.loading = false;

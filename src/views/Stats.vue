@@ -1,4 +1,10 @@
 <template>
+  <v-row v-if="error && !loading">
+    <v-col cols="12">
+      <ErrorBanner :error="error" @retry="getStats" />
+    </v-col>
+  </v-row>
+
   <v-row>
     <v-col>
       <h2 class="text-h6">
@@ -403,6 +409,9 @@ export default {
     StatsLastUpdatedAlert: defineAsyncComponent(
       () => import("../components/StatsLastUpdatedAlert.vue"),
     ),
+    ErrorBanner: defineAsyncComponent(
+      () => import("../components/ErrorBanner.vue"),
+    ),
   },
   data() {
     return {
@@ -457,6 +466,7 @@ export default {
         updated: null,
       },
       loading: false,
+      error: null,
       OSM_NAME: constants.OSM_NAME,
       OFF_ICON: constants.OFF_ICON,
       OBF_ICON: constants.OBF_ICON,
@@ -478,12 +488,16 @@ export default {
   methods: {
     getStats() {
       this.loading = true;
+      this.error = null;
       return openPricesApi
         .getStats()
         .then((data) => {
           for (const key in this.stats) {
             this.stats[key] = key in data ? data[key] : this.stats[key];
           }
+        })
+        .catch((error) => {
+          this.error = error;
         })
         .finally(() => {
           this.loading = false;

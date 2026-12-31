@@ -35,6 +35,16 @@
     </v-col>
   </v-row>
 
+  <v-row v-if="error && !loading" class="mt-0">
+    <v-col>
+      <ErrorBanner
+        :error="error"
+        :title="$t('Common.ApiError.LoadPricesFailedTitle')"
+        @retry="getPrices"
+      />
+    </v-col>
+  </v-row>
+
   <v-window v-model="currentDisplay" disabled>
     <v-window-item value="list">
       <v-row class="mt-0 mb-1" :dense="$vuetify.display.xs">
@@ -113,6 +123,9 @@ export default {
     LeafletMap: defineAsyncComponent(
       () => import("../components/LeafletMap.vue"),
     ),
+    ErrorBanner: defineAsyncComponent(
+      () => import("../components/ErrorBanner.vue"),
+    ),
   },
   data() {
     return {
@@ -122,6 +135,7 @@ export default {
       pricePage: 0,
       priceLocationList: [],
       loading: false,
+      error: null,
       // display
       currentDisplay: constants.DISPLAY_LIST[0].key, // list
     };
@@ -207,6 +221,7 @@ export default {
       if (this.priceTotal != null && this.priceList.length >= this.priceTotal)
         return;
       this.loading = true;
+      this.error = null;
       this.pricePage += 1;
       return openPricesApi
         .getPrices(this.getPricesParams)
@@ -219,6 +234,11 @@ export default {
               utils.addObjectToArray(this.priceLocationList, price.location);
             }
           });
+        })
+        .catch((error) => {
+          this.pricePage -= 1;
+          this.error = error;
+          console.error(error);
         })
         .finally(() => {
           this.loading = false;
@@ -283,7 +303,11 @@ export default {
     },
     // eslint-disable-next-line no-unused-vars
     handleScroll(event) {
-      if (utils.getDocumentScrollPercentage() > 90) {
+      if (
+        !this.loading &&
+        !this.error &&
+        utils.getDocumentScrollPercentage() > 90
+      ) {
         this.getPrices();
       }
     },

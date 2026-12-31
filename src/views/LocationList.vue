@@ -27,6 +27,16 @@
     </v-col>
   </v-row>
 
+  <v-row v-if="error && !loading" class="mt-0">
+    <v-col>
+      <ErrorBanner
+        :error="error"
+        :title="$t('Common.ApiError.LoadLocationsFailedTitle')"
+        @retry="getLocations"
+      />
+    </v-col>
+  </v-row>
+
   <v-row class="mt-0" :dense="$vuetify.display.xs">
     <v-col
       v-for="location in locationList"
@@ -74,6 +84,9 @@ export default {
     LocationCard: defineAsyncComponent(
       () => import("../components/LocationCard.vue"),
     ),
+    ErrorBanner: defineAsyncComponent(
+      () => import("../components/ErrorBanner.vue"),
+    ),
   },
   data() {
     return {
@@ -82,6 +95,7 @@ export default {
       locationTotal: null,
       locationPage: 0,
       loading: false,
+      error: null,
     };
   },
   computed: {
@@ -151,6 +165,7 @@ export default {
       )
         return;
       this.loading = true;
+      this.error = null;
       this.locationPage += 1;
       return openPricesApi
         .getLocations(this.getLocationsParams)
@@ -158,6 +173,11 @@ export default {
           if (!data.items) return;
           this.locationList.push(...data.items);
           this.locationTotal = data.total;
+        })
+        .catch((error) => {
+          this.locationPage -= 1;
+          this.error = error;
+          console.error(error);
         })
         .finally(() => {
           this.loading = false;
@@ -204,7 +224,11 @@ export default {
     },
     // eslint-disable-next-line no-unused-vars
     handleScroll(event) {
-      if (utils.getDocumentScrollPercentage() > 90) {
+      if (
+        !this.loading &&
+        !this.error &&
+        utils.getDocumentScrollPercentage() > 90
+      ) {
         this.getLocations();
       }
     },

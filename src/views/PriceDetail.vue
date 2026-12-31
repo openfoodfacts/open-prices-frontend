@@ -2,9 +2,15 @@
   <v-row>
     <v-col cols="12" sm="6">
       <PriceCard v-if="price" :price="price" :product="price.product" />
-      <p v-if="!loading && !price" class="text-red">
+      <p v-if="!loading && !price && !error" class="text-red">
         {{ $t("Common.PriceNotFound") }}
       </p>
+    </v-col>
+  </v-row>
+
+  <v-row v-if="error && !loading">
+    <v-col cols="12">
+      <ErrorBanner :error="error" @retry="getPrice" />
     </v-col>
   </v-row>
 
@@ -27,6 +33,9 @@ export default {
     HistoryCard: defineAsyncComponent(
       () => import("../components/HistoryCard.vue"),
     ),
+    ErrorBanner: defineAsyncComponent(
+      () => import("../components/ErrorBanner.vue"),
+    ),
   },
   data() {
     return {
@@ -34,6 +43,7 @@ export default {
       // data
       price: null,
       loading: false,
+      error: null,
     };
   },
   mounted() {
@@ -42,11 +52,17 @@ export default {
   methods: {
     getPrice() {
       this.loading = true;
+      this.error = null;
       return openPricesApi
         .getPriceById(this.priceId)
         .then((data) => {
           if (data.id) {
             this.price = data;
+          }
+        })
+        .catch((error) => {
+          if (error.status !== 404) {
+            this.error = error;
           }
         })
         .finally(() => {

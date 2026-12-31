@@ -5,7 +5,7 @@
     </v-col>
   </v-row>
 
-  <v-row v-if="!loading && locationNotFound" class="mt-0">
+  <v-row v-if="!loading && !error && locationNotFound" class="mt-0">
     <v-col cols="12">
       <v-alert
         data-name="location-not-found-alert"
@@ -15,6 +15,12 @@
       >
         {{ $t("Common.LocationNotFound") }}
       </v-alert>
+    </v-col>
+  </v-row>
+
+  <v-row v-if="error && !loading" class="mt-0">
+    <v-col cols="12">
+      <ErrorBanner :error="error" @retry="getLocation" />
     </v-col>
   </v-row>
 
@@ -34,6 +40,9 @@ export default {
     LocationCard: defineAsyncComponent(
       () => import("../components/LocationCard.vue"),
     ),
+    ErrorBanner: defineAsyncComponent(
+      () => import("../components/ErrorBanner.vue"),
+    ),
   },
   data() {
     return {
@@ -42,6 +51,7 @@ export default {
       // data
       location: null,
       loading: false,
+      error: null,
     };
   },
   computed: {
@@ -54,6 +64,8 @@ export default {
   },
   methods: {
     getLocation() {
+      this.loading = true;
+      this.error = null;
       return openPricesApi
         .getLocationByOsmTypeAndId(this.locationOsmType, this.locationOsmId)
         .then((data) => {
@@ -63,12 +75,18 @@ export default {
           });
         })
         .catch((error) => {
-          if (error.status !== 404) throw error;
+          if (error.status !== 404) {
+            this.error = error;
+            return;
+          }
           // location not in Open Prices (yet): display it from its OSM type & id
           this.location = {
             osm_type: this.locationOsmType,
             osm_id: this.locationOsmId,
           };
+        })
+        .finally(() => {
+          this.loading = false;
         });
     },
   },

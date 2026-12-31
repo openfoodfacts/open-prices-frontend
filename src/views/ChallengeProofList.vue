@@ -27,6 +27,12 @@
     </v-col>
   </v-row>
 
+  <v-row v-if="error && !loading" class="mt-0">
+    <v-col>
+      <ErrorBanner :error="error" @retry="getProofs" />
+    </v-col>
+  </v-row>
+
   <v-row :dense="$vuetify.display.xs">
     <v-col
       v-for="proof in proofList"
@@ -79,6 +85,9 @@ export default {
     ProofCard: defineAsyncComponent(
       () => import("../components/ProofCard.vue"),
     ),
+    ErrorBanner: defineAsyncComponent(
+      () => import("../components/ErrorBanner.vue"),
+    ),
   },
   data() {
     return {
@@ -88,6 +97,7 @@ export default {
       proofTotal: null,
       proofPage: 0,
       loading: false,
+      error: null,
     };
   },
   computed: {
@@ -156,6 +166,7 @@ export default {
       if (this.proofTotal != null && this.proofList.length >= this.proofTotal)
         return;
       this.loading = true;
+      this.error = null;
       this.proofPage += 1;
       return openPricesApi
         .getProofs(this.getProofsParams)
@@ -163,6 +174,11 @@ export default {
           if (!data.items) return;
           this.proofList.push(...data.items);
           this.proofTotal = data.total;
+        })
+        .catch((error) => {
+          this.proofPage -= 1;
+          this.error = error;
+          console.error(error);
         })
         .finally(() => {
           this.loading = false;
@@ -209,7 +225,11 @@ export default {
     },
     // eslint-disable-next-line no-unused-vars
     handleScroll(event) {
-      if (utils.getDocumentScrollPercentage() > 90) {
+      if (
+        !this.loading &&
+        !this.error &&
+        utils.getDocumentScrollPercentage() > 90
+      ) {
         this.getProofs();
       }
     },

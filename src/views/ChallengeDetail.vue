@@ -1,5 +1,11 @@
 <template>
-  <v-row v-if="!challenge && !loading">
+  <v-row v-if="error && !loading">
+    <v-col cols="12">
+      <ErrorBanner :error="error" @retry="getChallenge" />
+    </v-col>
+  </v-row>
+
+  <v-row v-if="!challenge && !loading && !error">
     <v-col cols="12" md="6">
       {{ $t("Challenge.NoChallengeCurrentlyOngoing") }}
     </v-col>
@@ -278,10 +284,14 @@ export default {
     PriceCard: defineAsyncComponent(
       () => import("../components/PriceCard.vue"),
     ),
+    ErrorBanner: defineAsyncComponent(
+      () => import("../components/ErrorBanner.vue"),
+    ),
   },
   data() {
     return {
       loading: false,
+      error: null,
       challenge: null,
       helpPanel: 0,
     };
@@ -312,6 +322,7 @@ export default {
   methods: {
     getChallenge() {
       this.loading = true;
+      this.error = null;
       let params = {};
       if (this.$route.params.id) {
         params.id = this.$route.params.id;
@@ -329,6 +340,10 @@ export default {
             this.getLatestPrices();
           }
         })
+        .catch((error) => {
+          this.error = error;
+          console.error(error);
+        })
         .finally(() => {
           this.loading = false;
         });
@@ -340,6 +355,9 @@ export default {
         .then((data) => {
           this.challenge.numberOfContributions = data.price__count;
         })
+        .catch((error) => {
+          console.error(error);
+        })
         .finally(() => {
           this.loading = false;
         });
@@ -348,6 +366,9 @@ export default {
         .getProofs({ ...this.defaultParams, size: 1 })
         .then((data) => {
           this.challenge.numberOfProofs = data.total;
+        })
+        .catch((error) => {
+          console.error(error);
         });
 
       if (this.username) {
@@ -355,11 +376,17 @@ export default {
           .getPriceStats({ ...this.defaultParams, owner: this.username })
           .then((data) => {
             this.challenge.userContributions = data.price__count;
+          })
+          .catch((error) => {
+            console.error(error);
           });
         openPricesApi
           .getProofs({ ...this.defaultParams, owner: this.username, size: 1 })
           .then((data) => {
             this.challenge.userProofContributions = data.total;
+          })
+          .catch((error) => {
+            console.error(error);
           });
       }
     },
@@ -368,6 +395,9 @@ export default {
         .getPrices({ ...this.defaultParams, size: 10 })
         .then((data) => {
           this.challenge.latestContributions = data.items;
+        })
+        .catch((error) => {
+          console.error(error);
         });
     },
   },

@@ -30,6 +30,16 @@
     </v-col>
   </v-row>
 
+  <v-row v-if="error && !loading" class="mt-0">
+    <v-col>
+      <ErrorBanner
+        :error="error"
+        :title="$t('Common.ApiError.LoadProductsFailedTitle')"
+        @retry="getBrandProducts"
+      />
+    </v-col>
+  </v-row>
+
   <v-row class="mt-0" :dense="$vuetify.display.xs">
     <v-col
       v-for="product in brandProductList"
@@ -73,6 +83,9 @@ export default {
     ProductCard: defineAsyncComponent(
       () => import("../components/ProductCard.vue"),
     ),
+    ErrorBanner: defineAsyncComponent(
+      () => import("../components/ErrorBanner.vue"),
+    ),
   },
   data() {
     return {
@@ -82,6 +95,7 @@ export default {
       brandProductTotal: null,
       brandProductPage: 0,
       loading: false,
+      error: null,
     };
   },
   computed: {
@@ -144,6 +158,7 @@ export default {
       )
         return;
       this.loading = true;
+      this.error = null;
       this.brandProductPage += 1;
       return openPricesApi
         .getProducts(this.getProductsParams)
@@ -151,6 +166,11 @@ export default {
           if (!data.items) return;
           this.brandProductList.push(...data.items);
           this.brandProductTotal = data.total;
+        })
+        .catch((error) => {
+          this.brandProductPage -= 1;
+          this.error = error;
+          console.error(error);
         })
         .finally(() => {
           this.loading = false;
@@ -178,7 +198,11 @@ export default {
     },
     // eslint-disable-next-line no-unused-vars
     handleScroll(event) {
-      if (utils.getDocumentScrollPercentage() > 90) {
+      if (
+        !this.loading &&
+        !this.error &&
+        utils.getDocumentScrollPercentage() > 90
+      ) {
         this.getBrandProducts();
       }
     },

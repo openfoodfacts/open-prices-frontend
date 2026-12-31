@@ -119,10 +119,10 @@ describe("Proof upload", () => {
     selectLocation();
     cy.contains("button", /^Upload$/).click();
     cy.wait("@proofRefused");
-    cy.get("@alert").should(
-      "be.calledOnceWith",
-      Cypress.sinon.match("broken.heic"),
-    );
+    cy.get("@alert").should("not.have.been.called");
+    cy.get('[data-name="proof-upload-failed-alert"]')
+      .should("be.visible")
+      .and("contain", "broken.heic");
     // the form is still filled: the upload can be retried
     cy.contains(LOCATION.osm_name).should("be.visible");
     cy.get('[data-name="proof-image-preview-fallback"]')
@@ -133,11 +133,12 @@ describe("Proof upload", () => {
     cy.contains("1 proof uploaded").should("be.visible");
   });
 
-  it("uploads the other files if one is refused", () => {
+  it("uploads the other files if one is refused and allows per-photo retry", () => {
+    let failBroken = true;
     cy.intercept("POST", "**/api/v1/proofs/upload?*", (request) => {
       const body = Cypress.Buffer.from(request.body).toString();
       request.reply(
-        body.includes('filename="broken.heic"')
+        failBroken && body.includes('filename="broken.heic"')
           ? REFUSED
           : { statusCode: 201, body: { ...PROOF, type: "PRICE_TAG" } },
       );
@@ -158,9 +159,17 @@ describe("Proof upload", () => {
     cy.contains("button", "Upload 3 proofs").click();
     cy.wait(["@proofUpload", "@proofUpload", "@proofUpload"]);
     cy.contains("2 proofs uploaded").should("be.visible");
-    cy.get("@alert").should(
-      "be.calledOnceWith",
-      Cypress.sinon.match("broken.heic"),
-    );
+    cy.get("@alert").should("not.have.been.called");
+    cy.get('[data-name="proof-upload-failed-alert"]')
+      .should("be.visible")
+      .and("contain", "broken.heic");
+    // Retry the failed photo inline
+    cy.then(() => {
+      failBroken = false;
+    });
+    cy.get('[data-name="proof-upload-retry-btn"]').click();
+    cy.wait("@proofUpload");
+    cy.contains("3 proofs uploaded").should("be.visible");
+    cy.get('[data-name="proof-upload-failed-alert"]').should("not.exist");
   });
 });

@@ -37,29 +37,111 @@
             <v-alert
               v-if="barcodeScannerNotSupported"
               type="error"
-              variant="outlined"
+              variant="tonal"
+              border="start"
               density="compact"
               class="mb-2"
-              :text="$t('BarcodeScanner.NotSupported')"
-            />
+              data-name="barcode-scanner-error"
+            >
+              <div class="mb-2">{{ $t("BarcodeScanner.NotSupported") }}</div>
+              <div class="d-flex flex-wrap ga-2">
+                <v-btn
+                  color="primary"
+                  variant="flat"
+                  size="small"
+                  prepend-icon="mdi-keyboard"
+                  data-name="barcode-manual-fallback-btn"
+                  @click="switchToManualInput"
+                >
+                  {{ $t("BarcodeScanner.EnterManually") }}
+                </v-btn>
+                <v-btn variant="outlined" size="small" @click="close">
+                  {{ $t("Common.Close") }}
+                </v-btn>
+              </div>
+            </v-alert>
             <template v-else-if="usesCameraScanner">
               <v-alert
-                v-if="scannerError"
+                v-if="scannerPermissionDenied || scannerError"
                 type="error"
-                variant="outlined"
+                variant="tonal"
+                border="start"
                 density="compact"
                 class="mb-2"
-                :text="
-                  $t('BarcodeScanner.CameraError', { error: scannerError })
-                "
-              />
+                role="alert"
+                data-name="barcode-scanner-error"
+              >
+                <div class="mb-2">
+                  {{
+                    scannerPermissionDenied
+                      ? $t("BarcodeScanner.CameraPermissionDenied")
+                      : $t("BarcodeScanner.CameraError", {
+                          error: scannerError,
+                        })
+                  }}
+                </div>
+                <div class="d-flex flex-wrap ga-2">
+                  <v-btn
+                    color="primary"
+                    variant="flat"
+                    size="small"
+                    prepend-icon="mdi-keyboard"
+                    data-name="barcode-manual-fallback-btn"
+                    @click="switchToManualInput"
+                  >
+                    {{ $t("BarcodeScanner.EnterManually") }}
+                  </v-btn>
+                  <v-btn variant="outlined" size="small" @click="close">
+                    {{ $t("Common.Close") }}
+                  </v-btn>
+                </div>
+              </v-alert>
               <div id="reader" width="500px" />
             </template>
-            <barcode-scanner
+            <template
               v-else-if="barcodeScannerLibrary === 'off-barcode-scanner'"
-              runScanner="true"
-              @barcode-scanner-state="onScanStateChanged"
-            />
+            >
+              <v-alert
+                v-if="scannerPermissionDenied || scannerError"
+                type="error"
+                variant="tonal"
+                border="start"
+                density="compact"
+                class="mb-2"
+                role="alert"
+                data-name="barcode-scanner-error"
+              >
+                <div class="mb-2">
+                  {{
+                    scannerPermissionDenied
+                      ? $t("BarcodeScanner.CameraPermissionDenied")
+                      : $t("BarcodeScanner.CameraError", {
+                          error: scannerError,
+                        })
+                  }}
+                </div>
+                <div class="d-flex flex-wrap ga-2">
+                  <v-btn
+                    color="primary"
+                    variant="flat"
+                    size="small"
+                    prepend-icon="mdi-keyboard"
+                    data-name="barcode-manual-fallback-btn"
+                    @click="switchToManualInput"
+                  >
+                    {{ $t("BarcodeScanner.EnterManually") }}
+                  </v-btn>
+                  <v-btn variant="outlined" size="small" @click="close">
+                    {{ $t("Common.Close") }}
+                  </v-btn>
+                </div>
+              </v-alert>
+              <barcode-scanner
+                v-else
+                runScanner="true"
+                @barcode-scanner-state="onScanStateChanged"
+              />
+            </template>
           </v-tabs-window-item>
 
           <v-tabs-window-item value="type">
@@ -188,6 +270,7 @@ import openFoodFactsApi from "../services/openFoodFactsApi";
 import constants from "../constants";
 import utils from "../utils.js";
 import barcode_scanner_utils from "../utils/barcodeScanner.js";
+import error_utils from "../utils/error.js";
 import proof_utils from "../utils/proof.js";
 
 export default {
@@ -229,6 +312,7 @@ export default {
       scanner: null,
       scannerStartTimeout: null,
       scannerError: null,
+      scannerPermissionDenied: false,
       isUnmounted: false,
       barcodeManualForm: {
         barcode: "",
@@ -344,14 +428,39 @@ export default {
     this.stopQrcodeScanner();
   },
   methods: {
+    isCameraPermissionError(error) {
+      const name = error?.name || "";
+      const message = error?.message || String(error || "");
+      return (
+        name === "NotAllowedError" ||
+        name === "PermissionDeniedError" ||
+        /notallowederror|permission denied|permission dismissed|not allowed/i.test(
+          message,
+        )
+      );
+    },
+    handleScannerError(error) {
+      if (this.isCameraPermissionError(error)) {
+        this.scannerPermissionDenied = true;
+        this.scannerError = null;
+      } else {
+        this.scannerPermissionDenied = false;
+        this.scannerError = error?.message || String(error);
+      }
+    },
+    switchToManualInput() {
+      this.stopQrcodeScanner();
+      this.currentDisplay = constants.PRODUCT_SELECTOR_DISPLAY_LIST[1].key;
+    },
     createQrcodeScanner() {
       this.scannerStartTimeout = null;
       this.scannerError = null;
+      this.scannerPermissionDenied = false;
       if (this.barcodeScannerLibrary === "tapirscan") {
         this.scanner = barcode_scanner_utils.startTapirscanScanner(
           "reader",
           this.barcodeSend,
-          (error) => (this.scannerError = error?.message || String(error)),
+          (error) => this.handleScannerError(error),
         );
       } else {
         this.scanner = barcode_scanner_utils.startHtml5QrcodeScanner(
@@ -373,7 +482,7 @@ export default {
           this.createQrcodeScanner();
           return;
         }
-        this.scannerError = error?.message || String(error);
+        this.handleScannerError(error);
       });
     },
     stopQrcodeScanner() {
@@ -385,6 +494,8 @@ export default {
     onScanStateChanged(state) {
       if (state.detail.state === "detected") {
         this.barcodeSend(state.detail.barcode);
+      } else if (state.detail.state === "error") {
+        this.handleScannerError(state.detail.error || state.detail.message);
       }
     },
     numericAndWildcardOnly(value) {
@@ -426,8 +537,7 @@ export default {
           }
         })
         .catch((error) => {
-          alert(this.$t("Common.ServerError"));
-          console.log(error);
+          error_utils.notifyApiError(error);
         });
     },
     searchProduct(code) {
@@ -448,8 +558,7 @@ export default {
           }
         })
         .catch((error) => {
-          alert(this.$t("Common.ServerError"));
-          console.log(error);
+          error_utils.notifyApiError(error);
         });
     },
     barcodeSend(barcode) {

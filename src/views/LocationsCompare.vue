@@ -113,6 +113,15 @@
     </v-col>
   </v-row>
 
+  <v-row v-if="error && !loading">
+    <v-col cols="12">
+      <ErrorBanner
+        :error="error"
+        @retry="readyToCompare ? fetchComparisonData() : initLocations()"
+      />
+    </v-col>
+  </v-row>
+
   <v-row v-if="loading">
     <v-col align="center">
       <v-progress-circular indeterminate :size="30" />
@@ -133,6 +142,9 @@ export default {
     LocationCard: defineAsyncComponent(
       () => import("../components/LocationCard.vue"),
     ),
+    ErrorBanner: defineAsyncComponent(
+      () => import("../components/ErrorBanner.vue"),
+    ),
   },
   data() {
     return {
@@ -140,6 +152,7 @@ export default {
       selectedLocationA: null, // id, type, osm_id, osm_type, price_count
       selectedLocationB: null,
       loading: false,
+      error: null,
 
       // matching products
       productsList: null,
@@ -219,6 +232,7 @@ export default {
         query[`location_${key}_id`] = location.id;
         this.$router.push({ name: "locations-compare", query: query });
       } else {
+        this.error = null;
         openPricesApi
           .getLocationByOsmTypeAndId(
             geo_utils.getLocationOSMType(location),
@@ -228,6 +242,13 @@ export default {
             this[`selectedLocation${key.toUpperCase()}`] = location;
             query[`location_${key}_id`] = location.id;
             this.$router.push({ name: "locations-compare", query: query });
+          })
+          .catch((error) => {
+            if (error.status === 404) {
+              this[`selectedLocation${key.toUpperCase()}`] = {};
+            } else {
+              this.error = error;
+            }
           });
       }
 
@@ -235,6 +256,7 @@ export default {
     },
     // Step 2: fetch location(s) based on query params
     initLocations() {
+      this.error = null;
       const query = this.$route.query;
       if (Object.keys(this.$route.query).length) {
         this.LOCATION_KEYS.forEach((key) => {
@@ -247,6 +269,13 @@ export default {
                 .getLocationById(query[`location_${key}_id`])
                 .then((location) => {
                   this[`selectedLocation${key.toUpperCase()}`] = location;
+                })
+                .catch((error) => {
+                  if (error.status === 404) {
+                    this[`selectedLocation${key.toUpperCase()}`] = {};
+                  } else {
+                    this.error = error;
+                  }
                 });
             }
           }
@@ -260,6 +289,7 @@ export default {
     fetchComparisonData() {
       // Reset
       this.loading = true;
+      this.error = null;
       this.productsList = [];
       this.selectedLocationA.totalPrice = 0;
       this.selectedLocationB.totalPrice = 0;
@@ -294,6 +324,10 @@ export default {
           this.selectedLocationA.totalPrice = response.total_sum_location_a;
           this.selectedLocationB.totalPrice = response.total_sum_location_b;
         })
+        .catch((error) => {
+          this.productsList = null;
+          this.error = error;
+        })
         .finally(() => {
           this.loading = false;
         });
@@ -301,6 +335,7 @@ export default {
     // Step 4: reset comparison = clear query params
     resetComparison() {
       this.productsList = null;
+      this.error = null;
       this.$router.push({ name: "locations-compare" });
     },
   },

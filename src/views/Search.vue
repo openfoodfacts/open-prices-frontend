@@ -37,7 +37,12 @@
           </template>
         </v-text-field>
       </v-form>
-      <p v-if="productTotal === 0" class="text-red">
+      <v-row v-if="error && !loading" class="mt-0">
+        <v-col cols="12">
+          <ErrorBanner :error="error" @retry="getProducts" />
+        </v-col>
+      </v-row>
+      <p v-if="productTotal === 0 && !error" class="text-red">
         <i>{{ $t("ProductDetail.ProductNotFound") }}</i>
       </p>
 
@@ -120,6 +125,9 @@ export default {
     BarcodeScannerDialog: defineAsyncComponent(
       () => import("../components/BarcodeScannerDialog.vue"),
     ),
+    ErrorBanner: defineAsyncComponent(
+      () => import("../components/ErrorBanner.vue"),
+    ),
   },
   data() {
     return {
@@ -134,6 +142,7 @@ export default {
       productList: [],
       productTotal: null,
       loading: false,
+      error: null,
       // config
       currentTab: "product",
       tabItems: constants.SEARCH_TAB_LIST,
@@ -211,6 +220,7 @@ export default {
         this.productList = [];
         this.productTotal = null;
         this.loading = true;
+        this.error = null;
         // Normalizes UPC barcode to EAN 13 barcode
         const code = barcodeUtils.normalizeBarcode(this.productSearchForm.q);
         return openPricesApi
@@ -222,6 +232,9 @@ export default {
             if (data.items.length) {
               this.getProductLatestPrices();
             }
+          })
+          .catch((error) => {
+            this.error = error;
           })
           .finally(() => {
             this.loading = false;
@@ -242,7 +255,8 @@ export default {
           if (data.items.length) {
             product.latest_price = data.items[0];
           }
-        });
+        })
+        .catch(() => {});
     },
   },
 };

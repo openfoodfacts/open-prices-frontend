@@ -5,6 +5,12 @@
     </v-col>
   </v-row>
 
+  <v-row v-if="error && !loading" class="mt-0">
+    <v-col>
+      <ErrorBanner :error="error" @retry="getChallenges" />
+    </v-col>
+  </v-row>
+
   <v-row>
     <v-col>
       <h2 class="text-h6">
@@ -103,6 +109,9 @@ export default {
     ChallengeNewFormAlert: defineAsyncComponent(
       () => import("../components/ChallengeNewFormAlert.vue"),
     ),
+    ErrorBanner: defineAsyncComponent(
+      () => import("../components/ErrorBanner.vue"),
+    ),
   },
   data() {
     return {
@@ -111,6 +120,7 @@ export default {
       challengeTotal: null,
       challengePage: 0,
       loading: false,
+      error: null,
     };
   },
   computed: {
@@ -157,6 +167,7 @@ export default {
       )
         return;
       this.loading = true;
+      this.error = null;
       this.challengePage += 1;
       return openPricesApi
         .getChallenges(this.getChallengesParams)
@@ -165,13 +176,22 @@ export default {
           this.challengeList.push(...data.items);
           this.challengeTotal = data.total;
         })
+        .catch((error) => {
+          this.challengePage -= 1;
+          this.error = error;
+          console.error(error);
+        })
         .finally(() => {
           this.loading = false;
         });
     },
     // eslint-disable-next-line no-unused-vars
     handleScroll(event) {
-      if (utils.getDocumentScrollPercentage() > 90) {
+      if (
+        !this.loading &&
+        !this.error &&
+        utils.getDocumentScrollPercentage() > 90
+      ) {
         this.getChallenges();
       }
     },
