@@ -11,6 +11,12 @@
     </v-col>
   </v-row>
 
+  <v-row v-if="error && !loading" class="mt-0">
+    <v-col>
+      <ErrorBanner :error="error" @retry="getBadges" />
+    </v-col>
+  </v-row>
+
   <v-row class="mt-0" :dense="$vuetify.display.xs">
     <v-col
       v-for="badge in badgeList"
@@ -46,6 +52,9 @@ export default {
     BadgeCard: defineAsyncComponent(
       () => import("../components/BadgeCard.vue"),
     ),
+    ErrorBanner: defineAsyncComponent(
+      () => import("../components/ErrorBanner.vue"),
+    ),
   },
   data() {
     return {
@@ -54,6 +63,7 @@ export default {
       badgeTotal: null,
       badgePage: 0,
       loading: false,
+      error: null,
     };
   },
   computed: {
@@ -75,6 +85,7 @@ export default {
       if (this.badgeTotal != null && this.badgeList.length >= this.badgeTotal)
         return;
       this.loading = true;
+      this.error = null;
       this.badgePage += 1;
       openPricesApi
         .getBadges(this.getBadgesParams)
@@ -82,6 +93,11 @@ export default {
           if (!data.items) return;
           this.badgeList.push(...data.items);
           this.badgeTotal = data.total;
+        })
+        .catch((error) => {
+          this.badgePage -= 1;
+          this.error = error;
+          console.error(error);
         })
         .finally(() => {
           this.loading = false;

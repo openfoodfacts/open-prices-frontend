@@ -122,6 +122,8 @@
 	},
 	"BarcodeScanner": {
 		"CameraError": "The camera could not be started: {error}",
+		"CameraPermissionDenied": "Camera access was denied. Allow camera permissions in your browser settings or enter the barcode manually.",
+		"EnterManually": "Enter barcode manually",
 		"Htlm5-qrcode": {
 			"Text": "powered by {url}"
 		},
@@ -183,6 +185,21 @@
 		"About": "About",
 		"Action": "Action",
 		"Actions": "Actions",
+		"ApiError": {
+			"Forbidden": "You do not have permission to perform this action.",
+			"Generic": "An unexpected error occurred. Please try again.",
+			"LoadFailedTitle": "Could not load data",
+			"LoadLocationsFailedTitle": "Could not load locations",
+			"LoadPricesFailedTitle": "Could not load latest prices",
+			"LoadProductsFailedTitle": "Could not load products",
+			"Network": "The Open Prices server could not be reached. Please try again.",
+			"NotFound": "The requested item could not be found.",
+			"Server": "Something went wrong on the Open Prices server. Please try again later.",
+			"SessionExpiredToast": "Session expired. Sign in to submit new prices.",
+			"Unauthorized": "Your session has expired. Please sign in again.",
+			"Validation": "Some of the submitted information is invalid. Please check your input and try again."
+		},
+		"Retry": "Retry",
 		"AddComment": "Add a comment",
 		"AddPrice": "Add a price",
 		"AddPrices": "Add prices",
@@ -817,6 +834,8 @@
 		"ReceiptAIWarning": "AI will run on your receipt to extract prices.",
 		"PromoProofPriceTagAddMultiple": "To upload multiple price tags (same shop location and date), click here!",
 		"PromoReceiptAssistant": "Experiment: try the new receipt assistant to automatically extract prices from your receipts!",
+		"ProofUploadFailedItem": "{filename} could not be uploaded",
+		"ProofUploadFailedTitle": "Some proofs could not be uploaded",
 		"ProofUploadProgressWarning": "Do not close this tab or refresh the page while your pictures are uploading!"
 	},
 	"ProofCard": {

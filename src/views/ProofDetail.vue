@@ -5,7 +5,7 @@
     </v-col>
   </v-row>
 
-  <v-row v-if="!proof && !loading" class="mt-0">
+  <v-row v-if="!proof && !loading && !proofError" class="mt-0">
     <v-col cols="12">
       <v-alert
         data-name="proof-not-found-alert"
@@ -15,6 +15,12 @@
       >
         {{ $t("Common.ProofNotFound") }}
       </v-alert>
+    </v-col>
+  </v-row>
+
+  <v-row v-if="proofError && !loading" class="mt-0">
+    <v-col cols="12">
+      <ErrorBanner :error="proofError" @retry="getProof" />
     </v-col>
   </v-row>
 
@@ -68,6 +74,12 @@
     </v-window-item>
   </v-window>
 
+  <v-row v-if="error && !loading">
+    <v-col cols="12">
+      <ErrorBanner :error="error" @retry="getPrices" />
+    </v-col>
+  </v-row>
+
   <v-row v-if="loading">
     <v-col align="center">
       <v-progress-circular indeterminate :size="30" />
@@ -109,6 +121,9 @@ export default {
     HistoryCard: defineAsyncComponent(
       () => import("../components/HistoryCard.vue"),
     ),
+    ErrorBanner: defineAsyncComponent(
+      () => import("../components/ErrorBanner.vue"),
+    ),
   },
   data() {
     return {
@@ -119,6 +134,8 @@ export default {
       priceTotal: null,
       pricePage: 0,
       loading: false,
+      proofError: null,
+      error: null,
       // display
       currentDisplay: constants.DISPLAY_LIST[0].key,
     };
@@ -176,22 +193,32 @@ export default {
       this.priceList = [];
       this.priceTotal = null;
       this.pricePage = 0;
+      this.error = null;
       this.getPrices();
     },
     getProof() {
-      return openPricesApi.getProofById(this.proofId).then((data) => {
-        if (data.id) {
-          this.proof = data;
-          if (this.proof.type === constants.PROOF_TYPE_PRICE_TAG) {
-            this.getPriceTagsBoundingBoxes();
+      this.proofError = null;
+      return openPricesApi
+        .getProofById(this.proofId)
+        .then((data) => {
+          if (data.id) {
+            this.proof = data;
+            if (this.proof.type === constants.PROOF_TYPE_PRICE_TAG) {
+              this.getPriceTagsBoundingBoxes();
+            }
           }
-        }
-      });
+        })
+        .catch((error) => {
+          if (error.status !== 404) {
+            this.proofError = error;
+          }
+        });
     },
     getPrices() {
       if (this.priceTotal != null && this.priceList.length >= this.priceTotal)
         return;
       this.loading = true;
+      this.error = null;
       this.pricePage += 1;
       return openPricesApi
         .getPrices(this.getPricesParams)
@@ -199,6 +226,10 @@ export default {
           if (!data.items) return;
           this.priceList.push(...data.items);
           this.priceTotal = data.total;
+        })
+        .catch((error) => {
+          this.pricePage -= 1;
+          this.error = error;
         })
         .finally(() => {
           this.loading = false;
@@ -217,7 +248,8 @@ export default {
               created_by: priceTag.created_by,
             };
           });
-        });
+        })
+        .catch(() => {});
     },
     updateDisplay(displayKey) {
       this.currentDisplay = displayKey;
@@ -231,7 +263,11 @@ export default {
     },
     // eslint-disable-next-line no-unused-vars
     handleScroll(event) {
-      if (utils.getDocumentScrollPercentage() > 90) {
+      if (
+        !this.loading &&
+        !this.error &&
+        utils.getDocumentScrollPercentage() > 90
+      ) {
         this.getPrices();
       }
     },

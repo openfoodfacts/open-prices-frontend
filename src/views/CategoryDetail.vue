@@ -50,6 +50,16 @@
         </v-col>
       </v-row>
 
+      <v-row v-if="productError && !productLoading" class="mt-0">
+        <v-col>
+          <ErrorBanner
+            :error="productError"
+            :title="$t('Common.ApiError.LoadProductsFailedTitle')"
+            @retry="getCategoryProducts"
+          />
+        </v-col>
+      </v-row>
+
       <v-row class="mt-0" :dense="$vuetify.display.xs">
         <v-col
           v-for="product in categoryProductList"
@@ -95,6 +105,16 @@
               @update:currentOrder="updateOrder($event)"
             />
           </template>
+        </v-col>
+      </v-row>
+
+      <v-row v-if="priceError && !priceLoading" class="mt-0">
+        <v-col>
+          <ErrorBanner
+            :error="priceError"
+            :title="$t('Common.ApiError.LoadPricesFailedTitle')"
+            @retry="getCategoryPrices"
+          />
         </v-col>
       </v-row>
 
@@ -156,6 +176,9 @@ export default {
     PriceCard: defineAsyncComponent(
       () => import("../components/PriceCard.vue"),
     ),
+    ErrorBanner: defineAsyncComponent(
+      () => import("../components/ErrorBanner.vue"),
+    ),
   },
   data() {
     return {
@@ -167,10 +190,12 @@ export default {
       categoryProductTotal: null,
       categoryProductPage: 0,
       productLoading: false,
+      productError: null,
       categoryPriceList: [],
       categoryPriceTotal: null,
       categoryPricePage: 0,
       priceLoading: false,
+      priceError: null,
     };
   },
   computed: {
@@ -307,6 +332,7 @@ export default {
       )
         return;
       this.productLoading = true;
+      this.productError = null;
       this.categoryProductPage += 1;
       return openPricesApi
         .getProducts(this.getProductsParams)
@@ -314,6 +340,11 @@ export default {
           if (!data.items) return;
           this.categoryProductList.push(...data.items);
           this.categoryProductTotal = data.total;
+        })
+        .catch((error) => {
+          this.categoryProductPage -= 1;
+          this.productError = error;
+          console.error(error);
         })
         .finally(() => {
           this.productLoading = false;
@@ -326,6 +357,7 @@ export default {
       )
         return;
       this.priceLoading = true;
+      this.priceError = null;
       this.categoryPricePage += 1;
       return openPricesApi
         .getPrices(this.getPricesParams)
@@ -333,6 +365,11 @@ export default {
           if (!data.items) return;
           this.categoryPriceList.push(...data.items);
           this.categoryPriceTotal = data.total;
+        })
+        .catch((error) => {
+          this.categoryPricePage -= 1;
+          this.priceError = error;
+          console.error(error);
         })
         .finally(() => {
           this.priceLoading = false;
@@ -384,9 +421,13 @@ export default {
     handleScroll(event) {
       if (utils.getDocumentScrollPercentage() > 90) {
         if (this.currentTab === "prices") {
-          this.getCategoryPrices();
+          if (!this.priceLoading && !this.priceError) {
+            this.getCategoryPrices();
+          }
         } else {
-          this.getCategoryProducts();
+          if (!this.productLoading && !this.productError) {
+            this.getCategoryProducts();
+          }
         }
       }
     },

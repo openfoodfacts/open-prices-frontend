@@ -1,4 +1,7 @@
+import * as Sentry from "@sentry/vue";
 import { useAppStore } from "../store";
+import router from "../router.js";
+import i18n from "../i18n";
 import constants from "../constants";
 import data_utils from "../utils/data.js";
 
@@ -158,25 +161,81 @@ function extraProofCreateOrUpdateFiltering(data) {
   return filteredData;
 }
 
+function getApiErrorMessageKey(status, isNetworkError = false) {
+  if (isNetworkError || !status) {
+    return "Common.ApiError.Network";
+  }
+  if (status === 401) {
+    return "Common.ApiError.Unauthorized";
+  }
+  if (status === 403) {
+    return "Common.ApiError.Forbidden";
+  }
+  if (status === 404) {
+    return "Common.ApiError.NotFound";
+  }
+  if (status === 422) {
+    return "Common.ApiError.Validation";
+  }
+  if (status >= 500) {
+    return "Common.ApiError.Server";
+  }
+  return "Common.ApiError.Generic";
+}
+
+let isHandlingUnauthorized = false;
+
+function handleUnauthorizedResponse() {
+  const store = useAppStore();
+  store.signOut();
+  if (isHandlingUnauthorized) return;
+  isHandlingUnauthorized = true;
+  const currentRoute = router.currentRoute.value;
+  const nextPath =
+    currentRoute && currentRoute.name !== "sign-in"
+      ? currentRoute.fullPath
+      : undefined;
+  store.pushToast({
+    messageKey: "Common.ApiError.SessionExpiredToast",
+    action: nextPath
+      ? {
+          labelKey: "Common.SignIn",
+          to: { name: "sign-in", query: { next: nextPath } },
+        }
+      : null,
+  });
+  const navigation =
+    currentRoute && currentRoute.name !== "sign-in"
+      ? router.push({
+          name: "sign-in",
+          query: { next: nextPath },
+        })
+      : Promise.resolve();
+  Promise.resolve(navigation)
+    .catch(() => {})
+    .finally(() => {
+      isHandlingUnauthorized = false;
+    });
+}
+
 /**
- * Error rejected by fetchOpenPrices when the API answers with a non-2xx status
- * - status: the HTTP status code
+ * Error rejected by fetchOpenPrices when the API answers with a non-2xx status or a network error occurs
+ * - status: the HTTP status code, or null for network errors
  * - data: the error payload returned by the API (usually {detail: ...}), or null if it isn't JSON
- * - message: the payload's "detail" when it is a string, otherwise the whole payload
+ * - messageKey: localized vue-i18n message key for plain-language user feedback
+ * - message: localized plain-language message (never raw JSON payloads)
  */
 export class OpenPricesApiError extends Error {
-  constructor(response, data) {
-    const detail = data && data.detail;
-    super(
-      typeof detail === "string"
-        ? detail
-        : data
-          ? JSON.stringify(data)
-          : `${response.status} ${response.statusText}`,
-    );
+  constructor(response, data, { isNetworkError = false, cause = null } = {}) {
+    const status = response ? response.status : null;
+    const messageKey = getApiErrorMessageKey(status, isNetworkError);
+    super(i18n.global.t(messageKey), cause ? { cause } : undefined);
     this.name = "OpenPricesApiError";
-    this.status = response.status;
-    this.data = data;
+    this.status = status;
+    this.data = data || null;
+    this.isNetworkError = isNetworkError;
+    this.messageKey = messageKey;
+    this.handled401 = false;
   }
 }
 
@@ -188,8 +247,10 @@ export class OpenPricesApiError extends Error {
  * - Open Prices backend API allows both cookie & token authentication
  * - but Open Prices frontend (this app) only uses token authentication
  * - sending both can lead to issues (e.g. the cookie coming from Django admin)
- * 4. to reject with an OpenPricesApiError when the API answers with a non-2xx status,
+ * 4. to reject with an OpenPricesApiError when the API answers with a non-2xx status or network failure,
  *    so that API errors end up in the callers' .catch() instead of in their .then()
+ * 5. to intercept HTTP 401 on authenticated requests: clear stale session state, notify the user,
+ *    and redirect to sign-in with the return path preserved
  */
 function fetchOpenPrices(endpointWithParams, options, withToken = false) {
   // set URL
@@ -208,15 +269,30 @@ function fetchOpenPrices(endpointWithParams, options, withToken = false) {
     ...options,
     headers: headers,
     credentials: "omit",
-  }).then((response) => {
-    if (response.ok) return response;
-    return response
-      .json()
-      .catch(() => null)
-      .then((data) => {
-        throw new OpenPricesApiError(response, data);
+  })
+    .catch((networkError) => {
+      Sentry.captureException(networkError);
+      throw new OpenPricesApiError(null, null, {
+        isNetworkError: true,
+        cause: networkError,
       });
-  });
+    })
+    .then((response) => {
+      if (response.ok) return response;
+      return response
+        .json()
+        .catch(() => null)
+        .then((data) => {
+          const apiError = new OpenPricesApiError(response, data);
+          if (response.status === 401 && withToken) {
+            apiError.handled401 = true;
+            handleUnauthorizedResponse();
+          } else if (response.status >= 500) {
+            Sentry.captureException(apiError);
+          }
+          throw apiError;
+        });
+    });
 }
 
 function fillCreateProofFormData(formData, data) {

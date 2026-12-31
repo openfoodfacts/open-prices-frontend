@@ -11,10 +11,18 @@
           <v-divider />
           <div v-if="step === 1">
             <v-card-text>
-              <h2 class="text-h6">
-                {{ $t("ReceiptAnonymize.WaitingForReceiptUpload") }}
-              </h2>
-              <v-progress-linear indeterminate />
+              <ErrorBanner
+                v-if="uploadError"
+                :error="uploadError"
+                :loading="loading"
+                @retry="uploadProofAsDraft(proofImage)"
+              />
+              <template v-else>
+                <h2 class="text-h6">
+                  {{ $t("ReceiptAnonymize.WaitingForReceiptUpload") }}
+                </h2>
+                <v-progress-linear indeterminate />
+              </template>
             </v-card-text>
           </div>
           <div v-if="step === 2">
@@ -101,6 +109,9 @@ import "vue-zoomable/dist/style.css";
 
 export default {
   components: {
+    ErrorBanner: defineAsyncComponent(
+      () => import("../components/ErrorBanner.vue"),
+    ),
     ContributionAssistantDrawCanvas: defineAsyncComponent(
       () => import("../components/ContributionAssistantDrawCanvas.vue"),
     ),
@@ -124,6 +135,7 @@ export default {
       proofImageSrc: null,
       zoomLevel: 1,
       loading: false,
+      uploadError: null,
       draftProof: null,
     };
   },
@@ -161,10 +173,11 @@ export default {
   methods: {
     uploadProofAsDraft(proofImage) {
       this.loading = true;
+      this.uploadError = null;
       image_utils
         .compressProofImage(proofImage)
         .then((proofImageCompressed) => {
-          openPricesApi
+          return openPricesApi
             .createDraftProof(
               proofImageCompressed,
               constants.PROOF_TYPE_RECEIPT,
@@ -173,12 +186,12 @@ export default {
               this.loading = false;
               this.draftProof = data;
               this.loadProofAnonymizationPrediction();
-            })
-            .catch((error) => {
-              alert(`Error: ${error.message}`);
-              console.log(error);
-              this.loading = false;
             });
+        })
+        .catch((error) => {
+          this.uploadError = error;
+          console.error(error);
+          this.loading = false;
         });
     },
     loadProofAnonymizationPrediction() {

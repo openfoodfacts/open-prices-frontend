@@ -157,6 +157,7 @@ import { useAppStore } from "../store";
 import openPricesApi from "../services/openPricesApi";
 import constants from "../constants";
 import data_utils from "../utils/data.js";
+import error_utils from "../utils/error.js";
 import utils from "../utils.js";
 
 export default {
@@ -341,8 +342,7 @@ export default {
           this.productForm.product = product;
         })
         .catch((error) => {
-          alert(this.$t("Common.ServerError"));
-          console.log(error);
+          error_utils.notifyApiError(error);
         });
     },
     replaceStringWithList(value) {

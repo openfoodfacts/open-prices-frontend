@@ -30,6 +30,16 @@
     </v-col>
   </v-row>
 
+  <v-row v-if="error && !loading" class="mt-0">
+    <v-col>
+      <ErrorBanner
+        :error="error"
+        :title="$t('Common.ApiError.LoadPricesFailedTitle')"
+        @retry="getPrices"
+      />
+    </v-col>
+  </v-row>
+
   <v-row :dense="$vuetify.display.xs">
     <v-col
       v-for="price in priceList"
@@ -83,6 +93,9 @@ export default {
     OrderMenu: defineAsyncComponent(
       () => import("../components/OrderMenu.vue"),
     ),
+    ErrorBanner: defineAsyncComponent(
+      () => import("../components/ErrorBanner.vue"),
+    ),
   },
   data() {
     return {
@@ -92,6 +105,7 @@ export default {
       priceTotal: null,
       pricePage: 0,
       loading: false,
+      error: null,
     };
   },
   computed: {
@@ -166,6 +180,7 @@ export default {
       if (this.priceTotal != null && this.priceList.length >= this.priceTotal)
         return;
       this.loading = true;
+      this.error = null;
       this.pricePage += 1;
       return openPricesApi
         .getPrices(this.getPricesParams)
@@ -173,6 +188,11 @@ export default {
           if (!data.items) return;
           this.priceList.push(...data.items);
           this.priceTotal = data.total;
+        })
+        .catch((error) => {
+          this.pricePage -= 1;
+          this.error = error;
+          console.error(error);
         })
         .finally(() => {
           this.loading = false;
@@ -227,7 +247,11 @@ export default {
     },
     // eslint-disable-next-line no-unused-vars
     handleScroll(event) {
-      if (utils.getDocumentScrollPercentage() > 90) {
+      if (
+        !this.loading &&
+        !this.error &&
+        utils.getDocumentScrollPercentage() > 90
+      ) {
         this.getPrices();
       }
     },

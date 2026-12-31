@@ -37,6 +37,7 @@ export const useAppStore = defineStore("app", {
       total: null, // see openPricesApi.getStats
       today: null, // see openPricesApi.getTodayStats
     },
+    toasts: [],
   }),
   getters: {
     getValidTotalStats: (state) => () => {
@@ -194,9 +195,39 @@ export const useAppStore = defineStore("app", {
         today: { ...todayStats, fetched_at: Date.now() },
       };
     },
+    pushToast(toast) {
+      const normalizedToast =
+        typeof toast === "string" ? { message: toast } : { ...toast };
+      const dedupeKey =
+        normalizedToast.messageKey || normalizedToast.message || "";
+      if (
+        dedupeKey &&
+        this.toasts.some(
+          (existing) => (existing.messageKey || existing.message) === dedupeKey,
+        )
+      ) {
+        return;
+      }
+      this.toasts.push({
+        id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+        color: normalizedToast.color || undefined,
+        timeout: normalizedToast.timeout ?? 6000,
+        message: normalizedToast.message || "",
+        messageKey: normalizedToast.messageKey || null,
+        action: normalizedToast.action || null,
+      });
+    },
+    dismissToast(id) {
+      if (!id) {
+        this.toasts.shift();
+        return;
+      }
+      this.toasts = this.toasts.filter((toast) => toast.id !== id);
+    },
   },
   // pinia-plugin-persistedstate
   persist: {
     storage: localStorage,
+    pick: ["user", "stats"],
   },
 });

@@ -1,4 +1,21 @@
 <template>
+  <v-row v-if="errorMessage">
+    <v-col cols="12" md="6">
+      <v-alert
+        type="error"
+        variant="tonal"
+        border="start"
+        density="compact"
+        closable
+        role="alert"
+        data-name="signin-error-alert"
+        @click:close="errorMessage = null"
+      >
+        {{ errorMessage }}
+      </v-alert>
+    </v-col>
+  </v-row>
+
   <v-row v-if="ENV !== 'prod'">
     <v-col cols="12" md="6">
       <v-form @submit.prevent="signIn">
@@ -100,6 +117,7 @@ import { useAppStore } from "../store";
 import constants from "../constants";
 import openPricesApi from "../services/openPricesApi";
 import keycloakService from "../services/keycloakService";
+import error_utils from "../utils/error.js";
 
 export default {
   components: {
@@ -115,6 +133,7 @@ export default {
       },
       passwordVisible: false,
       loading: false,
+      errorMessage: null,
       keycloak: null,
       ENV: import.meta.env.VITE_OPEN_PRICES_ENV,
       OFF_NAME: constants.OFF_NAME,
@@ -135,7 +154,7 @@ export default {
     }
     keycloakService.init((keycloak, error) => {
       if (error) {
-        alert(error);
+        this.errorMessage = error_utils.getApiErrorMessage(error);
         this.loading = false;
         return;
       }
@@ -152,23 +171,25 @@ export default {
     handleAuthResponse(data) {
       this.loading = false;
       if (data["access_token"]) {
+        this.errorMessage = null;
         this.appStore.signIn(data);
         this.done();
       } else {
-        alert(this.$t("SignIn.WrongCredentials"));
+        this.errorMessage = this.$t("SignIn.WrongCredentials");
       }
     },
     handleAuthError(error) {
       if (error.status === 401) {
-        alert(this.$t("SignIn.WrongCredentials"));
+        this.errorMessage = this.$t("SignIn.WrongCredentials");
       } else {
-        alert(this.$t("Common.ServerError"));
+        this.errorMessage = error_utils.getApiErrorMessage(error);
       }
-      console.log(error);
+      console.error(error);
       this.loading = false;
     },
     signIn() {
       this.loading = true;
+      this.errorMessage = null;
       openPricesApi
         .signIn(
           this.signinForm.username.toLowerCase().trim(),
@@ -179,6 +200,7 @@ export default {
     },
     signInWithKeycloak(access_token) {
       this.loading = true;
+      this.errorMessage = null;
       openPricesApi
         .signInWithKeycloak(access_token)
         .then(this.handleAuthResponse)

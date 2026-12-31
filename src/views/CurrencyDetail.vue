@@ -42,6 +42,12 @@
     </v-col>
   </v-row>
 
+  <v-row v-if="error && !loading">
+    <v-col cols="12">
+      <ErrorBanner :error="error" @retry="getPrices" />
+    </v-col>
+  </v-row>
+
   <v-row v-if="loading">
     <v-col align="center">
       <v-progress-circular indeterminate :size="30" />
@@ -69,6 +75,9 @@ export default {
     PriceCard: defineAsyncComponent(
       () => import("../components/PriceCard.vue"),
     ),
+    ErrorBanner: defineAsyncComponent(
+      () => import("../components/ErrorBanner.vue"),
+    ),
   },
   data() {
     return {
@@ -78,6 +87,7 @@ export default {
       priceTotal: null,
       pricePage: 0,
       loading: false,
+      error: null,
     };
   },
   computed: {
@@ -123,12 +133,14 @@ export default {
       this.priceList = [];
       this.priceTotal = null;
       this.pricePage = 0;
+      this.error = null;
       this.getPrices();
     },
     getPrices() {
       if (this.priceTotal != null && this.priceList.length >= this.priceTotal)
         return;
       this.loading = true;
+      this.error = null;
       this.pricePage += 1;
       return openPricesApi
         .getPrices(this.getPricesParams)
@@ -136,6 +148,10 @@ export default {
           if (!data.items) return;
           this.priceList.push(...data.items);
           this.priceTotal = data.total;
+        })
+        .catch((error) => {
+          this.pricePage -= 1;
+          this.error = error;
         })
         .finally(() => {
           this.loading = false;
@@ -154,7 +170,11 @@ export default {
     },
     // eslint-disable-next-line no-unused-vars
     handleScroll(event) {
-      if (utils.getDocumentScrollPercentage() > 90) {
+      if (
+        !this.loading &&
+        !this.error &&
+        utils.getDocumentScrollPercentage() > 90
+      ) {
         this.getPrices();
       }
     },

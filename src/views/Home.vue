@@ -55,6 +55,16 @@
     </v-col>
   </v-row>
 
+  <v-row v-if="error && !loading">
+    <v-col>
+      <ErrorBanner
+        :error="error"
+        :title="$t('Common.ApiError.LoadPricesFailedTitle')"
+        @retry="retryLoad"
+      />
+    </v-col>
+  </v-row>
+
   <v-row :dense="$vuetify.display.xs">
     <v-col
       v-for="price in latestPriceList"
@@ -100,6 +110,9 @@ import Surveys from "../data/surveys.json";
 
 export default {
   components: {
+    ErrorBanner: defineAsyncComponent(
+      () => import("../components/ErrorBanner.vue"),
+    ),
     StatCard: defineAsyncComponent(() => import("../components/StatCard.vue")),
     SurveyBanner: defineAsyncComponent(
       () => import("../components/SurveyBanner.vue"),
@@ -126,6 +139,7 @@ export default {
       todayUserCount: 0,
       totalUserCount: null, // see getTotalStats
       loading: false,
+      error: null,
       currentSurvey: null,
       currentChallenge: null,
     };
@@ -156,20 +170,40 @@ export default {
         return survey.start_date <= today && today <= survey.end_date;
       });
     },
+    retryLoad() {
+      this.getPrices();
+      if (this.totalProofCount === null) {
+        this.getTotalStats();
+      }
+      if (!this.todayPriceCount) {
+        this.getTodayStats();
+      }
+      if (!this.currentChallenge) {
+        this.getCurrentChallenge();
+      }
+    },
     getCurrentChallenge() {
       openPricesApi
         .getChallenges({ status: "ONGOING", order_by: "-created", size: 1 })
         .then((data) => {
           this.currentChallenge = data.items[0];
+        })
+        .catch((error) => {
+          console.error(error);
         });
     },
     getPrices() {
       this.loading = true;
+      this.error = null;
       return openPricesApi
         .getPrices({ size: this.getApiSize })
         .then((data) => {
           this.latestPriceList = data.items;
           this.totalPriceCount = data.total;
+        })
+        .catch((error) => {
+          this.error = error;
+          console.error(error);
         })
         .finally(() => {
           this.loading = false;
@@ -184,15 +218,23 @@ export default {
           this.todayProofCount = data.proof_count;
           this.todayLocationCount = data.location_with_price_count;
           this.todayUserCount = data.user_with_price_count;
+        })
+        .catch((error) => {
+          console.error(error);
         });
     },
     getTotalStats() {
       // 1 call for the slow-changing totals (refreshed daily by the backend)
-      return openPricesApi.getStats().then((data) => {
-        this.totalProofCount = data.proof_count;
-        this.totalLocationCount = data.location_with_price_count;
-        this.totalUserCount = data.user_with_price_count;
-      });
+      return openPricesApi
+        .getStats()
+        .then((data) => {
+          this.totalProofCount = data.proof_count;
+          this.totalLocationCount = data.location_with_price_count;
+          this.totalUserCount = data.user_with_price_count;
+        })
+        .catch((error) => {
+          console.error(error);
+        });
     },
   },
 };

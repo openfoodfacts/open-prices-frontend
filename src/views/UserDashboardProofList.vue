@@ -35,6 +35,12 @@
     </v-col>
   </v-row>
 
+  <v-row v-if="error && !loading" class="mt-0">
+    <v-col>
+      <ErrorBanner :error="error" @retry="getProofs" />
+    </v-col>
+  </v-row>
+
   <v-window v-model="currentDisplay" disabled>
     <v-window-item value="list">
       <v-row class="mt-0 mb-1" :dense="$vuetify.display.xs">
@@ -112,6 +118,9 @@ export default {
     LeafletMap: defineAsyncComponent(
       () => import("../components/LeafletMap.vue"),
     ),
+    ErrorBanner: defineAsyncComponent(
+      () => import("../components/ErrorBanner.vue"),
+    ),
   },
   data() {
     return {
@@ -121,6 +130,7 @@ export default {
       proofPage: 0,
       proofLocationList: [],
       loading: false,
+      error: null,
       // display
       currentDisplay: constants.DISPLAY_LIST[0].key, // list
     };
@@ -206,6 +216,7 @@ export default {
       if (this.proofTotal != null && this.proofList.length >= this.proofTotal)
         return;
       this.loading = true;
+      this.error = null;
       this.proofPage += 1;
       return openPricesApi
         .getProofs(this.getProofsParams)
@@ -218,6 +229,11 @@ export default {
               utils.addObjectToArray(this.proofLocationList, proof.location);
             }
           });
+        })
+        .catch((error) => {
+          this.proofPage -= 1;
+          this.error = error;
+          console.error(error);
         })
         .finally(() => {
           this.loading = false;
@@ -283,7 +299,11 @@ export default {
     },
     // eslint-disable-next-line no-unused-vars
     handleScroll(event) {
-      if (utils.getDocumentScrollPercentage() > 90) {
+      if (
+        !this.loading &&
+        !this.error &&
+        utils.getDocumentScrollPercentage() > 90
+      ) {
         this.getProofs();
       }
     },
