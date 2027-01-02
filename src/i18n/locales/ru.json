@@ -82,13 +82,14 @@
 			"TakePicture": "Сфотографировать",
 			"Gallery": "Галерея устройства",
 			"SelectFromGallery": "Выбрать из галереи устройств",
+			"SelectPdf": "Выберите PDF (не более 10 страниц)",
 			"RecentProof": "Недавнее доказательство",
 			"SelectRecentProof": "Выберите недавнее доказательство"
 		},
 		"ProductInfo": {
-			"CategoryHelpText": "This list is a selection of categories for products sold without barcode: raw & bulk food (fruits, vegetables, meats...) from Open Food Facts, and a few non-food categories (fuels, tickets...) from Open Products Facts.",
+			"CategoryHelpText": "Этот список — подборка категорий для товаров, продаваемых без штрихкода: сырые и весовые продукты (фрукты, овощи, мясо...) из Open Food Facts и несколько непродовольственных категорий (топливо, билеты...) из Open Products Facts.",
 			"CategoryLabel": "Категория",
-			"CategoryNotFound": "No category found. Missing? Let us know {url}!",
+			"CategoryNotFound": "Категория не найдена. Не хватает нужной? Сообщите нам {url}!",
 			"OriginLabel": "Происхождение",
 			"ProductBarcode": "Штрихкод продукта",
 			"Scan": "Сканировать",
@@ -106,7 +107,7 @@
 		},
 		"CategoryPricePer": {
 			"PerKg": "Цена за кг",
-			"PerLiter": "Price per liter",
+			"PerLiter": "Цена за литр",
 			"PerUnit": "Цена за единицу товара"
 		},
 		"Title": "Добавить одну цену",
@@ -120,12 +121,13 @@
 		}
 	},
 	"BarcodeScanner": {
-		"CameraError": "The camera could not be started: {error}",
+		"CameraError": "Не удалось запустить камеру: {error}",
 		"Htlm5-qrcode": {
 			"Text": "работает на {url}"
 		},
-		"SimilarBarcodes": "Similar barcodes",
-		"SimilarBarcodesExplanation": "These products have barcodes that are close to the detected barcode. Maybe one of them is the product you are looking for?"
+		"NotSupported": "Этот сканер штрихкодов не поддерживается вашим браузером. Вы можете выбрать другой в настройках.",
+		"SimilarBarcodes": "Похожие штрихкоды",
+		"SimilarBarcodesExplanation": "У этих продуктов штрихкоды близки к распознанному. Возможно, среди них есть тот, что вы ищете?"
 	},
 	"BarcodeManualInput": {
 		"Barcode": "Штрих-код",
@@ -133,7 +135,7 @@
 	},
 	"Challenge": {
 		"Title": "Вызов сообществу",
-		"Subtitle": "Join other food price enthusiasts in gathering information about {challenge_title}. {challenge_subtitle}",
+		"Subtitle": "Присоединяйтесь к другим энтузиастам цен на продукты и помогайте собирать информацию о {challenge_title}. {challenge_subtitle}",
 		"StepTakePictures": {
 			"Title": "Фотографируйте ценники в магазинах",
 			"line1": "Фотографии могут включать один или несколько ценников. Штрихкоды должны быть читаемыми. Например:",
@@ -148,11 +150,11 @@
 			"line4": "Это совместная работа. Даже если вы не отправляли фотографии, вы все равно можете помочь другим, подтвердив свое участие."
 		},
 		"StepCategories": {
-			"Title": "Add products to the categories",
-			"line1": "Many products belong to the challenge categories but are not yet categorized as such in {name}, so their prices don't count towards the challenge.",
-			"line2": "Hunger Games is a game where you confirm the categories our robots have guessed for products. Answering the questions for the challenge categories will add the missing products.",
-			"line3": "Questions are grouped by sub-category, so the game will first show you a list of sub-categories to choose from.",
-			"line4": "Pick a category to start playing!"
+			"Title": "Добавьте продукты в категории",
+			"line1": "Многие продукты относятся к категориям челленджа, но ещё не отнесены к ним в {name}, поэтому их цены не учитываются в челлендже.",
+			"line2": "Hunger Games — это игра, в которой вы подтверждаете категории, угаданные нашими роботами для продуктов. Ответы на вопросы по категориям челленджа помогут добавить недостающие продукты.",
+			"line3": "Вопросы сгруппированы по подкатегориям, поэтому сначала игра покажет список подкатегорий на выбор.",
+			"line4": "Выберите категорию, чтобы начать игру!"
 		},
 		"PicturesAddedByYou": "Фотографии добавлены вами",
 		"Prices": "{challenge_title} цены",
@@ -196,10 +198,10 @@
 		"Added": "Добавлен",
 		"AdditionalInfo": "Дополнительная информация",
 		"All": "Все",
-		"Badge": "Badge",
-		"Badges": "Badges",
-		"BadgeCount": "{count} badges | {count} badge | {count} badges",
-		"BadgeAchievementDate": "Achievement date",
+		"Badge": "Значок",
+		"Badges": "Значки",
+		"BadgeCount": "{count} значков | {count} значок | {count} значков",
+		"BadgeAchievementDate": "Дата получения",
 		"Barcode": "Штрих-код",
 		"Barcodes": "Штрих-коды",
 		"BarcodeScan": "Сканировать штрихкод",
@@ -221,7 +223,7 @@
 		"CATEGORY": "Категория",
 		"Category": "Категория",
 		"Categories": "Категории",
-		"CategoryMissing": "Category missing",
+		"CategoryMissing": "Категория не указана",
 		"CategoryTotal": "{count} категории | {count} категории | {count} категории",
 		"Challenge": "Вызов",
 		"Challenges": "Вызовы",
@@ -230,7 +232,7 @@
 		"ChallengeCount": "{count} вызовы | {count} вызов | {count} вызовы",
 		"City": "Город",
 		"Cities": "Города",
-		"CityCount": "{count} cities | {count} city | {count} cities",
+		"CityCount": "{count} городов | {count} город | {count} городов",
 		"Chart": "Диаграмма",
 		"Clear": "Очистить",
 		"Close": "Закрыть",
@@ -238,9 +240,9 @@
 		"Community": "Сообщество",
 		"CommunityPrices": "Цены сообщества",
 		"CommunityProofs": "Доказательства сообщества",
-		"Congratulations": "Congratulations",
-		"CongratulationsFirstPriceInLocation": "Congratulations, you're the first contributor to upload a price in this location!",
-		"CongratulationsFirstProofInLocation": "Congratulations, you're the first contributor to upload a proof in this location!",
+		"Congratulations": "Поздравляем!",
+		"CongratulationsFirstPriceInLocation": "Поздравляем! Вы первый участник, добавивший цену в этом месте!",
+		"CongratulationsFirstProofInLocation": "Поздравляем! Вы первый участник, добавивший подтверждение в этом месте!",
 		"Consumption": "Потребление",
 		"ConsumptionPrices": "Потребительские цены",
 		"ConsumptionProofs": "Доказательства потребления",
@@ -249,7 +251,7 @@
 		"Contributions": "Вклад",
 		"Confirm": "Подтвердить",
 		"Count": "Кол-во",
-		"CountToday": "+{count} today",
+		"CountToday": "+{count} сегодня",
 		"Country": "Страна",
 		"Countries": "Страны",
 		"CountryCount": "{count} страны | {count} страна | {count} страны",
@@ -263,7 +265,7 @@
 		"Dashboard": "Панель инструментов",
 		"DisplayNoun": "Показать",
 		"DisplayVerb": "Показать",
-		"Displays": "Displays",
+		"Displays": "Показы",
 		"DisplayList": "Список",
 		"DisplayPriceList": "Список",
 		"DisplayTable": "Таблица",
@@ -271,15 +273,15 @@
 		"DisplayPriceMap": "Карта",
 		"DisplayPriceChart": "Диаграмма",
 		"Done": "Готово",
-		"EndingSoon": "Ending soon",
+		"EndingSoon": "Скоро завершится",
 		"Error": "Ошибка",
 		"Experiment": "Эксперимент",
 		"Experiments": "Эксперименты",
 		"Explore": "Исследовать",
 		"FromPriceTag": "С ценника",
-		"FromPriceTags": "From price tags",
+		"FromPriceTags": "По ценникам",
 		"FromReceipt": "Из квитанции",
-		"GoToProof": "Go to proof",
+		"GoToProof": "Перейти к подтверждению",
 		"Join": "Вступить",
 		"Label": "Маркировка",
 		"Labels": "Маркировки",
@@ -296,7 +298,7 @@
 		"LocationFindShop": "Найти местоположение магазина",
 		"LocationMissing": "Местоположение отсутствует",
 		"LocationSearchByName": "Поиск по имени и городу",
-		"LocationsCompare": "Compare 2 locations",
+		"LocationsCompare": "Сравнить 2 магазина",
 		"Date": "Дата",
 		"DateMissing": "Дата отсутствует",
 		"DateProofHelpText": "Дата фотографии.",
@@ -323,41 +325,41 @@
 		"ExamplesWithColonAndValue": "Примеры: {value}",
 		"Edit": "Редактировать",
 		"End": "Конец",
-		"ErrorServer": "Error: server error",
-		"Favorite": "Favorite",
-		"FavoritesAdd": "Add to favorites",
-		"FavoritesRemove": "Remove from favorites",
+		"ErrorServer": "Ошибка: ошибка сервера",
+		"Favorite": "Избранное",
+		"FavoritesAdd": "Добавить в избранное",
+		"FavoritesRemove": "Убрать из избранного",
 		"FieldIsRequired": "Поле обязательно для заполнения",
 		"FilterNoun": "Фильтр",
 		"FilterVerb": "Фильтр",
-		"Filters": "Filters",
+		"Filters": "Фильтры",
 		"FilterChallengesShowAllStatus": "Показать все испытания",
 		"FilterWithPriceCount": "С ценами",
 		"FilterWithLocationCount": "С местоположениями",
 		"FilterProductWithPriceCount": "С ценой",
 		"FilterProductWithPriceCountHide": "Скрыть продукты с ценами",
-		"FilterProductWithPriceOwner": "Show only products with my prices",
+		"FilterProductWithPriceOwner": "Показывать только продукты с моими ценами",
 		"FilterProductWithoutPriceCount": "Без цен",
 		"FilterPriceMoreThan30DaysHide": "Скрыть цены старше 30 дней",
 		"FilterProofWithPriceCountHide": "Скрыть доказательства с ценами",
-		"FilterPriceTagWithProofOwner": "Show only prices from my proofs",
-		"FilterPriceTagWithTagPredictionBarcodeValid": "Show only prices with a valid barcode",
-		"FilterPriceTagWithTagPredictionProductExists": "Show only prices with a valid product",
-		"FilterPriceTagWithTagPredictionCategoryTagValid": "Show only prices with a valid category tag",
-		"FilterPriceTagWithTagInvalidInclude": "Include prices flagged as invalid (AI)",
+		"FilterPriceTagWithProofOwner": "Показывать только цены из моих подтверждений",
+		"FilterPriceTagWithTagPredictionBarcodeValid": "Показывать только цены с действительным штрихкодом",
+		"FilterPriceTagWithTagPredictionProductExists": "Показывать только цены с корректным продуктом",
+		"FilterPriceTagWithTagPredictionCategoryTagValid": "Показывать только цены с корректной меткой категории",
+		"FilterPriceTagWithTagInvalidInclude": "Включать цены, отмеченные ИИ как некорректные",
 		"FilterLocationWithPriceCountHide": "Скрыть местоположения с ценами",
 		"FilterUserWithPriceCountHide": "Скрыть участников с ценами",
-		"FilterFlagShowClosed": "Include closed reports",
+		"FilterFlagShowClosed": "Включать закрытые жалобы",
 		"Fix": "Исправить",
 		"FAQ": "Часто задаваемые вопросы",
 		"FrequentlyAskedQuestions": "Часто задаваемые вопросы",
-		"GDPR_REQUEST": "GDPR request",
+		"GDPR_REQUEST": "Запрос GDPR",
 		"Group": "Группа",
 		"Help": "Помощь",
 		"Here": "Здесь",
 		"History": "История",
-		"HistoryPrice": "Price history",
-		"HistoryProof": "Proof history",
+		"HistoryPrice": "История цен",
+		"HistoryProof": "История подтверждений",
 		"Image": "Изображение",
 		"ImageSelect": "Выберите изображение",
 		"ImageSelectMultiple": "Выбрать изображения",
@@ -389,19 +391,19 @@
 		"MyProofs": "Мои доказательства",
 		"MyStats": "Моя статистика",
 		"New": "Новый",
-		"NextProof": "Next proof",
+		"NextProof": "Следующее подтверждение",
 		"NoBarcode": "Нет штрихкода",
 		"NotAnError": "Не ошибка",
 		"NotAPrice": "Не цена",
 		"Offline": "Офлайн",
 		"Online": "Онлайн",
 		"Open": "Открыть",
-		"OpenWithTheAssistant": "Open with the assistant",
-		"OrderNoun": "Order",
-		"OrderVerb": "Order",
-		"Orders": "Orders",
-		"OrderFlagCreatedDESC": "Report date",
-		"OrderFlagReasonASC": "Report reason",
+		"OpenWithTheAssistant": "Открыть в помощнике",
+		"OrderNoun": "Заказ",
+		"OrderVerb": "Заказ",
+		"Orders": "Заказы",
+		"OrderFlagCreatedDESC": "Дата жалобы",
+		"OrderFlagReasonASC": "Причина жалобы",
 		"OrderNameASC": "Название",
 		"OrderLocationCountDESC": "Количество мест",
 		"OrderProductUniqueScansDESC": "Количество сканирований",
@@ -432,19 +434,19 @@
 		"PicturesAddedByYou": "Фотографии добавлены вами",
 		"PRICE_TAG": "Ценник",
 		"PriceTags": "Ценники",
-		"PriceTagsBoundingBoxesDisplay": "Display price tag bounding boxes",
-		"PriceTagsBoundingBoxesHide": "Hide price tag bounding boxes",
+		"PriceTagsBoundingBoxesDisplay": "Показывать рамки ценников",
+		"PriceTagsBoundingBoxesHide": "Скрывать рамки ценников",
 		"PriceCount": "{count} цены | {count} цены | {count} цены",
 		"PriceAddedCount": "{count} цены добавлены | {count} цены добавлены | {count} цены добавлены",
-		"PriceAddProgress": "{numberOfPricesAdded} / {totalNumberOfPrices} prices added",
-		"PriceNotAddedCount": "{count} prices could not be added | {count} price could not be added | {count} prices could not be added",
+		"PriceAddProgress": "Добавлено цен: {numberOfPricesAdded} / {totalNumberOfPrices}",
+		"PriceNotAddedCount": "{count} цен не удалось добавить | {count} цену не удалось добавить | {count} цен не удалось добавить",
 		"PriceToValidateCount": "{count} цены для проверки | {count} цены для проверки | {count} цены для проверки",
 		"PriceCreated": "Цена создана!",
 		"PriceMissing": "Цена отсутствует",
 		"PricePerMissing": "Цена за отсутствующий",
-		"PriceDiscountInvalid": "Discounted price is higher than full price",
+		"PriceDiscountInvalid": "Цена со скидкой выше полной цены",
 		"PriceAlreadyUploaded": "Цена уже загружена",
-		"PriceTagAlreadyHandled": "Price tag already handled",
+		"PriceTagAlreadyHandled": "Ценник уже обработан",
 		"PriceReadyToBeUploaded": "Цена готова к загрузке",
 		"PricesAlreadyUploaded": "Цены уже загружены",
 		"PricesAll": "Все цены",
@@ -456,7 +458,7 @@
 		"Private": "Частный",
 		"Privacy": "Конфиденциальность",
 		"ProductCount": "{count} продуктов | {count} продуктов | {count} продуктов",
-		"ProductCreated": "Product created!",
+		"ProductCreated": "Продукт создан!",
 		"ProductsCreated": "Созданные продукты",
 		"ProductFind": "Найти продукт",
 		"ProductMissing": "Продукт отсутствует",
@@ -475,7 +477,7 @@
 		"Public": "Публичный",
 		"Quantity": "Количество",
 		"QuantityBought": "Количество купленных",
-		"QuantityMissing": "Quantity missing",
+		"QuantityMissing": "Не указано количество",
 		"Rank": "Классифицировать",
 		"Reason": "Причина",
 		"RECEIPT": "Чек",
@@ -483,24 +485,24 @@
 		"Receipts": "Квитанции",
 		"ReceiptPriceCount": "Количество цен",
 		"ReceiptPriceTotal": "Общая сумма",
-		"ReceiptOwnerConsumption": "Track in my consumption dashboard",
+		"ReceiptOwnerConsumption": "Отслеживать в панели потребления",
 		"ReceiptOnlineDeliveryCosts": "Стоимость доставки",
 		"Recent": "Недавние",
 		"Re-open": "Повторно открыть",
 		"ReportProblem": "Сообщить о проблеме",
-		"ReportCount": "{count} reports | {count} report | {count} reports",
+		"ReportCount": "{count} жалоб | {count} жалоба | {count} жалоб",
 		"Reset": "Сбросить",
 		"Resolved": "Решено",
-		"Reuses": "Reuses",
-		"ReusesKnown": "Known reuses",
+		"Reuses": "Повторное использование",
+		"ReusesKnown": "Известные случаи повторного использования",
 		"Save": "Сохранить",
 		"Search": "Поиск",
 		"Select": "Выбрать",
 		"Send": "Отправить",
-		"ServerError": "Error: server error",
+		"ServerError": "Ошибка: ошибка сервера",
 		"Settings": "Настройки",
-		"SHOP_IMPORT": "Shop import",
-		"SignInOFFAccount": "Sign in with your {url} credentials",
+		"SHOP_IMPORT": "Импорт из магазина",
+		"SignInOFFAccount": "Войдите со своими учётными данными {url}",
 		"SignedIn": "Вход выполнен!",
 		"SignIn": "Войти",
 		"SignOut": "Выйти",
@@ -511,9 +513,9 @@
 		"Start": "Начать",
 		"Stats": "Статистика",
 		"Status": "Статус",
-		"SuggestedBarcodeWithColon": "Suggested barcode:",
-		"SuggestedLocationsWithColon": "Suggested locations:",
-		"SuggestedWithColon": "Suggested:",
+		"SuggestedBarcodeWithColon": "Предложенный штрихкод:",
+		"SuggestedLocationsWithColon": "Предложенные места:",
+		"SuggestedWithColon": "Предложено:",
 		"Summary": "Резюме",
 		"TaglineOriginal": "Открытая краудсорсинговая база данных цен на еду",
 		"TaglineAlt1": "Открытая краудсорсинговая база данных цен",
@@ -530,40 +532,40 @@
 		"TopCities": "Лучшие города",
 		"TopCountries": "Лучшие страны",
 		"Top": "Лучшие",
-		"Truncate": "Truncate",
-		"Truncated": "Truncated",
+		"Truncate": "Обрезать",
+		"Truncated": "Обрезано",
 		"TryItOut": "Попробуйте это",
 		"Type": "Тип",
 		"UnknownProduct": "Неизвестный продукт",
-		"UnknownProductSource": "Unknown product source",
-		"UnknownSource": "Unknown source",
+		"UnknownProductSource": "Неизвестный источник продукта",
+		"UnknownSource": "Неизвестный источник",
 		"UnitGram": "g",
 		"UnitKilogram": "kg",
-		"UnitMililitre": "mL",
+		"UnitMililitre": "мл",
 		"UnitLitre": "L",
-		"Unreadable": "Unreadable",
+		"Unreadable": "Нечитаемо",
 		"Upload": "Загрузить",
-		"UploadMultipleImages": "Upload {count} image | Upload {count} images",
-		"UploadMultiplePictures": "Upload {count} picture | Upload {count} pictures",
-		"UploadMultipleProofs": "Upload {count} proof | Upload {count} proofs",
-		"UploadMultiplePrices": "Upload {count} price | Upload {count} prices",
+		"UploadMultipleImages": "Загрузить {count} изображение | Загрузить {count} изображений",
+		"UploadMultiplePictures": "Загрузить {count} фото | Загрузить {count} фото",
+		"UploadMultipleProofs": "Загрузить {count} подтверждение | Загрузить {count} подтверждений",
+		"UploadMultiplePrices": "Загрузить {count} цену | Загрузить {count} цен",
 		"URL": "URL",
-		"URLInvalid": "Invalid URL",
+		"URLInvalid": "Некорректный URL",
 		"User": "Пользователь",
 		"Users": "Пользователи",
-		"UserCount": "{count} users | {count} user | {count} users",
-		"UserContributorCount": "{count} contributors | {count} contributor | {count} contributors",
-		"UserIsModerator": "You are a moderator",
-		"UserIsModeratorCanEditPrice": "You can edit this price because you are a moderator",
-		"UserIsModeratorCanDeletePrice": "You can delete this price because you are a moderator",
-		"UserIsModeratorCanEditProof": "You can edit this proof because you are a moderator",
-		"UserIsModeratorCanDeleteProof": "You can delete this proof because you are a moderator",
-		"UserIsNotPriceOwner": "You are not the price owner",
-		"UserIsNotProofOwner": "You are not the proof owner",
+		"UserCount": "{count} пользователей | {count} пользователь | {count} пользователей",
+		"UserContributorCount": "{count} участников | {count} участник | {count} участников",
+		"UserIsModerator": "Вы модератор",
+		"UserIsModeratorCanEditPrice": "Вы можете редактировать эту цену, так как вы модератор",
+		"UserIsModeratorCanDeletePrice": "Вы можете удалить эту цену, так как вы модератор",
+		"UserIsModeratorCanEditProof": "Вы можете редактировать это подтверждение, так как вы модератор",
+		"UserIsModeratorCanDeleteProof": "Вы можете удалить это подтверждение, так как вы модератор",
+		"UserIsNotPriceOwner": "Вы не владелец этой цены",
+		"UserIsNotProofOwner": "Вы не владелец этого подтверждения",
 		"UserNotFound": "Пользователь не найден",
 		"Validate": "Подтвердить",
-		"ValidatePrices": "Validate prices",
-		"ValidatePricesWithAI": "Validate prices with AI",
+		"ValidatePrices": "Проверить цены",
+		"ValidatePricesWithAI": "Проверить цены с помощью ИИ",
 		"ValidatePricesFromCommunity": "Проверить цены от сообщества",
 		"View": "Вид",
 		"Website": "Веб-сайт",
@@ -571,7 +573,7 @@
 		"WithoutAPrice": "Без цены",
 		"Year": "Год",
 		"Years": "Годы",
-		"YearCount": "{count} years | {count} year | {count} years",
+		"YearCount": "{count} лет | {count} год | {count} лет",
 		"Yes": "Да",
 		"No": "Нет",
 		"Food": "Еда",
@@ -579,95 +581,95 @@
 		"Beauty": "Красота"
 	},
 	"CountryFilter": {
-		"Search": "Search a country"
+		"Search": "Поиск страны"
 	},
 	"ContributionAssistant": {
 		"Steps": {
-			"ProofSelect": "1. Proof selection",
-			"LabelsExtraction": "2. Labels extraction",
-			"Cleanup": "3. Cleanup",
-			"Summary": "4. Summary"
+			"ProofSelect": "1. Выбор подтверждения",
+			"LabelsExtraction": "Выделение этикеток",
+			"Cleanup": "3. Очистка",
+			"Summary": "4. Итоги"
 		},
-		"BoundingBoxesFromServerWarning": "No labels could be automatically detected. Please manually draw squares around the labels.",
-		"FindBoundingBoxes": "Automatically find labels",
-		"FindBoundingBoxesRunning": "Automatic label detection is running. Please wait...",
+		"BoundingBoxesFromServerWarning": "Не удалось автоматически найти этикетки. Пожалуйста, обведите этикетки вручную.",
+		"FindBoundingBoxes": "Найти этикетки автоматически",
+		"FindBoundingBoxesRunning": "Идёт автоматическое распознавание этикеток. Пожалуйста, подождите...",
 		"LabelsExtractionSteps": {
-			"DrawBoundingBoxes": "1. Draw squares around the labels",
-			"CheckLabels": "2. Check the readability of labels",
-			"SendLabels": "3. Send the labels for automatic processing",
-			"SendLabelsButton": "Send labels"
+			"DrawBoundingBoxes": "1. Обведите этикетки",
+			"CheckLabels": "2. Проверьте читаемость этикеток",
+			"SendLabels": "3. Отправьте этикетки на автоматическую обработку",
+			"SendLabelsButton": "Отправить этикетки"
 		},
-		"PricesAlreadyAdded": "Prices already added",
+		"PricesAlreadyAdded": "Цены уже добавлены",
 		"PricesWithoutProductOrCategory": "Цены без указания товара или категории",
-		"PricesMarkedAsError": "Prices marked as error",
-		"PriceAddConfirmationMessage": "{numberOfPricesAdded} price(s) will be added to an existing proof on the {date} at {locationName}",
-		"PriceAddProgress": "{numberOfPricesAdded} / {totalNumberOfPrices} prices added",
-		"WaitForUpload": "Please wait for upload",
-		"GoToProof": "Go to proof",
-		"NextProof": "Next proof",
-		"ChooseNextProof": "Choose another proof to handle",
-		"AutomaticBoundingBoxSource": "automatic",
-		"ManualBoundingBoxSource": "manual",
-		"DetectedBarcode": "Detected barcode: {barcode}",
-		"LabelProcessingErrorMessage": "Error: label automatic processing failed",
+		"PricesMarkedAsError": "Цены, отмеченные как ошибочные",
+		"PriceAddConfirmationMessage": "{numberOfPricesAdded} цена (цены) будет добавлена к существующему подтверждению в {date} по адресу {locationName}",
+		"PriceAddProgress": "Добавлено цен: {numberOfPricesAdded} / {totalNumberOfPrices}",
+		"WaitForUpload": "Пожалуйста, дождитесь загрузки",
+		"GoToProof": "Перейти к подтверждению",
+		"NextProof": "Следующее подтверждение",
+		"ChooseNextProof": "Выберите другое подтверждение для обработки",
+		"AutomaticBoundingBoxSource": "автоматически",
+		"ManualBoundingBoxSource": "вручную",
+		"DetectedBarcode": "Распознанный штрихкод: {barcode}",
+		"LabelProcessingErrorMessage": "Ошибка: не удалось автоматически обработать этикетку",
 		"PriceTagLabels": {
-			"PriceTagWithoutPrice": "Price tag without a price",
-			"PriceTagWithPrice": "Price tag with a price",
-			"PriceTagTruncated": "Price tag marked as truncated",
-			"PriceTagUnreadable": "Price tag marked as unreadable",
-			"PriceTagNotAPrice": "Price tag marked as not a price",
+			"PriceTagWithoutPrice": "Ценник без цены",
+			"PriceTagWithPrice": "Ценник с ценой",
+			"PriceTagTruncated": "Ценник отмечен как обрезанный",
+			"PriceTagUnreadable": "Ценник отмечен как нечитаемый",
+			"PriceTagNotAPrice": "Ценник отмечен как «не ценник»",
 			"PriceTagNoBarcode": "Ценник отмечен как без штрихкода",
 			"PriceTagOther": "Ценник отмечен как другой",
-			"NewPriceTag": "New price tag"
+			"NewPriceTag": "Новый ценник"
 		},
-		"OpenWithTheAssistant": "Open with the assistant",
-		"ProofNotPriceTag": "This proof is not a price tag."
+		"OpenWithTheAssistant": "Открыть в помощнике",
+		"ProofNotPriceTag": "Это подтверждение не является ценником."
 	},
 	"Community": {
-		"JoinUs": "Join us!",
-		"HowToUseTheData": "Use the data"
+		"JoinUs": "Присоединяйтесь!",
+		"HowToUseTheData": "Использовать данные"
 	},
 	"Contribute": {
-		"OtherWaysToContribute": "Other ways to contribute",
-		"FidelityCardGDPRRequest": "You have a fidelity card? You can {gdpr_request_link}",
-		"GDPRRequestLink": "make a GDPR request and upload the list of prices",
-		"ParticipateInChallenges": "Participate in one of our challenges",
-		"LearnMoreAboutCommunity": "Learn more about the Open Prices project and its community",
+		"OtherWaysToContribute": "Другие способы участия",
+		"FidelityCardGDPRRequest": "У вас есть карта лояльности? Вы можете {gdpr_request_link}",
+		"GDPRRequestLink": "направить запрос в соответствии с GDPR и загрузить список цен",
+		"ParticipateInChallenges": "Принять участие в одном из наших челленджей",
+		"LearnMoreAboutCommunity": "Узнать больше о проекте Open Prices и его сообществе",
 		"ContributeToOFF": "Внесите свой вклад в Open Food Facts"
 	},
 	"ChangeCurrencyDialog": {
-		"Title": "Choose one of your favorite currencies",
+		"Title": "Выберите одну из любимых валют",
 		"Currency": "Валюта",
-		"AddCurrencies": "Add currencies in Settings",
-		"AddCurrenciesWarning": "You will be redirected to the Settings page but will lose any info you have entered on this page.",
-		"Select": "Select {currency_code}"
+		"AddCurrencies": "Добавить валюты в настройках",
+		"AddCurrenciesWarning": "Вы будете перенаправлены на страницу настроек, но введённые на этой странице данные будут потеряны.",
+		"Select": "Выбрать {currency_code}"
 	},
 	"CreateOffProduct": {
-		"SelectUnknownProduct": "Select unknown product",
-		"SelectUnknownProductGuide": "Or select an unknown product to add",
+		"SelectUnknownProduct": "Выбрать неизвестный продукт",
+		"SelectUnknownProductGuide": "Или выберите неизвестный продукт, чтобы добавить его",
 		"CountriesWhereSold": "Страны продажи",
 		"CreateNewProduct": "Создать новый продукт",
 		"CreateProduct": "Создать продукт",
 		"EnableCropMode": "Включить режим обрезки",
 		"Flavor": "Выберите проект, в котором будет создан продукт.",
-		"NextProof": "Next proof",
-		"OtherLanguages": "Other languages",
+		"NextProof": "Следующее подтверждение",
+		"OtherLanguages": "Другие языки",
 		"PreviousProof": "Предыдущее доказательство",
 		"ProductAlreadyExists": "Продукт уже существует",
-		"ProductLanguage": "Product language",
+		"ProductLanguage": "Язык продукта",
 		"ProofNumberOfOutProofs": "Доказательство ({numberOfOutProofs}/{totalNumberOfProofs})",
 		"StoresWhereSold": "Магазины, где продается",
-		"SyncingProduct": "Syncing the product…",
+		"SyncingProduct": "Синхронизация продукта…",
 		"UseCropModeToAddImage": "Чтобы добавить изображение продукта, включите режим кадрирования под пробным изображением и нарисуйте прямоугольник вокруг продукта.",
 		"ProductMissingPromoBanner": "Эксперимент: создать этот продукт, используя данные из Open Prices."
 	},
 	"UserRecentProofsDialog": {
-		"SelectRecentProof": "Select one of your recent proofs"
+		"SelectRecentProof": "Выберите одно из ваших недавних подтверждений"
 	},
 	"Footer": {
 		"About": "О приложении",
 		"Stats": "Статистика",
-		"TagLine": "{name} is an {url} project."
+		"TagLine": "{name} — проект {url}."
 	},
 	"Header": {
 		"Dashboard": "Панель инструментов",
@@ -676,26 +678,26 @@
 		"SignOut": "Выйти"
 	},
 	"Theme": {
-		"LightMode": "Light mode",
-		"DarkMode": "Dark mode"
+		"LightMode": "Светлая тема",
+		"DarkMode": "Тёмная тема"
 	},
 	"Home": {
 		"AddPrice": "Добавить цену",
 		"LatestPrices": "Последние цены",
 		"ProofAdd": "Добавить доказательство",
 		"SearchProduct": "Искать товар",
-		"SettingsUpdated": "Settings updated!",
-		"TodayPriceStat": "No prices added today | {todayPriceNumber} new prices added today | {todayPriceNumber} new prices added today!",
+		"SettingsUpdated": "Настройки обновлены!",
+		"TodayPriceStat": "Сегодня цены не добавлялись | Сегодня добавлена {todayPriceNumber} новая цена | Сегодня добавлено {todayPriceNumber} новых цен!",
 		"Welcome": {
-			"Generic": "An open crowdsourced database of prices 🏷🍊💲",
-			"Subtitle": "An open crowdsourced database of food prices 🏷🍊💲",
-			"Title": "Welcome to {name}!"
+			"Generic": "Открытая краудсорсинговая база цен 🏷🍊💲",
+			"Subtitle": "Открытая краудсорсинговая база цен на продукты питания 🏷🍊💲",
+			"Title": "Добро пожаловать в {name}!"
 		}
 	},
 	"LocationDetail": {
 		"LatestPrices": "Последние цены",
 		"LoadMore": "Загрузить ещё",
-		"LocationNotFound": "Location not found in OpenStreetMap... Don't hesitate to add it :)"
+		"LocationNotFound": "Место не найдено в OpenStreetMap... Не стесняйтесь добавить его :)"
 	},
 	"LocationSelector": {
 		"Clear": "Очистить",
@@ -705,53 +707,53 @@
 		"PoweredBy": {
 			"text": "работает на {url}"
 		},
-		"FavoriteLocations": "No favorite locations | Favorite location {favoriteLocationNumber} | Favorite locations {favoriteLocationNumber}",
-		"RecentLocations": "No recent locations | Recent location {recentLocationNumber}| Recent locations {recentLocationNumber}",
-		"Result": "Result {resultNumber} | Results {resultNumber}",
-		"SearchByName": "Search for your shop by name and city",
-		"SearchError": "The location search failed. Please check your connection and try again.",
-		"Title": "Find your shop location",
-		"Warning": "The search engine to find a shop is currently not very precise.{newline}Don't hesitate to add the street name to narrow down the results.{newline}Examples: Carrefour City 15e Paris ; Sainsbury's camden London"
+		"FavoriteLocations": "Нет избранных мест | Избранное место {favoriteLocationNumber} | Избранные места {favoriteLocationNumber}",
+		"RecentLocations": "Нет недавних мест | Недавнее место {recentLocationNumber} | Недавние места {recentLocationNumber}",
+		"Result": "Результат {resultNumber} | Результаты {resultNumber}",
+		"SearchByName": "Найдите свой магазин по названию и городу",
+		"SearchError": "Не удалось выполнить поиск места. Проверьте подключение и попробуйте ещё раз.",
+		"Title": "Найдите местоположение магазина",
+		"Warning": "Поиск магазинов пока работает не очень точно.{newline}Не стесняйтесь указывать название улицы, чтобы сузить результаты.{newline}Примеры: Carrefour City 15e Paris ; Sainsbury's camden London"
 	},
 	"NearbyPriceFilter": {
-		"ActiveButton": "Nearby ({radius} km)",
-		"Button": "Nearby",
-		"ChooseLocation": "Choose a location",
-		"CurrentPosition": "Current position",
-		"GeolocationFailed": "Your position could not be retrieved. Check the browser location permission or choose a location instead.",
-		"GeolocationUnsupported": "Location is not supported by this browser. Choose a location instead.",
-		"LocationSourceHelp": "The selected place is used only for its coordinates. Price addresses come from the Open Prices location data enriched from OpenStreetMap.",
-		"MissingCoordinates": "This place has no usable coordinates.",
-		"Radius": "Radius",
-		"RadiusValue": "{radius} km",
-		"SelectedLocation": "Selected location",
-		"Title": "Prices near a location",
-		"UseCurrentPosition": "Use my position"
+		"ActiveButton": "Рядом ({radius} км)",
+		"Button": "Рядом",
+		"ChooseLocation": "Выбрать место",
+		"CurrentPosition": "Текущее местоположение",
+		"GeolocationFailed": "Не удалось определить ваше местоположение. Проверьте разрешение на доступ к геолокации в браузере или выберите место вручную.",
+		"GeolocationUnsupported": "Определение местоположения не поддерживается этим браузером. Выберите место вручную.",
+		"LocationSourceHelp": "Выбранное место используется только для определения координат. Адреса цен берутся из данных о местах Open Prices, дополненных на основе OpenStreetMap.",
+		"MissingCoordinates": "У этого места нет пригодных координат.",
+		"Radius": "Радиус",
+		"RadiusValue": "{radius} км",
+		"SelectedLocation": "Выбранное место",
+		"Title": "Цены рядом с выбранным местом",
+		"UseCurrentPosition": "Использовать моё местоположение"
 	},
 	"NotFound": {
-		"Subtitle": "The page you requested doesn't seem to exist...",
-		"Title": "Not found"
+		"Subtitle": "Похоже, запрошенной страницы не существует...",
+		"Title": "Не найдено"
 	},
 	"PriceCard": {
 		"Discount": "Скидка",
-		"PriceDate": "on {date}",
-		"PriceValueDisplayKilogram": "{0} / kg",
-		"PriceValueDisplayLitre": "{0} / L",
-		"PriceValueDisplayUnit": "{0} / unit",
+		"PriceDate": "от {date}",
+		"PriceValueDisplayKilogram": "{0} / кг",
+		"PriceValueDisplayLitre": "{0} / л",
+		"PriceValueDisplayUnit": "{0} / ед.",
 		"Proof": "Доказательство",
 		"FullPrice": "Полная цена",
 		"UnknownProduct": "Неизвестный продукт"
 	},
 	"PriceDelete": {
-		"Confirmation": "Are you sure you want to delete this price?",
+		"Confirmation": "Вы уверены, что хотите удалить эту цену?",
 		"Delete": "Удалить",
-		"Success": "Price deleted!",
-		"Title": "Delete a price"
+		"Success": "Цена удалена!",
+		"Title": "Удалить цену"
 	},
 	"PriceEdit": {
 		"Save": "Сохранить",
-		"Success": "Price edited!",
-		"Title": "Edit a price"
+		"Success": "Цена изменена!",
+		"Title": "Редактировать цену"
 	},
 	"PriceForm": {
 		"Discount": "Скидка?",
@@ -764,76 +766,76 @@
 		"Title": "Последние цены"
 	},
 	"PriceRules": {
-		"AmountRequired": "Price is required",
-		"NoSpaces": "Please don't use spaces",
-		"Number": "Input a number",
-		"Positive": "Price may not be negative",
-		"TwoDecimals": "Only two decimals allowed",
-		"ThreeDecimals": "Only three decimals allowed"
+		"AmountRequired": "Необходимо указать цену",
+		"NoSpaces": "Пожалуйста, не используйте пробелы",
+		"Number": "Введите число",
+		"Positive": "Цена не может быть отрицательной",
+		"TwoDecimals": "Допускается не более двух знаков после запятой",
+		"ThreeDecimals": "Допускается не более трёх знаков после запятой"
 	},
 	"ProductCard": {
-		"BarcodeLength": "Barcode length: {length}",
+		"BarcodeLength": "Длина штрихкода: {length}",
 		"Brands": "Марки",
 		"BrandLower": "марка",
-		"BrandMissing": "Brand missing",
-		"BrandTotal": "{count} brands",
+		"BrandMissing": "Бренд не указан",
+		"BrandTotal": "Брендов: {count}",
 		"Categories": "Категории",
 		"CategoriesLower": "категории",
-		"CategoriesMissing": "Category missing",
-		"CategoryTotal": "{count} categories",
+		"CategoriesMissing": "Категория не указана",
+		"CategoryTotal": "Категорий: {count}",
 		"Labels": "Маркировки",
 		"LabelsLower": "маркировки",
-		"LabelTotal": "{count} labels",
-		"LatestPrice": "Latest price",
+		"LabelTotal": "{count} этикеток",
+		"LatestPrice": "Последняя цена",
 		"InvalidBarcode": "Неверный штрихкод",
-		"InvalidBarcodeLength": "Invalid barcode length",
-		"ProductBrandMissing": "Product brand missing",
-		"ProductCategoriesMissing": "Product categories missing",
-		"ProductNameFromPrice": "Name taken from a contributed price: this product is not in Open Food Facts yet",
-		"ProductQuantityGram": "{0} g",
-		"ProductQuantityKilogram": "{0} kg",
-		"ProductQuantityLitre": "{0} L",
-		"ProductQuantityMililitre": "{0} mL",
-		"ProductQuantityMissing": "Product quantity missing",
-		"QuantityMissing": "Quantity missing",
+		"InvalidBarcodeLength": "Неверная длина штрихкода",
+		"ProductBrandMissing": "Бренд продукта не указан",
+		"ProductCategoriesMissing": "Категории продукта не указаны",
+		"ProductNameFromPrice": "Название взято из добавленной цены: этого продукта ещё нет в Open Food Facts",
+		"ProductQuantityGram": "{0} г",
+		"ProductQuantityKilogram": "{0} кг",
+		"ProductQuantityLitre": "{0} л",
+		"ProductQuantityMililitre": "{0} мл",
+		"ProductQuantityMissing": "Количество продукта не указано",
+		"QuantityMissing": "Не указано количество",
 		"UnknownProduct": "Неизвестный продукт"
 	},
 	"ProductDetail": {
 		"AddPrice": "Добавить цену",
-		"CategoryNotFound": "Category not found...",
+		"CategoryNotFound": "Категория не найдена...",
 		"LatestPrices": "Последние цены",
 		"LoadMore": "Загрузить ещё",
-		"ProductNotFound": "Product not found in Open Food Facts... Don't hesitate to add it :)"
+		"ProductNotFound": "Продукт не найден в Open Food Facts... Не стесняйтесь добавить его :)"
 	},
 	"ProofAdd": {
-		"HowToMultiple": "All the price tag images you select should share the same shop location, and been taken on the same day.",
-		"HowToMultipleShort": "Pictures should share the same shop location and date.",
-		"PriceValidationAllow": "Allow my pictures' prices to be extracted by AI and validated by the community",
-		"PriceTagAllowCommunityValidation": "Allow the community to validate prices extracted by AI",
-		"PriceTagAIWarning": "AI will run on your proofs to extract prices.",
-		"ReceiptAllowAI": "Allow running AI on your receipt to extract prices",
-		"ReceiptAIWarning": "AI will run on your receipt to extract prices.",
+		"HowToMultiple": "Все выбранные фотографии ценников должны быть сделаны в одном и том же магазине и в один и тот же день.",
+		"HowToMultipleShort": "Фотографии должны быть сделаны в одном и том же магазине и в один и тот же день.",
+		"PriceValidationAllow": "Разрешить ИИ извлекать цены из моих фотографий, а сообществу — проверять их",
+		"PriceTagAllowCommunityValidation": "Разрешить сообществу проверять цены, извлечённые с помощью ИИ",
+		"PriceTagAIWarning": "ИИ обработает ваши подтверждения, чтобы извлечь цены.",
+		"ReceiptAllowAI": "Разрешить ИИ обработать ваш чек и извлечь цены",
+		"ReceiptAIWarning": "ИИ обработает ваш чек, чтобы извлечь цены.",
 		"PromoProofPriceTagAddMultiple": "Чтобы загрузить несколько ценников (одно и то же местоположение магазина и дата), нажмите здесь!",
 		"PromoReceiptAssistant": "Экспериментируйте: попробуйте новый помощник по чекам, который автоматически извлекает цены из ваших чеков!",
-		"ProofUploadProgressWarning": "Do not close this tab or refresh the page while your pictures are uploading!"
+		"ProofUploadProgressWarning": "Не закрывайте эту вкладку и не обновляйте страницу, пока загружаются ваши фотографии!"
 	},
 	"ProofCard": {
 		"Proof": "Доказательство",
 		"PRICE_TAG": "Ценник",
 		"RECEIPT": "Чек",
-		"GDPR_REQUEST": "GDPR request",
-		"SHOP_IMPORT": "Shop import"
+		"GDPR_REQUEST": "Запрос GDPR",
+		"SHOP_IMPORT": "Импорт из магазина"
 	},
 	"ProofCreate": {
 		"SelectProof": "Выберите доказательство",
 		"ProofSelected": "Доказательство выбрано!",
-		"Success": "Proof created!"
+		"Success": "Подтверждение создано!"
 	},
 	"ProofDelete": {
-		"Confirmation": "Are you sure you want to delete this proof?",
+		"Confirmation": "Вы уверены, что хотите удалить это подтверждение?",
 		"Delete": "Удалить",
-		"Title": "Delete a proof",
-		"Success": "Proof deleted!"
+		"Title": "Удалить подтверждение",
+		"Success": "Подтверждение удалено!"
 	},
 	"ProofDetail": {
 		"LoadMore": "Загрузить ещё",
@@ -844,37 +846,37 @@
 		"Privacy": "Конфиденциальность"
 	},
 	"ProofEdit": {
-		"Title": "Edit a proof",
+		"Title": "Редактировать подтверждение",
 		"Save": "Сохранить",
-		"Success": "Proof edited!"
+		"Success": "Подтверждение изменено!"
 	},
 	"ReceiptAnonymize": {
-		"Title": "Anonymize a receipt",
+		"Title": "Анонимизировать чек",
 		"Save": "Сохранить",
-		"EditRedactBoxes": "Edit & redact boxes",
-		"EnableBoxDrawMode": "Enable box draw mode",
-		"EnableBoxRemoveMode": "Enable box remove mode",
-		"WaitingForReceiptUpload": "Waiting for receipt upload...",
-		"WaitingForAnonymizationPrediction": "Waiting for anonymization prediction...",
-		"Anonymize": "Anonymize"
+		"EditRedactBoxes": "Редактировать и скрывать области",
+		"EnableBoxDrawMode": "Включить режим рисования рамок",
+		"EnableBoxRemoveMode": "Включить режим удаления рамок",
+		"WaitingForReceiptUpload": "Ожидание загрузки чека...",
+		"WaitingForAnonymizationPrediction": "Ожидание результата анонимизации...",
+		"Anonymize": "Анонимизировать"
 	},
 	"ReceiptAssistant": {
-		"AddNewItem": "Add new item",
-		"NoItemsFound": "No items could be extracted from the receipt, please try again.",
-		"PriceAlreadyCreated": "Price already created",
-		"PriceAlreadyCreatedForItem": "Price already created for item",
-		"PriceReadyToBeAdded": "Price ready to be added",
-		"ProofNotOwned": "This receipt belongs to another user: only its owner can add prices.",
-		"ProofNotReceipt": "This proof is not a receipt.",
+		"AddNewItem": "Добавить новую позицию",
+		"NoItemsFound": "Не удалось извлечь из чека ни одной позиции. Попробуйте ещё раз.",
+		"PriceAlreadyCreated": "Цена уже создана",
+		"PriceAlreadyCreatedForItem": "Цена для этой позиции уже создана",
+		"PriceReadyToBeAdded": "Цена готова к добавлению",
+		"ProofNotOwned": "Этот чек принадлежит другому пользователю: добавлять цены может только его владелец.",
+		"ProofNotReceipt": "Это подтверждение не является чеком.",
 		"ReceiptItems": "Квитанции о получении",
-		"ReceiptItemsCheck": "Receipt items, check and fix",
-		"WaitForExtraction": "Automatically extracting items from the receipt, please wait..."
+		"ReceiptItemsCheck": "Позиции чека: проверьте и исправьте",
+		"WaitForExtraction": "Автоматически извлекаем позиции из чека, подождите..."
 	},
 	"ReceiptCrop": {
-		"Title": "Crop a receipt"
+		"Title": "Обрезать чек"
 	},
 	"Reuses": {
-		"AlertNew": "Your reuse is missing? Let us know {url}!",
+		"AlertNew": "Не видите свой кейс повторного использования? Дайте нам знать {url}!",
 		"Here": "здесь"
 	},
 	"Router": {
@@ -903,22 +905,22 @@
 			"Title": "Добавить доказательства"
 		},
 		"AddProofSingle": {
-			"Title": "Add a single proof"
+			"Title": "Добавить одно подтверждение"
 		},
 		"AddProofMultiple": {
-			"Title": "Add multiple proofs"
+			"Title": "Добавить несколько подтверждений"
 		},
 		"AddProofReceipt": {
 			"Title": "Приложите подтверждение (чек)."
 		},
 		"AddProofsPriceTags": {
-			"Title": "Add proofs (price tags)"
+			"Title": "Добавить подтверждения (ценники)"
 		},
 		"CompareLocations": {
-			"Title": "Compare 2 locations"
+			"Title": "Сравнить 2 магазина"
 		},
 		"Badges": {
-			"Title": "Badges"
+			"Title": "Значки"
 		},
 		"Explore": {
 			"Title": "Исследовать"
@@ -945,7 +947,7 @@
 			"Title": "Доказательства"
 		},
 		"ProofAddSingle": {
-			"Title": "Add a single proof"
+			"Title": "Добавить одно подтверждение"
 		},
 		"Receipt": {
 			"Title": "Чек"
@@ -963,14 +965,14 @@
 			"Title": "Страны"
 		},
 		"CreateOffProduct": {
-			"Title": "Create Product"
+			"Title": "Создать продукт"
 		},
 		"Experiments": {
 			"Title": "Эксперименты"
 		},
 		"Home": {
 			"Title": "Главная",
-			"Help": "{op_name} is a project to collect and share prices of products around the world. It's a publicly available dataset that can be used for research, analysis, and more!"
+			"Help": "{op_name} — проект по сбору и распространению цен на товары по всему миру. Это общедоступный набор данных, который можно использовать для исследований, анализа и многого другого!"
 		},
 		"Dashboard": {
 			"Title": "Панель инструментов"
@@ -994,7 +996,7 @@
 			"Title": "Моя панель инструментов"
 		},
 		"Reuses": {
-			"Title": "Reuses"
+			"Title": "Повторное использование"
 		},
 		"Search": {
 			"Title": "Поиск"
@@ -1021,30 +1023,30 @@
 			"Title": "Пользователи"
 		},
 		"ContributionAssistant": {
-			"Title": "Contribution Assistant"
+			"Title": "Помощник по добавлению цен"
 		},
 		"ProofPriceTagAssistant": {
 			"Title": "Помощник по проверке ценников"
 		},
 		"ReceiptAssistant": {
-			"Title": "Receipt Assistant"
+			"Title": "Помощник по чекам"
 		},
 		"Challenge": {
 			"Title": "Вызов"
 		},
 		"Challenges": {
 			"Title": "Вызовы",
-			"Help": "Challenges are a way for the community to focus their efforts and gather prices of specific products. They usually last a month, and contributors are ranked by their contribution.\n\nCheck the ongoing challenges below to participate, or visit the past challenges data."
+			"Help": "Челленджи помогают сообществу сосредоточить усилия и собрать цены на определённые товары. Обычно они длятся месяц, а участники ранжируются по своему вкладу.\n\nПосмотрите текущие челленджи ниже, чтобы присоединиться, или ознакомьтесь с данными о прошедших челленджах."
 		},
 		"CommunityChallenge": {
 			"Title": "Вызов сообществу"
 		},
 		"Validate": {
 			"Title": "Подтвердить",
-			"Help": "After a few seconds, price tags information is automatically extracted from uploaded pictures, but help is still needed to validate its accuracy. This is done as a community effort.\n\nFor each price tag shown, check that the price, barcode or category are correct, fix them if needed and confirm. When you confirm a price, it's added to the public database and shared with the community.\n\nUnreadable or invalid prices can be marked as errors. If you're unsure, you can ignore the price and let another contributor have a go at it."
+			"Help": "Через несколько секунд из загруженных фотографий автоматически извлекается информация о ценниках, но всё ещё нужна помощь в проверке её точности. Это делается общими усилиями сообщества.\n\nДля каждого показанного ценника проверьте, правильно ли указаны цена, штрихкод или категория, исправьте при необходимости и подтвердите. Когда вы подтверждаете цену, она добавляется в общедоступную базу данных и становится доступной сообществу.\n\nНечитаемые или некорректные цены можно отметить как ошибочные. Если вы не уверены, можно пропустить цену и дать другому участнику попробовать свои силы."
 		},
 		"ValidatePrices": {
-			"Title": "Validate prices"
+			"Title": "Проверить цены"
 		}
 	},
 	"Search": {
@@ -1059,39 +1061,39 @@
 		"Button": "Войти",
 		"Password": "Пароль",
 		"Title": "Войти",
-		"SignInOFFAccount": "Sign in with your {url} account",
-		"SignInWithOpenFoodFactsAuth": "Sign in with {off_name} auth",
-		"UsernameLabel": "Username",
-		"WrongCredentials": "Error: wrong credentials"
+		"SignInOFFAccount": "Войти в аккаунт {url}",
+		"SignInWithOpenFoodFactsAuth": "Войти через аутентификацию {off_name}",
+		"UsernameLabel": "Имя пользователя",
+		"WrongCredentials": "Ошибка: неверные учётные данные"
 	},
 	"Stats": {
-		"AddedToday": "Added today",
+		"AddedToday": "Добавлено сегодня",
 		"Prices": "Цены",
 		"PricesToday": "Цены добавлены сегодня",
-		"PricesTotal": "Total prices",
-		"PricesLinkedToPriceTag": "Prices linked to a price tag",
-		"ProductsWithPrices": "Products with prices",
+		"PricesTotal": "Всего цен",
+		"PricesLinkedToPriceTag": "Цены, привязанные к ценнику",
+		"ProductsWithPrices": "Товары с ценами",
 		"Title": "Статистика",
 		"Products": "Продукты",
 		"Locations": "Места",
 		"Users": "Пользователи",
 		"Total": "Всего",
 		"WithPrice": "С ценой",
-		"WithProduct": "With a product",
-		"WithProductBarcode": "With a product barcode",
-		"WithProductCategory": "With a product category",
-		"WithDiscount": "With a discount",
-		"WithoutProduct": "Without a product",
-		"WithBarcode": "With a barcode",
-		"WithCategory": "With a category",
+		"WithProduct": "С товаром",
+		"WithProductBarcode": "Со штрихкодом товара",
+		"WithProductCategory": "С категорией товара",
+		"WithDiscount": "Со скидкой",
+		"WithoutProduct": "Без товара",
+		"WithBarcode": "Со штрихкодом",
+		"WithCategory": "С категорией",
 		"PricesPerSource": "Цены за источник",
 		"ProofsPerSource": "Доказательства по источникам",
-		"PricesProofsPerSource": "Prices and proofs per source",
-		"LastUpdated": "Last updated on {date}"
+		"PricesProofsPerSource": "Цены и подтверждения по источникам",
+		"LastUpdated": "Последнее обновление: {date}"
 	},
 	"Surveys": {
-		"HelpFeatures": "Help us build the next features in {op_name}!",
-		"SurveyGamification": "Take our 1-minute gamification survey."
+		"HelpFeatures": "Помогите нам создавать следующие функции в {op_name}!",
+		"SurveyGamification": "Пройдите наш опрос о геймификации на 1 минуту."
 	},
 	"UserDashboard": {
 		"LatestPrices": "Последние цены",
@@ -1102,8 +1104,8 @@
 		"MyProofs": "Мои доказательства",
 		"Settings": "Настройки",
 		"Title": "Панель инструментов",
-		"UserPriceTotal": "{count} prices",
-		"UserProofTotal": "{count} proofs"
+		"UserPriceTotal": "Цен: {count}",
+		"UserProofTotal": "Подтверждений: {count}"
 	},
 	"UserDetail": {
 		"LatestPrices": "Последние цены",
@@ -1112,7 +1114,7 @@
 	"UserList": {
 		"LoadMore": "Загрузить ещё",
 		"Title": "Топ участников",
-		"UserTotal": "{count} contributors"
+		"UserTotal": "Участников: {count}"
 	},
 	"UserSettings": {
 		"AddingPrices": "Добавление цен",
@@ -1120,18 +1122,18 @@
 		"CountryLabel": "Страна",
 		"CurrencyLabel": "Валюта",
 		"BarcodeScanner": "Сканер штрихкодов",
-		"BarcodeScannerLibrary": "Barcode scanner library",
+		"BarcodeScannerLibrary": "Библиотека сканера штрихкодов",
 		"DefaultMode": "Режим по умолчанию",
 		"FavoriteCurrencies": "Любимые валюты",
 		"CurrencyRequired": "Требуется хотя бы одна валюта",
 		"LanguageLabel": "Языки",
 		"LocationFinder": "Поиск местонахождения",
 		"LocationDisplayOSMID": "Показать OSM ID",
-		"PriceListDisplay": "Price list diplay",
-		"PriceValidation": "Price validation",
+		"PriceListDisplay": "Отображение списка цен",
+		"PriceValidation": "Проверка цен",
 		"ProductDisplayBarcode": "Показать штрихкод",
 		"ProductDisplayCategoryTag": "Показать тег категории",
-		"ProductDisplaySource": "Display source",
+		"ProductDisplaySource": "Отображение источника",
 		"SideMenuExperimentsDisplay": "Показать 'Эксперименты'",
 		"Save": "Сохранить",
 		"Title": "Настройки",

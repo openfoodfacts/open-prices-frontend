@@ -82,6 +82,7 @@
 			"TakePicture": "Prendre une photo",
 			"Gallery": "Galerie de l'appareil",
 			"SelectFromGallery": "Sélectionner dans votre galerie",
+			"SelectPdf": "Sélectionnez un PDF (10 pages maximum)",
 			"RecentProof": "Preuve récente",
 			"SelectRecentProof": "Sélectionner une preuve récente"
 		},
@@ -124,6 +125,7 @@
 		"Htlm5-qrcode": {
 			"Text": "fonctionne avec {url}"
 		},
+		"NotSupported": "Ce lecteur de code-barres n'est pas pris en charge par votre navigateur. Vous pouvez en choisir un autre dans les paramètres.",
 		"SimilarBarcodes": "Codes-barres similaires",
 		"SimilarBarcodesExplanation": "Ces produits ont des codes-barres très proches de celui détecté. Peut-être que l'un d'eux est le produit que vous recherchez ?"
 	},
@@ -249,7 +251,7 @@
 		"Contributions": "Contributions",
 		"Confirm": "Confirmer",
 		"Count": "Compter",
-		"CountToday": "+{count} today",
+		"CountToday": "+{count} aujourd'hui",
 		"Country": "Pays",
 		"Countries": "Pays",
 		"CountryCount": "{count} pays | {count} pays | {count} pays",
@@ -437,14 +439,14 @@
 		"PriceCount": "{count} prix | {count} prix | {count} prix",
 		"PriceAddedCount": "{count} prix ajoutés | {count} prix ajouté | {count} prix ajoutés",
 		"PriceAddProgress": "{numberOfPricesAdded} / {totalNumberOfPrices} prix ajoutés",
-		"PriceNotAddedCount": "{count} prices could not be added | {count} price could not be added | {count} prices could not be added",
+		"PriceNotAddedCount": "{count} prix n'ont pas pu être ajoutés | {count} prix n'a pas pu être ajouté | {count} prix n'ont pas pu être ajoutés",
 		"PriceToValidateCount": "{count} prix à valider | {count} prix à valider | {count} prix à valider",
 		"PriceCreated": "Prix créé !",
 		"PriceMissing": "Prix manquant",
 		"PricePerMissing": "Prix par manquant",
 		"PriceDiscountInvalid": "Le prix remisé est supérieur au prix plein",
 		"PriceAlreadyUploaded": "Prix déjà téléversé",
-		"PriceTagAlreadyHandled": "Price tag already handled",
+		"PriceTagAlreadyHandled": "Étiquette de prix déjà traitée",
 		"PriceReadyToBeUploaded": "Prix prêt à être téléversé",
 		"PricesAlreadyUploaded": "Prix déjà téléversés",
 		"PricesAll": "Tous les prix",
@@ -511,9 +513,9 @@
 		"Start": "Commencer",
 		"Stats": "Statistiques",
 		"Status": "État ",
-		"SuggestedBarcodeWithColon": "Suggested barcode:",
-		"SuggestedLocationsWithColon": "Suggested locations:",
-		"SuggestedWithColon": "Suggested:",
+		"SuggestedBarcodeWithColon": "Code-barres suggéré :",
+		"SuggestedLocationsWithColon": "Lieux suggérés :",
+		"SuggestedWithColon": "Suggéré :",
 		"Summary": "Résumé",
 		"TaglineOriginal": "La base de données ouverte et collaborative de prix alimentaires",
 		"TaglineAlt1": "La base de données ouverte et collaborative de prix",
@@ -579,7 +581,7 @@
 		"Beauty": "Beauté"
 	},
 	"CountryFilter": {
-		"Search": "Search a country"
+		"Search": "Rechercher un pays"
 	},
 	"ContributionAssistant": {
 		"Steps": {
@@ -621,7 +623,7 @@
 			"NewPriceTag": "Nouvelle étiquette de prix"
 		},
 		"OpenWithTheAssistant": "Ouvrir avec l'assistant",
-		"ProofNotPriceTag": "This proof is not a price tag."
+		"ProofNotPriceTag": "Cette preuve n'est pas une étiquette de prix."
 	},
 	"Community": {
 		"JoinUs": "Rejoignez-nous !",
@@ -651,13 +653,13 @@
 		"EnableCropMode": "Activer le mode recadrage",
 		"Flavor": "Sélectionnez le projet dans lequel le produit doit être créé",
 		"NextProof": "Preuve suivante",
-		"OtherLanguages": "Other languages",
+		"OtherLanguages": "Autres langues",
 		"PreviousProof": "Preuve précédente",
 		"ProductAlreadyExists": "Le produit existe déjà",
 		"ProductLanguage": "Langue du produit",
 		"ProofNumberOfOutProofs": "Preuve ({numberOfOutProofs}/{totalNumberOfProofs})",
 		"StoresWhereSold": "Magasins où vendu",
-		"SyncingProduct": "Syncing the product…",
+		"SyncingProduct": "Synchronisation du produit…",
 		"UseCropModeToAddImage": "Pour ajouter une image de produit, activez le mode de recadrage sous l'image d'épreuve et dessinez un rectangle autour du produit.",
 		"ProductMissingPromoBanner": "Expérience : créer ce produit à partir des données d’Open Prices"
 	},
@@ -789,7 +791,7 @@
 		"InvalidBarcodeLength": "Longueur du code barre incorrecte",
 		"ProductBrandMissing": "Marque du produit manquante",
 		"ProductCategoriesMissing": "Catégories du produit manquantes",
-		"ProductNameFromPrice": "Name taken from a contributed price: this product is not in Open Food Facts yet",
+		"ProductNameFromPrice": "Nom tiré d'un prix contribué : ce produit n'est pas encore dans Open Food Facts",
 		"ProductQuantityGram": "{0} g",
 		"ProductQuantityKilogram": "{0} kg",
 		"ProductQuantityLitre": "{0} L",
@@ -864,8 +866,8 @@
 		"PriceAlreadyCreated": "Prix déjà créé",
 		"PriceAlreadyCreatedForItem": "Prix déjà créé pour l'article",
 		"PriceReadyToBeAdded": "Prix prêt à être ajouté",
-		"ProofNotOwned": "This receipt belongs to another user: only its owner can add prices.",
-		"ProofNotReceipt": "This proof is not a receipt.",
+		"ProofNotOwned": "Ce ticket de caisse appartient à un autre utilisateur : seul son propriétaire peut ajouter des prix.",
+		"ProofNotReceipt": "Cette preuve n'est pas un ticket de caisse.",
 		"ReceiptItems": "Articles ticket de caisse",
 		"ReceiptItemsCheck": "Éléments de réception, vérifier et corriger",
 		"WaitForExtraction": "Extraction automatique des éléments du ticket de caisse, veuillez patienter..."

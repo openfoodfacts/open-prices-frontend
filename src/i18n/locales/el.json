@@ -82,6 +82,7 @@
 			"TakePicture": "Τραβήξτε μια φωτογραφία",
 			"Gallery": "Συλλογή συσκευής",
 			"SelectFromGallery": "Επιλογή από τη συλλογή συσκευής",
+			"SelectPdf": "Select a PDF (max 10 pages)",
 			"RecentProof": "Πρόσφατη απόδειξη",
 			"SelectRecentProof": "Επιλέξτε μια πρόσφατη απόδειξη"
 		},
@@ -124,6 +125,7 @@
 		"Htlm5-qrcode": {
 			"Text": "με την υποστήριξη του {url}"
 		},
+		"NotSupported": "This barcode scanner is not supported by your browser. You can choose another one in the settings.",
 		"SimilarBarcodes": "Παρόμοιοι γραμμωτοί κώδικες",
 		"SimilarBarcodesExplanation": "Αυτά τα προϊόντα έχουν γραμμωτούς κώδικες που είναι κοντά στον ανιχνευμένο γραμμωτό κώδικα. Ίσως ένας από αυτούς να είναι το προϊόν που ψάχνετε;"
 	},

@@ -82,6 +82,7 @@
 			"TakePicture": "请拍照",
 			"Gallery": "设备图库",
 			"SelectFromGallery": "从设备库中选择",
+			"SelectPdf": "Select a PDF (max 10 pages)",
 			"RecentProof": "最近的证明",
 			"SelectRecentProof": "选择最近的证明"
 		},
@@ -124,6 +125,7 @@
 		"Htlm5-qrcode": {
 			"Text": "由 {url} 供电"
 		},
+		"NotSupported": "This barcode scanner is not supported by your browser. You can choose another one in the settings.",
 		"SimilarBarcodes": "Similar barcodes",
 		"SimilarBarcodesExplanation": "These products have barcodes that are close to the detected barcode. Maybe one of them is the product you are looking for?"
 	},

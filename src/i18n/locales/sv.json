@@ -82,6 +82,7 @@
 			"TakePicture": "Ta en bild",
 			"Gallery": "Enhetsgalleri",
 			"SelectFromGallery": "Välj från enhetens galleri",
+			"SelectPdf": "Select a PDF (max 10 pages)",
 			"RecentProof": "Nyligen använt underlag",
 			"SelectRecentProof": "Välj ett nyligen använt underlag"
 		},
@@ -124,6 +125,7 @@
 		"Htlm5-qrcode": {
 			"Text": "drivs av {url}"
 		},
+		"NotSupported": "This barcode scanner is not supported by your browser. You can choose another one in the settings.",
 		"SimilarBarcodes": "Liknande streckkoder",
 		"SimilarBarcodesExplanation": "Dessa produkter har streckkoder som ligger nära den identifierade streckkoden. Kanske är någon av dem produkten du söker?"
 	},

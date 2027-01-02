@@ -82,6 +82,7 @@
 			"TakePicture": "사진을 촬영",
 			"Gallery": "Device gallery",
 			"SelectFromGallery": "Select from device gallery",
+			"SelectPdf": "Select a PDF (max 10 pages)",
 			"RecentProof": "Recent proof",
 			"SelectRecentProof": "Select a recent proof"
 		},
@@ -124,6 +125,7 @@
 		"Htlm5-qrcode": {
 			"Text": "powered by {url}"
 		},
+		"NotSupported": "This barcode scanner is not supported by your browser. You can choose another one in the settings.",
 		"SimilarBarcodes": "Similar barcodes",
 		"SimilarBarcodesExplanation": "These products have barcodes that are close to the detected barcode. Maybe one of them is the product you are looking for?"
 	},
@@ -212,8 +214,8 @@
 		"BrandTotal": "{count} brands | {count} brand | {count} brands",
 		"Price": "가격",
 		"Prices": "물가",
-		"PRODUCT": "생성물",
-		"Product": "생성물",
+		"PRODUCT": "제품",
+		"Product": "제품",
 		"ProductName": "제품 이름",
 		"Products": "제품",
 		"Proof": "증거",
@@ -502,7 +504,7 @@
 		"SHOP_IMPORT": "Shop import",
 		"SignInOFFAccount": "Sign in with your {url} credentials",
 		"SignedIn": "Signed in!",
-		"SignIn": "가입하기",
+		"SignIn": "로그인",
 		"SignOut": "로그아웃",
 		"SideMenu": "Side menu",
 		"Share": "공유하기",
@@ -521,9 +523,9 @@
 		"TaglineAlt3": "Prices should be free",
 		"Text": "텍스트",
 		"Thanks": "Thanks",
-		"Theme": "주제",
-		"ThemeLight": "밝게",
-		"ThemeDark": "어둡게",
+		"Theme": "테마",
+		"ThemeLight": "라이트 테마",
+		"ThemeDark": "다크 테마",
 		"TopContributors": "Top contributors",
 		"TopLocations": "Top locations",
 		"TopProducts": "Top products",
@@ -645,7 +647,7 @@
 	"CreateOffProduct": {
 		"SelectUnknownProduct": "Select unknown product",
 		"SelectUnknownProductGuide": "Or select an unknown product to add",
-		"CountriesWhereSold": "판매의 나라",
+		"CountriesWhereSold": "판매 국가",
 		"CreateNewProduct": "새로운 제품을 만드세요",
 		"CreateProduct": "제품 만들기",
 		"EnableCropMode": "자르기 모드 활성화",
@@ -672,7 +674,7 @@
 	"Header": {
 		"Dashboard": "Dashboard",
 		"Settings": "설정",
-		"SignIn": "가입하기",
+		"SignIn": "로그인",
 		"SignOut": "로그아웃"
 	},
 	"Theme": {
@@ -882,7 +884,7 @@
 			"Title": "정보"
 		},
 		"Add": {
-			"Title": "추가하기"
+			"Title": "추가"
 		},
 		"AddPrice": {
 			"Title": "가격 추가"
@@ -969,7 +971,7 @@
 			"Title": "Experiments"
 		},
 		"Home": {
-			"Title": "홈",
+			"Title": "메인 화면",
 			"Help": "{op_name} is a project to collect and share prices of products around the world. It's a publicly available dataset that can be used for research, analysis, and more!"
 		},
 		"Dashboard": {
@@ -1003,7 +1005,7 @@
 			"Title": "설정"
 		},
 		"SignIn": {
-			"Title": "가입하기"
+			"Title": "로그인"
 		},
 		"Stats": {
 			"Title": "Stats"
@@ -1056,9 +1058,9 @@
 		"Title": "공유하기"
 	},
 	"SignIn": {
-		"Button": "가입하기",
-		"Password": "암호",
-		"Title": "가입하기",
+		"Button": "로그인",
+		"Password": "비밀번호",
+		"Title": "로그인",
 		"SignInOFFAccount": "Sign in with your {url} account",
 		"SignInWithOpenFoodFactsAuth": "Sign in with {off_name} auth",
 		"UsernameLabel": "Username",

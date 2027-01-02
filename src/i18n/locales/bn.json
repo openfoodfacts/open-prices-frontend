@@ -82,6 +82,7 @@
 			"TakePicture": "একটি ছবি নিন",
 			"Gallery": "Device gallery",
 			"SelectFromGallery": "Select from device gallery",
+			"SelectPdf": "Select a PDF (max 10 pages)",
 			"RecentProof": "Recent proof",
 			"SelectRecentProof": "Select a recent proof"
 		},
@@ -124,6 +125,7 @@
 		"Htlm5-qrcode": {
 			"Text": "powered by {url}"
 		},
+		"NotSupported": "This barcode scanner is not supported by your browser. You can choose another one in the settings.",
 		"SimilarBarcodes": "Similar barcodes",
 		"SimilarBarcodesExplanation": "These products have barcodes that are close to the detected barcode. Maybe one of them is the product you are looking for?"
 	},

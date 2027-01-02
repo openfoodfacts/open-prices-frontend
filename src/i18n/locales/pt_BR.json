@@ -82,6 +82,7 @@
 			"TakePicture": "Tirar uma foto",
 			"Gallery": "Galeria do dispositivo",
 			"SelectFromGallery": "Selecione a partir da galeria do dispositivo",
+			"SelectPdf": "Selecione um PDF (máximo de 10 páginas)",
 			"RecentProof": "Comprovante recente",
 			"SelectRecentProof": "Selecione um comprovante recente"
 		},
@@ -124,6 +125,7 @@
 		"Htlm5-qrcode": {
 			"Text": "distribuído por {url}"
 		},
+		"NotSupported": "Este leitor de código de barras não é compatível com o seu navegador. Você pode escolher outro nas configurações.",
 		"SimilarBarcodes": "Códigos de barras semelhantes",
 		"SimilarBarcodesExplanation": "Esses produtos têm códigos de barras semelhantes ao código de barras detectado. Talvez um deles seja o produto que você está procurando?"
 	},

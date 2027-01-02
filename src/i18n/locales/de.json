@@ -82,6 +82,7 @@
 			"TakePicture": "Foto aufnehmen",
 			"Gallery": "Gerätegalerie",
 			"SelectFromGallery": "Aus der Galerie des Gerätes auswählen",
+			"SelectPdf": "Select a PDF (max 10 pages)",
 			"RecentProof": "Neuester Nachweis",
 			"SelectRecentProof": "Wählen Sie einen aktuellen Nachweis"
 		},
@@ -124,6 +125,7 @@
 		"Htlm5-qrcode": {
 			"Text": "Bereitgestellt von {url}"
 		},
+		"NotSupported": "This barcode scanner is not supported by your browser. You can choose another one in the settings.",
 		"SimilarBarcodes": "Ähnliche Barcodes",
 		"SimilarBarcodesExplanation": "Diese Produkte haben Barcodes, die dem erkannten Barcode sehr ähnlich sind. Vielleicht ist eines davon das Produkt, das Sie suchen?"
 	},
