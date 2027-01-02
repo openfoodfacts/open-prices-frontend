@@ -64,8 +64,8 @@ export default {
       }
     },
     imageSrc() {
-      this.image.src = this.imageSrc;
       this.image.crossOrigin = "anonymous";
+      this.image.src = this.imageSrc;
       if (this.image.complete) {
         this.initCanvas();
       } else {
@@ -74,8 +74,8 @@ export default {
     },
   },
   mounted() {
-    this.image.src = this.imageSrc;
     this.image.crossOrigin = "anonymous";
+    this.image.src = this.imageSrc;
     if (this.image.complete) {
       this.initCanvas();
     } else {
@@ -120,9 +120,7 @@ export default {
                 startX: boundingBox[1] * this.image.width,
                 endY: boundingBox[2] * this.image.height,
                 endX: boundingBox[3] * this.image.width,
-                boundingSource: created_by
-                  ? this.$t("ContributionAssistant.ManualBoundingBoxSource")
-                  : this.$t("ContributionAssistant.AutomaticBoundingBoxSource"),
+                boundingSource: created_by ? "manual" : "automatic",
                 id: id,
                 status: status,
               };
@@ -199,6 +197,11 @@ export default {
       }
     },
     finishDrawing(event) {
+      if (event.type == "touchend") {
+        const rect = event.target.getBoundingClientRect();
+        event.offsetX = event.changedTouches[0].clientX - rect.left;
+        event.offsetY = event.changedTouches[0].clientY - rect.top;
+      }
       if (this.preventDrawing) {
         if (this.removeMode) {
           this.findBoundingBoxAndRemove(event);
@@ -206,11 +209,6 @@ export default {
         return;
       }
       this.isDrawing = false;
-      if (event.type == "touchend") {
-        const rect = event.target.getBoundingClientRect();
-        event.offsetX = event.changedTouches[0].clientX - rect.left;
-        event.offsetY = event.changedTouches[0].clientY - rect.top;
-      }
       const endX = event.offsetX / this.scale;
       const endY = event.offsetY / this.scale;
       // ignore bounding boxes that are too small
@@ -223,9 +221,7 @@ export default {
           startY: this.startY,
           endX,
           endY,
-          boundingSource: this.$t(
-            "ContributionAssistant.ManualBoundingBoxSource",
-          ),
+          boundingSource: "manual",
           status: -1,
         });
       }

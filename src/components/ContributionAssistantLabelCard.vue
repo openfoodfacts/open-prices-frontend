@@ -12,7 +12,7 @@
         density="comfortable"
         prepend-icon="mdi-information-outline"
       >
-        {{ label.boundingSource }}
+        {{ boundingSourceLabel }}
       </v-chip>
       <v-chip
         v-if="statusObject"
@@ -68,6 +68,15 @@ export default {
     },
     sourceIsManual() {
       return this.label.boundingSource === "manual";
+    },
+    boundingSourceLabel() {
+      if (this.label.boundingSource === "manual") {
+        return this.$t("ContributionAssistant.ManualBoundingBoxSource");
+      }
+      if (this.label.boundingSource === "automatic") {
+        return this.$t("ContributionAssistant.AutomaticBoundingBoxSource");
+      }
+      return this.label.boundingSource;
     },
     newlyCreated() {
       return !this.label.id;
