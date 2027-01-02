@@ -28,6 +28,18 @@
       {{ $t("Challenge.NoChallengeCurrentlyOngoing") }}
     </v-col>
   </v-row>
+  <v-row>
+    <v-col>
+      <h2 class="text-h6">
+        {{ $t("Challenge.PermanentChallenges") }}
+      </h2>
+    </v-col>
+  </v-row>
+  <v-row class="mt-0" :dense="$vuetify.display.xs">
+    <v-col cols="12" sm="6" md="4" xl="3">
+      <ChallengeQuantityCard />
+    </v-col>
+  </v-row>
 
   <v-row>
     <v-col>
@@ -91,6 +103,9 @@ import utils from "../utils.js";
 
 export default {
   components: {
+    ChallengeQuantityCard: defineAsyncComponent(
+      () => import("../components/ChallengeQuantityCard.vue"),
+    ),
     CountTextChip: defineAsyncComponent(
       () => import("../components/CountTextChip.vue"),
     ),
