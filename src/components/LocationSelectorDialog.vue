@@ -408,6 +408,8 @@ export default {
         : locations;
     },
     locationOsmSearch() {
+      const query = (this.locationOsmSearchForm.q || "").trim();
+      if (!query) return;
       this.$refs.locationOsmSearchInput.blur();
       this.results = null;
       this.searchError = false;
@@ -416,11 +418,11 @@ export default {
       // don't overwrite the state of the latest one
       const requestId = ++this.searchRequestId;
       const isLatestRequest = () => requestId === this.searchRequestId;
-      // search by id (N12208020359, 12208020359)
-      if (utils.isNumber(this.locationOsmSearchForm.q.substring(1))) {
-        const id = utils.isNumber(this.locationOsmSearchForm.q.substring(0, 1))
-          ? this.locationOsmSearchForm.q
-          : this.locationOsmSearchForm.q.substring(1);
+      // search by id (N12208020359, W12208020359, R12208020359, or 7+ digit numeric id)
+      const prefixedOsmIdMatch = query.match(/^[NWR](\d+)$/i);
+      const numericOsmIdMatch = query.match(/^\d{7,}$/);
+      if (prefixedOsmIdMatch || numericOsmIdMatch) {
+        const id = prefixedOsmIdMatch ? prefixedOsmIdMatch[1] : query;
         openStreetMapApi
           .openstreetmapNominatimLookup(id)
           .then((data) => {
