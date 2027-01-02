@@ -171,6 +171,12 @@
 		"NoChallengeCurrentlyOngoing": "No challenge currently ongoing, please come back later!",
 		"PastOrFutureChallenges": "Past or future challenges",
 		"OngoingChallenges": "Ongoing challenges",
+		"PermanentChallenges": "Permanent challenges",
+		"QuantityValidation": {
+			"Title": "Validate product quantities",
+			"Description": "Help validate quantities of products so that we can show a price per quantity.",
+			"Action": "Validate quantities"
+		},
 		"PastChallenges": "Past challenges",
 		"UpcomingChallenges": "Upcoming challenges",
 		"StatsAndRankings": "Stats & rankings",
