@@ -29,7 +29,7 @@
     </v-col>
   </v-row>
   <v-row class="mt-0">
-    <v-col :cols="priceForm.price_is_discounted ? '6' : '12'" class="pb-0">
+    <v-col class="pb-0" :class="priceForm.price_is_discounted ? 'pr-0' : ''">
       <div class="text-body-2 required">
         {{
           priceForm.price_is_discounted
@@ -58,7 +58,22 @@
         "
       />
     </v-col>
-    <v-col v-if="priceForm.price_is_discounted" cols="6" class="pb-0">
+    <v-col
+      v-if="priceForm.price_is_discounted"
+      cols="auto"
+      class="align-self-center px-0 pb-0"
+    >
+      <v-btn
+        icon="mdi-swap-horizontal"
+        size="24"
+        variant="text"
+        :aria-label="$t('PriceForm.SwapPrices')"
+        :title="$t('PriceForm.SwapPrices')"
+        data-name="swap-prices-button"
+        @click="swapPrices"
+      />
+    </v-col>
+    <v-col v-if="priceForm.price_is_discounted" class="pl-0 pb-0">
       <div class="text-body-2">
         {{ $t("PriceForm.LabelFull") }}
       </div>
@@ -313,6 +328,11 @@ export default {
   methods: {
     setCurrencyData(currency) {
       this.priceForm.currency = currency;
+    },
+    swapPrices() {
+      const price = this.priceForm.price;
+      this.priceForm.price = this.priceForm.price_without_discount;
+      this.priceForm.price_without_discount = price;
     },
     replaceCommaWithDot(input) {
       return utils.replaceCommaWithDot(input);
