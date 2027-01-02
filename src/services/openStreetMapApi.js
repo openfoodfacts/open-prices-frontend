@@ -11,7 +11,7 @@ export default {
    * @param q: search query
    */
   openstreetmapNominatimSearch(q) {
-    const url = `${constants.OSM_NOMINATIM_SEARCH_URL}?q=${q}&addressdetails=1&format=json&limit=${LOCATION_SEARCH_LIMIT}`;
+    const url = `${constants.OSM_NOMINATIM_SEARCH_URL}?q=${encodeURIComponent(q)}&addressdetails=1&format=json&limit=${LOCATION_SEARCH_LIMIT}`;
     return fetch(url, {
       method: "GET",
       headers: OP_DEFAULT_HEADERS,
@@ -55,7 +55,7 @@ export default {
     restrictToShop = true,
     filterResultsOnProperties = true,
   ) {
-    let url = `${constants.OSM_PHOTON_SEARCH_URL}?q=${q}&limit=${LOCATION_SEARCH_LIMIT}`;
+    let url = `${constants.OSM_PHOTON_SEARCH_URL}?q=${encodeURIComponent(q)}&limit=${LOCATION_SEARCH_LIMIT}`;
     if (restrictToShop) {
       url += constants.OSM_PHOTON_SEARCH_TAG_LIST.map(
         (tag) => `&osm_tag=${tag}`,
