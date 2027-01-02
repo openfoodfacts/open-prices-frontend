@@ -759,7 +759,8 @@
 		"Discount": "Discount?",
 		"Label": "Price",
 		"LabelDiscounted": "Discounted price",
-		"LabelFull": "Full price"
+		"LabelFull": "Full price",
+		"SwapPrices": "Swap the two prices"
 	},
 	"PriceList": {
 		"LoadMore": "Load more",
